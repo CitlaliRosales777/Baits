@@ -34,19 +34,18 @@
                     <p><strong id="titulo-pendiente-hoy"></strong><span id="detalle-pendiente-hoy"></span></p>
                 </div>
             </div>
-            <a href="trackingmazz0o.html" class="tarjeta-acceso">
-                <span class="acceso-icono" data-icono="emociones" aria-hidden="true"></span>
-                <span class="acceso-info">
-                    <strong>Registrar mis emociones</strong>
-                    <small>Elige una carta y añade una nota.</small>
-                </span>
-                <span class="acceso-flecha" data-icono="siguiente" aria-hidden="true"></span>
-            </a>
         </section>
 
         <div class="contenido-tablero">
             <div class="agenda-tablero">
-                <section class="calendario" aria-labelledby="titulo-semana">
+                <section class="recordatorios" aria-labelledby="titulo-recordatorios">
+                    <div class="cabecera-recordatorios">
+                        <div>
+                            <h2 id="titulo-recordatorios">Mis recordatorios</h2>
+                            <time class="fecha-recordatorios" id="fecha-recordatorios"></time>
+                        </div>
+                        <button type="button" class="boton" id="nuevo-recordatorio" data-icono="agregar" aria-haspopup="dialog">Nuevo recordatorio</button>
+                    </div>
                     <div class="cabecera-semana">
                         <h2 id="titulo-semana">Mi semana</h2>
                         <button type="button" class="boton-hoy" id="semana-hoy" hidden>Volver a hoy</button>
@@ -70,23 +69,12 @@
                         <p><strong id="semana-completados">0</strong> Completados</p>
                         <progress id="avance-semana" aria-label="Recordatorios completados de la semana" hidden></progress>
                     </div>
-                </section>
-
-                <section class="recordatorios" aria-labelledby="titulo-recordatorios">
-                    <div class="cabecera-recordatorios">
-                        <div>
-                            <h2 id="titulo-recordatorios">Mis recordatorios</h2>
-                            <time class="fecha-recordatorios" id="fecha-recordatorios"></time>
-                        </div>
-                        <button type="button" class="boton" id="nuevo-recordatorio" data-icono="agregar" aria-haspopup="dialog">Nuevo recordatorio</button>
-                    </div>
                     <!-- Anuncia la carga y los errores sin mover el foco del formulario. -->
                     <p id="estado-recordatorios" role="status" aria-live="polite"></p>
                     <p class="sin-recordatorios" role="status" aria-live="polite" hidden>No tienes recordatorios para este día.</p>
                 </section>
             </div>
             <section class="emociones-tablero" aria-labelledby="titulo-emociones-tablero">
-                <img src="img/cuaderno-moodsitto.webp" alt="" width="960" height="1200" class="imagen-emociones-tablero">
                 <div class="contenido-emociones-tablero">
                     <h2 id="titulo-emociones-tablero">Emociones recientes</h2>
                     <p id="estado-emociones-tablero" role="status"></p>
@@ -157,10 +145,10 @@
 
     <footer class="pie-sitio">
         <div class="pie-contenido">
-            <a href="index.html" class="pie-marca">
+            <span class="pie-marca">
                 <img src="img/moodsitto-logo.svg" alt="" width="26" height="26">
                 <span>Moodsitto</span>
-            </a>
+            </span>
             <small>© 2026</small>
             <a href="#arriba" class="pie-arriba">Volver arriba</a>
         </div>

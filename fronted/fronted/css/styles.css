@@ -1396,3 +1396,58 @@ body:has(.modal-recordatorio[open]) { overflow: hidden; }
         bottom: calc(82px + env(safe-area-inset-bottom, 0px));
     }
 }
+
+/* El color del catálogo identifica el registro abierto. */
+#detalle .derecha > h2 {
+    border-inline-start: 0.28em solid var(--c);
+    padding-inline-start: 0.45em;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    overflow-wrap: anywhere;
+}
+#panel-matices { margin-block: 1.25rem; }
+#panel-matices h3 { margin: 0 0 0.75rem; color: var(--morado); }
+#panel-matices .secundaria { min-height: 44px; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+    #detalle.visible .detalle-carta .carta.grande { display: none; }
+    .cabecera-tablero { gap: 12px; padding: 18px; }
+}
+
+/* Una cabecera de diario reúne el título y el cambio de vista. */
+.pagina-tracking .cabecera-diario {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; padding-block: 12px 22px;
+}
+.cabecera-diario h1 { margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; }
+.pagina-tracking .intro-tracking { text-align: start; margin-block: 18px 12px; }
+.carta.principal {
+    border-radius: 18px 18px 30px 12px;
+    box-shadow: 0 4px 0 -1px color-mix(in srgb, var(--c) 65%, #b1a4a1);
+}
+.carta.principal .nombre { font-size: clamp(22px, 2vw, 30px); }
+.cabecera-tablero {
+    background: linear-gradient(95deg, #38334e 20%, rgba(56,51,78,.92) 45%, rgba(56,51,78,.24)),
+        url("../img/cuaderno-moodsitto.webp") center 54% / cover;
+}
+.cabecera-tablero .tarjeta-acceso { min-height: 56px; }
+.encabezado:has([href="perfil.html"]) .menu-enlace:not([aria-current="page"]) {
+    background: transparent; color: var(--morado); border-color: transparent; box-shadow: none;
+}
+.encabezado:has([href="perfil.html"]) .menu-enlace[aria-current="page"] {
+    background: #ede4ed; color: #302b46; box-shadow: none; border-color: transparent;
+}
+@media (max-width: 600px) {
+    .encabezado:has([href="perfil.html"]) .menu-principal {
+        width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px;
+    }
+    .encabezado:has([href="perfil.html"]) .menu-enlace {
+        flex-direction: column; gap: 2px; padding: 4px 1px; font-size: 12px;
+    }
+    .pagina-tracking .cabecera-diario { align-items: start; padding-block: 4px 12px; gap: 12px; }
+    .cabecera-tablero .tarjeta-acceso { width: fit-content; padding: 6px 12px; }
+    .cabecera-tablero .acceso-icono { width: 32px; height: 32px; }
+}
+
+@media (max-width: 600px) {
+    .encabezado .menu-principal > :nth-child(3):last-child { grid-column: auto; }
+}

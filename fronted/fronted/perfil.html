@@ -33,24 +33,24 @@
                 <span id="perfil-iniciales" class="foto-perfil perfil-iniciales" data-icono="perfil" aria-hidden="true"></span>
                 <h2 id="perfil-nombre">Mi cuenta</h2>
             </div>
-            <dl class="datos-perfil">
-                <div><dt>Nombre de usuario</dt><dd id="perfil-usuario">Sin datos</dd></div>
-                <div><dt>Correo electrónico</dt><dd id="perfil-correo">Sin datos</dd></div>
-                <div><dt>Teléfono</dt><dd id="perfil-telefono">Sin datos</dd></div>
-                <div><dt>Fecha de nacimiento</dt><dd id="perfil-nacimiento">Sin datos</dd></div>
+            <dl class="datos-perfil" hidden>
+                <div><dt>Nombre de usuario</dt><dd id="perfil-usuario"></dd></div>
+                <div><dt>Correo electrónico</dt><dd id="perfil-correo"></dd></div>
+                <div><dt>Teléfono</dt><dd id="perfil-telefono"></dd></div>
+                <div><dt>Fecha de nacimiento</dt><dd id="perfil-nacimiento"></dd></div>
             </dl>
-            <p id="mensaje-conexion" class="mensaje" role="status"></p>
-            <a href="dashboard.html" class="boton boton-secundario">Volver al inicio</a>
+            <p id="mensaje-conexion" class="mensaje" role="status">Cargando perfil…</p>
+            <button type="button" class="boton boton-secundario" id="cerrar-sesion" data-icono="salir">Cerrar sesión</button>
         </section>
     </main>
 
     <!-- pie de pagina -->
     <footer class="pie-sitio">
         <div class="pie-contenido">
-            <a href="index.html" class="pie-marca">
+            <span class="pie-marca">
                 <img src="img/moodsitto-logo.svg" alt="" width="26" height="26">
                 <span>Moodsitto</span>
-            </a>
+            </span>
             <small>© 2026</small>
             <a href="#arriba" class="pie-arriba">Volver arriba</a>
         </div>

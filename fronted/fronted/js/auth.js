@@ -27,9 +27,14 @@ async function conBotonOcupado(formulario, textoOcupado, tarea) {
     }
 }
 
+function destinoTrasLogin() {
+    const destino = new URLSearchParams(location.search).get("volver") || "";
+    return paginasPrivadas.includes(destino.split("#")[0]) ? destino : "dashboard.html";
+}
+
 /* protege las paginas del usuario */
 if (paginasPrivadas.includes(paginaActual) && !sesion.token()) {
-    window.location.replace("login.html");
+    window.location.replace("login.html?volver=" + encodeURIComponent(paginaActual + location.hash));
 }
 
 /* iniciar sesion */
@@ -48,7 +53,7 @@ if (formularioLogin) {
         await conBotonOcupado(formularioLogin, "Ingresando…", async () => {
             try {
                 await iniciarSesion(identificador, contrasena);
-                window.location.assign("dashboard.html");
+                window.location.assign(destinoTrasLogin());
             } catch (error) {
                 mostrarMensaje(mensaje, error.message, true);
             }
@@ -99,7 +104,6 @@ if (formularioRegistro) {
 }
 
 /* actualiza el menu cuando hay sesion */
-const menu = document.querySelector(".encabezado .menu-principal");
 const usuario = sesion.usuario();
 const conSesion = Boolean(sesion.token() && usuario);
 
@@ -114,25 +118,11 @@ document.querySelector(".pie-arriba")?.addEventListener("click", evento => {
 });
 
 if (conSesion && ["login.html", "registro.html"].includes(paginaActual)) {
-    window.location.replace("dashboard.html");
+    window.location.replace(destinoTrasLogin());
 }
 
-if (conSesion && menu && paginaActual === "index.html") {
-    menu.querySelectorAll('a[href="login.html"], a[href="registro.html"]').forEach(enlace => enlace.remove());
-    const entrar = document.createElement("a");
-    entrar.href = "dashboard.html";
-    entrar.className = "menu-enlace destacado";
-    entrar.dataset.icono = "perfil";
-    entrar.textContent = "Mi espacio";
-    menu.appendChild(entrar);
-}
-
-if (conSesion && menu) {
-    const botonSalir = document.createElement("button");
-    botonSalir.type = "button";
-    botonSalir.className = "menu-enlace";
-    botonSalir.dataset.icono = "salir";
-    botonSalir.textContent = "Cerrar sesión";
+const botonSalir = document.getElementById("cerrar-sesion");
+if (conSesion && botonSalir) {
     botonSalir.addEventListener("click", async () => {
         botonSalir.disabled = true;
         botonSalir.textContent = "Cerrando sesión…";
@@ -145,7 +135,6 @@ if (conSesion && menu) {
         sessionStorage.removeItem("moodsitto_recordatorios_temporales");
         window.location.assign("index.html");
     });
-    menu.appendChild(botonSalir);
 }
 
 /* muestra los datos del usuario en perfil */
@@ -172,11 +161,11 @@ function llenarPerfil(datos) {
 
     for (const id in campos) {
         const campo = document.getElementById(id);
-        if (campo) campo.textContent = campos[id] || "Sin datos";
+        if (campo) campo.textContent = campos[id] || "Sin registrar";
     }
+    document.querySelector(".datos-perfil").hidden = false;
+    mostrarMensaje(document.getElementById("mensaje-conexion"), "");
 }
-
-llenarPerfil(usuario);
 
 /* comprueba que la sesion siga activa */
 if (paginasPrivadas.includes(paginaActual) && sesion.token()) {
@@ -185,15 +174,14 @@ if (paginasPrivadas.includes(paginaActual) && sesion.token()) {
             const id = idDelToken(sesion.token());
             const perfil = await api("GET", "/users/" + encodeURIComponent(id));
 
-            if (perfil?.data) {
-                sesion.guardar(sesion.token(), perfil.data);
-                llenarPerfil(perfil.data);
-            }
+            if (!perfil?.data) throw new Error("No se pudo cargar el perfil.");
+            sesion.guardar(sesion.token(), perfil.data);
+            llenarPerfil(perfil.data);
         } catch (error) {
             if (error.status === 401 || !sesion.token()) {
                 sesion.borrar();
                 sessionStorage.removeItem("moodsitto_recordatorios_temporales");
-                window.location.replace("login.html");
+                window.location.replace("login.html?volver=" + encodeURIComponent(paginaActual + location.hash));
             } else {
                 const aviso = document.getElementById("mensaje-conexion");
                 mostrarMensaje(aviso, error.message, true);
