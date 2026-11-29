@@ -92,6 +92,7 @@ function Start-MariaRecoveryProbe {
     $destinations = [ordered]@{
         'Windows fijo' = @{ Host = $WindowsHost; Port = 3306 }
         'HP' = @{ Host = $ReplicaHost; Port = 3306 }
+        'VPS · MariaDB' = @{ Host = '100.94.145.63'; Port = 3306 }
         'VPS · MaxScale' = @{ Host = '100.94.145.63'; Port = 4006 }
     }
     $connections = [ordered]@{}

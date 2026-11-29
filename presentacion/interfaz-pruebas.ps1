@@ -279,7 +279,7 @@ function Test-Connectivity {
     $nodes = @(
         @{ Name='Windows fijo'; Host='100.89.172.17'; Ports=@(3306,27017) },
         @{ Name='Laptop'; Host='100.86.5.50'; Ports=@(27017) },
-        @{ Name='VPS'; Host='100.94.145.63'; Ports=@(22,27017) },
+        @{ Name='VPS'; Host='100.94.145.63'; Ports=@(22,3306,27017) },
         @{ Name='HP'; Host='100.112.196.81'; Ports=@(22,3306) }
     )
     $lines = [Collections.Generic.List[string]]::new()
@@ -1557,7 +1557,7 @@ $liveMariaButton.Add_Click({
         $liveMariaButton.Text = 'Dejar de seguir'
         $timelineLabel.Text = 'MariaDB en vivo'
         $recoveryTargetCard.Caption.Text = 'Equipo observado'
-        $recoveryStage.Text = 'Consultando el Windows fijo, la HP y MaxScale…'
+        $recoveryStage.Text = 'Consultando el Windows fijo, la HP, MariaDB del VPS y MaxScale…'
         $recoveryResult.Text = ''
         $recoveryTopology.Text = ''
         Show-RecoveryFrame @{ Target = 'Windows fijo'; TargetState = 'Consultando'; Writer = ''; WriterState = 'Consultando MaxScale' }
@@ -1588,6 +1588,7 @@ $mariaWatchTimer.Add_Tick({
             switch ($probe.Output.GetAwaiter().GetResult().Trim()) {
                 '1|0' { 'Windows fijo' }
                 '2|0' { 'HP' }
+                '3|0' { 'VPS' }
             }
         }
         Close-MariaRecoveryProbe $probe
@@ -1602,7 +1603,7 @@ $mariaWatchTimer.Add_Tick({
             elseif ($offline -contains 'VPS · MaxScale') { 'No se puede consultar MaxScale' }
             else { 'MaxScale aún no confirma el primario' }
         Show-RecoveryFrame @{ Target = $target; TargetState = $targetState; Writer = $writer; WriterState = $writerState }
-        $recoveryStage.Text = "Última consulta · $(Get-Date -Format 'HH:mm:ss')"
+        $recoveryStage.Text = "Consulta de lectura · $(Get-Date -Format 'HH:mm:ss')"
         $recoveryResult.ForeColor = $ink
         $recoveryResult.Text = if ($watch.Change) { "Cambio observado · $($watch.Change)" }
             elseif ($offline.Count -and $writer) { "Primario disponible · $writer" }
