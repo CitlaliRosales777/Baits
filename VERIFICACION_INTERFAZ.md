@@ -84,3 +84,26 @@ Los próximos pendientes son ocurrencias reales según repetición y fechas.
 Durante el recorrido hubo una pérdida temporal de SQL y un nuevo arranque observado
 del HP a las 09:55 del 1 de diciembre (America/Tijuana). MariaDB conmutó automáticamente
 al HP y la API volvió a HTTP200. No se ejecutaron reinicios de hosts ni runners.
+
+## Mis emociones perfil y decoración dibujada
+
+El registro organiza cartas y guía en dos columnas de contenido desde75rem; el mazo
+usa tres cartas por fila desde90rem. El detalle mantiene matices, intensidad y notas.
+El historial separa herramientas y resultados; en móvil Buscar y filtrar está plegado
+al entrar. Las entradas distinguen emoción, intensidad, matices y nota, con etiquetas.
+El perfil separa lectura de datos, edición, preferencias, privacidad y sesión. Incluye
+lectura del teléfono de emergencia cuando existe. La validación del teléfono es
+compatible con las expresiones Unicode del navegador.
+
+Comprobaciones con cuenta sintética: catálogo real, guardado de emoción e historial,
+búsqueda, PATCH de perfil confirmado por GET y recarga, 503 simulado que conserva el
+borrador, foco al cancelar y preferencia de movimiento reducido. Se revisó a360/1440px
+sin desbordamiento. La revisión independiente terminó con disposition ship.
+
+El fondo dibujado se generó expresamente para el proyecto, conserva transparencia y
+contiene el prompt de origen incrustado. decoracion.js distribuye ocho motivos en
+ambos ejes y CSS añade pequeños motivos a paneles de apoyo; no hay columnas de
+ornamentos. La capa es inerte, no capta clics y se excluye del árbol accesible.
+
+La documentación técnica se entrega enPDF A4 horizontal, con diagramas vectoriales,
+modelo de datos, contratos, capturas sintéticas, recuperación y límites de operación.

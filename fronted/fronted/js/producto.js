@@ -117,12 +117,14 @@
         const datos = sesion.usuario() || {};
         campos.forEach(campo => { form.elements.namedItem(campo).value = datos[campo] || ''; });
         form.hidden = false;
+        document.querySelector('.datos-perfil').hidden = true;
         botonEditar.hidden = true;
         mensaje.textContent = '';
         form.elements.namedItem('Name').focus();
     });
     botonCancelar.addEventListener('click', () => {
         form.hidden = true;
+        document.querySelector('.datos-perfil').hidden = false;
         botonEditar.hidden = false;
         botonEditar.focus();
     });

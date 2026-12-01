@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T18:03:32.951325+00:00",
+  "generatedAt": "2026-12-01T18:33:03.021829+00:00",
   "title": "Design System: Moodsitto",
   "extensions": {
     "colorMeta": {
@@ -215,6 +215,10 @@
       {
         "name": "agenda-lateral",
         "value": "75rem"
+      },
+      {
+        "name": "mazo-amplio",
+        "value": "90rem"
       }
     ]
   },
@@ -260,14 +264,6 @@
       "css": ".ds-chip{min-height:44px;padding:6px 11px;border:1px solid var(--borde,#e2dce1);border-radius:8px;background:var(--blanco,#fffefa);color:var(--morado,#514660);text-align:left;cursor:pointer;font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-chip[aria-pressed=\"true\"]{background:color-mix(in srgb,var(--c,#f6c650) 55%,white);color:var(--morado-fuerte,#30283d);border-color:var(--enfoque,#735587);box-shadow:inset 0 0 0 1px var(--enfoque,#735587)}.ds-chip:focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}"
     },
     {
-      "name": "Panel de tarea",
-      "kind": "card",
-      "refersTo": "panel",
-      "description": "Grupo de contenido con borde y sin elevación.",
-      "html": "<section class=\"ds-panel\"><h2>Mis recordatorios</h2><p>No tienes recordatorios para este día.</p></section>",
-      "css": ".ds-panel{padding:1.25rem;border:1px solid var(--borde,#e2dce1);border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-panel h2{margin:0 0 1rem;font-size:1.15rem;font-weight:600}.ds-panel p{margin:0;color:var(--texto-secundario,#6b626d)}"
-    },
-    {
       "name": "Burbuja de conversación",
       "kind": "button",
       "description": "Abre el chat de apoyo, encima del contenido y de la navegación móvil.",
@@ -294,6 +290,20 @@
       "description": "Fecha seleccionada y cantidad de actividades subordinada al día.",
       "html": "<section class=\"ds-week\" aria-label=\"Mi semana\"><h2>Mi semana</h2><div class=\"ds-week-days\"><button type=\"button\" aria-pressed=\"false\"><span>Lun</span><strong>30</strong><small></small></button><button type=\"button\" aria-pressed=\"true\"><span>Mar</span><strong>1</strong><small>2</small></button><button type=\"button\" aria-pressed=\"false\"><span>Mié</span><strong>2</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Jue</span><strong>3</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Vie</span><strong>4</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Sáb</span><strong>5</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Dom</span><strong>6</strong><small></small></button></div><progress value=\"0\" max=\"3\" aria-label=\"Recordatorios completados\"></progress></section>",
       "css": ".ds-week{padding:1.5rem;border:1px solid var(--borde,#e2dce1);border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-week h2{margin:0 0 1rem;font-size:1.15rem}.ds-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}.ds-week button{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-width:0;min-height:5.5rem;padding:.4rem .15rem;border:1px solid transparent;border-radius:.65rem;background:var(--fondo,#f7f5f2);color:var(--texto,#302d35);cursor:pointer}.ds-week button span{font-size:.75rem}.ds-week button strong{font-size:1.45rem;line-height:1.15}.ds-week button small{position:absolute;bottom:.35rem;font-size:.65rem;line-height:1}.ds-week button[aria-pressed=\"true\"]{background:var(--morado,#514660);color:white}.ds-week button:focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}.ds-week progress{display:block;width:100%;height:.35rem;margin-top:1rem;appearance:none;border:0;border-radius:1rem;overflow:hidden;background:#eee8ef}.ds-week progress::-webkit-progress-bar{background:#eee8ef}.ds-week progress::-webkit-progress-value{background:#657c6c}.ds-week progress::-moz-progress-bar{background:#657c6c}"
+    },
+    {
+      "name": "Perfil de lectura",
+      "kind": "card",
+      "description": "Identidad y datos de cuenta como etiquetas y valores; edición explícita.",
+      "html": "<section class=\"ds-profile\"><header class=\"ds-profile-header\"><div class=\"ds-profile-identity\"><span aria-hidden=\"true\">PM</span><div><h2>Persona Moodsitto</h2><p>Información de tu cuenta de Moodsitto</p></div></div><button type=\"button\">Editar mis datos</button></header><dl class=\"ds-profile-data\"><div><dt>Nombre de usuario</dt><dd>ejemplo</dd></div><div><dt>Correo electrónico</dt><dd>ejemplo@moodsitto.example</dd></div><div><dt>Teléfono</dt><dd>Sin registrar</dd></div></dl></section>",
+      "css": ".ds-profile{padding:1.5rem;border:1px solid var(--borde,#e2dce1);border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-profile-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid var(--borde,#e2dce1)}.ds-profile-identity{display:flex;align-items:center;gap:1rem;min-width:0}.ds-profile-identity>span{display:grid;place-items:center;flex-shrink:0;width:3.5rem;height:3.5rem;border-radius:50%;background:#ede5ef;font-size:1.5rem;font-weight:600}.ds-profile h2{margin:0;font-size:1.25rem;overflow-wrap:anywhere}.ds-profile-header p{margin:.35rem 0 0;font-size:.8rem;color:var(--texto-secundario,#6b626d)}.ds-profile button{min-height:44px;padding:11px 24px;border:1px solid var(--morado,#514660);border-radius:.65rem;background:var(--morado,#514660);color:var(--blanco,#fffefa);font:inherit;font-weight:600}.ds-profile button:hover{background:var(--morado-fuerte,#30283d)}.ds-profile button:focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}.ds-profile-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:1.75rem 0}.ds-profile-data>div{padding-bottom:1rem;border-bottom:1px solid var(--borde,#e2dce1)}.ds-profile-data dt{font-size:.8rem;color:var(--texto-secundario,#6b626d)}.ds-profile-data dd{margin:.5rem 0 0;overflow-wrap:anywhere}@media(max-width:39.99rem){.ds-profile-data{grid-template-columns:1fr}.ds-profile button{width:100%}}"
+    },
+    {
+      "name": "Registro del historial",
+      "kind": "custom",
+      "description": "Fecha, emoción, matices, intensidad y nota legibles sin interpretación clínica.",
+      "html": "<article class=\"ds-entry\"><h3>Registro de ejemplo</h3><time>10:16 a. m.</time><div class=\"ds-entry-head\"><strong><span aria-hidden=\"true\"></span>Alegría</strong><span class=\"ds-entry-intensity\">Intensidad 5/10</span></div><p class=\"ds-entry-nuances\">Entusiasmo</p><p class=\"ds-entry-note\">Nota de ejemplo para la vista del componente.</p></article>",
+      "css": ".ds-entry{padding:1.5rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);border:1px solid var(--borde,#e2dce1);border-radius:.875rem;font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-entry h3{margin:0 0 .75rem;font-size:1rem;font-weight:400}.ds-entry time{display:block;font-size:.8rem;color:var(--texto-secundario,#6b626d);margin-bottom:.75rem}.ds-entry-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}.ds-entry-head strong{display:inline-flex;align-items:center;gap:.6rem}.ds-entry-head strong span{width:.6rem;height:.6rem;border-radius:50%;background:var(--tono-emocion,#f6c650)}.ds-entry-intensity{font-size:.75rem;background:#ede5ef;color:var(--morado-fuerte,#30283d);padding:.25rem .6rem;border-radius:.5rem}.ds-entry-nuances{margin:.65rem 0;color:var(--texto-secundario,#6b626d);font-size:.9rem}.ds-entry-note{padding:.7rem 1rem;background:#eee9ed;border-radius:.5rem;line-height:1.65;overflow-wrap:anywhere}"
     }
   ],
   "narrative": {
@@ -309,12 +319,18 @@
         "name": "The Lectura Rule",
         "body": "La familia de marca permanece en sus superficies expresivas; los controles y datos mantienen la familia de interfaz.",
         "section": "typography"
+      },
+      {
+        "name": "The Motivos Dispersos Rule",
+        "body": "Los dibujos autorizados ocupan posiciones distintas en ambos ejes y permanecen detrás del contenido; no forman columnas ni reemplazan el logo o las cartas.",
+        "section": "elevation"
       }
     ],
     "dos": [
       "**Do** conservar logo, fotografía y cartas de la marca existente.",
       "**Do** mantener etiquetas visibles, foco de teclado y movimiento reducido.",
-      "**Do** comunicar el resultado confirmado por el servidor y conservar borradores ante errores recuperables."
+      "**Do** comunicar el resultado confirmado por el servidor y conservar borradores ante errores recuperables.",
+      "**Do** distribuir los dibujos autorizados en ambos ejes y mantenerlos subordinados a la lectura."
     ],
     "donts": [
       "**Don't** sustituir el catálogo del servidor por ejemplos visuales.",

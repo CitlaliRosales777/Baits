@@ -322,7 +322,9 @@ dialog::backdrop { background: rgb(40 32 50 / 45%); }
 @media (min-width:64rem) { .app-shell .chat-flotante { bottom:1.5rem; } .app-shell .chat-ventana { max-height:calc(100dvh - 7rem); } }
 
 /* Geometría de la marca: trazos tenues en las esquinas, fuera del contenido. */
-body { background-image:url('../img/fondo-calma.svg'); background-size:cover; background-position:center top; background-repeat:no-repeat; background-attachment:fixed; }
+/* Dibujos originales generados para Moodsitto por petición del usuario; detrás de superficies sólidas. */
+body { isolation:isolate; background-image:none; }
+
 .audio-bienestar { display:grid; gap:1.25rem; padding-block:2.5rem; border-bottom:1px solid var(--borde); }
 .audio-bienestar h2 { margin-top:0; }
 .audio-controles { display:grid; gap:1rem; align-content:start; padding:1.5rem; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); }
@@ -399,3 +401,102 @@ body { background-image:url('../img/fondo-calma.svg'); background-size:cover; ba
 .agenda-calendario progress::-webkit-progress-bar { background:#eee8ef; }
 .agenda-calendario progress::-webkit-progress-value { background:#657c6c; border-radius:1rem; }
 .agenda-calendario progress::-moz-progress-bar { background:#657c6c; border-radius:1rem; }
+
+/* Emociones y perfil comparten la escala, superficies y ritmo de la agenda. */
+.pagina-tracking .cabecera-diario, .perfil-cabecera { align-items:center; gap:1.25rem; margin-bottom:2rem; }
+.cabecera-diario p { max-width:58ch; margin:.65rem 0 0; color:var(--texto-secundario); font-size:1rem; }
+.pagina-tracking .contenido-tracking { max-width:85rem; width:100%; }
+.registro-layout, .historial-layout, .perfil-layout { display:grid; gap:1.5rem; align-items:start; }
+.registro-principal, .historial-resultados { min-width:0; }
+.registro-introduccion h2 { margin:0; font-size:1.2rem; }
+.registro-introduccion p { color:var(--texto-secundario); margin:.5rem 0 1rem; }
+.diario-acompanamiento, .perfil-lateral { display:grid; gap:1.5rem; min-width:0; }
+.diario-guia, .historial-herramientas, .perfil-privacidad, .perfil-sesion { padding:1.5rem; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); }
+.diario-guia h2, .diario-pausa h2, .perfil-privacidad h2, .perfil-sesion h2 { font-size:1.15rem; line-height:1.4; margin:0 0 1rem; }
+.diario-guia ol { margin:0; padding-left:1.25rem; }
+.diario-guia li { padding:0 0 1rem .3rem; font-size:.92rem; color:var(--texto-secundario); }
+.diario-guia li::marker { color:var(--morado); font-weight:650; }
+.diario-guia li:last-child { padding-bottom:0; }
+.diario-pausa { padding:1.5rem; background:#ede5ef; border-radius:var(--radio); }
+.diario-pausa > span { display:inline-flex; --tam-icono:1.6rem; margin-bottom:1rem; }
+.diario-pausa p, .perfil-privacidad p { color:var(--texto-secundario); font-size:.92rem; }
+.diario-pausa a, .perfil-privacidad a { display:flex; align-items:center; gap:.5rem; min-height:2.75rem; font-weight:600; font-size:.9rem; }
+.pagina-tracking #mazo { margin-top:1.25rem; }
+.pagina-tracking .carta.principal { min-height:12.5rem; padding:1.25rem; }
+.pagina-tracking #detalle .derecha { min-width:0; padding:1.5rem; border:1px solid var(--borde); border-radius:var(--radio); background:var(--blanco); }
+.registro-layout:has(#detalle.visible) .registro-introduccion, .registro-layout:has(#detalle.visible) .diario-acompanamiento { display:none; }
+.registro-layout:has(#detalle.visible) { grid-template-columns:1fr; }
+.pagina-tracking #detalle .acciones { position:static; background:transparent; border:0; padding:1rem 0 0; }
+.historial-cabecera { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem; }
+.historial-cabecera h2 { margin:0; font-size:1.4rem; }
+.historial-cabecera p { color:var(--texto-secundario); margin:.5rem 0 0; }
+.historial-herramientas h3 { font-size:1rem; margin:0 0 1rem; }
+.historial-herramientas .filtros-historial { padding:0; border:0; background:transparent; margin:0 0 1rem; grid-template-columns:1fr; }
+.historial-herramientas .historial-acciones { display:grid; gap:.65rem; }
+.historial-herramientas .historial-acciones button { width:100%; font-size:.85rem; }
+.historial-resultados { padding:1.5rem; min-height:21rem; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); }
+.historial-resultados #estado-historial:not(:empty) { max-width:38ch; margin:2rem auto; text-align:center; color:var(--texto-secundario); }
+.fecha-historial { margin:0 0 .75rem; font-size:1rem; }
+.fecha-historial:not(:first-child) { margin-top:2rem; }
+.entrada { margin:0; }
+.entrada time { display:block; font-size:.8rem; color:var(--texto-secundario); margin-bottom:.75rem; }
+.registro-emocion + .registro-emocion { margin-top:1.25rem; }
+.registro-emocion-cabecera { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem; }
+.registro-emocion-nombre { display:inline-flex; gap:.6rem; align-items:center; }
+.registro-emocion-nombre::before { content:''; width:.6rem; height:.6rem; border-radius:50%; background:var(--tono-emocion); }
+.registro-intensidad { font-size:.75rem; background:#ede5ef; color:var(--morado-fuerte); padding:.25rem .6rem; border-radius:.5rem; }
+.registro-matices { margin:.65rem 0; color:var(--texto-secundario); font-size:.9rem; }
+.registro-emocion .nota-entrada { margin:.75rem 0 0; line-height:1.65; overflow-wrap:anywhere; }
+/* Perfil de lectura a edición sin simular campos bloqueados. */
+.pagina-perfil .perfil-contenido { width:100%; max-width:85rem; margin:0; }
+.perfil-cabecera h1 { margin:0; font-size:2rem; }
+.perfil-identidad-cabecera { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid var(--borde); }
+.perfil-identidad-cabecera .identidad-perfil { margin:0; flex-wrap:nowrap; min-width:0; }
+.perfil-identidad-cabecera .identidad-perfil > div { min-width:0; }
+.perfil-identidad-cabecera h2 { overflow-wrap:anywhere; font-size:1.25rem; }
+.perfil-identidad-cabecera p { margin:.35rem 0 0; font-size:.8rem; }
+.perfil-identidad-cabecera .foto-perfil { flex-shrink:0; width:3.5rem; height:3.5rem; border:0; background:#ede5ef; }
+.perfil-layout .contenido-perfil { max-width:none; padding:1.5rem; text-align:left; }
+.perfil-layout .datos-perfil { gap:1.5rem; margin:1.75rem 0; }
+.perfil-layout .datos-perfil > div { padding-bottom:1rem; margin:0; border-bottom:1px solid var(--borde); }
+.perfil-layout .datos-perfil dt { color:var(--texto-secundario); font-size:.8rem; }
+.perfil-layout .datos-perfil dd { padding:0; background:transparent; font-size:1rem; border-radius:0; }
+.perfil-nota { margin:1.5rem 0 0; padding-top:1rem; border-top:1px solid var(--borde); font-size:.85rem; }
+.perfil-lateral .preferencias { margin:0; max-width:none; }
+.preferencia-fila { justify-content:space-between; gap:1rem; font-size:.95rem; }
+.perfil-layout .form-perfil h2 { font-size:1.15rem; margin-top:0; }
+.perfil-layout .form-perfil .acciones { position:static; justify-content:flex-start; background:transparent; padding:1rem 0 0; border:0; }
+.perfil-sesion .boton { width:100%; }
+@media (min-width:75rem) { .registro-layout, .perfil-layout { grid-template-columns:minmax(0,1fr) 17rem; } .historial-layout { grid-template-columns:17rem minmax(0,1fr); } }
+@media (min-width:90rem) { .pagina-tracking #mazo { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:39.99rem) { .pagina-tracking .carta.principal { padding:.9rem; min-height:11.5rem; } .pagina-tracking .carta-significado { font-size:.8rem; } .diario-guia, .historial-herramientas, .historial-resultados, .perfil-layout .contenido-perfil, .perfil-privacidad, .perfil-sesion { padding:1.25rem; } .perfil-identidad-cabecera .boton { width:100%; } .historial-cabecera .boton { width:100%; } .perfil-layout .datos-perfil { grid-template-columns:1fr; } }
+
+@media (max-width:39.99rem) {  }
+
+/* Motivos del mismo original, repartidos en dos dimensiones y con tamaños distintos. */
+.decoracion-sitio { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.dibujo-fondo { position:absolute; display:block; background-image:url('../img/fondo-dibujado.png'); background-size:768px 512px; background-repeat:no-repeat; opacity:.25; }
+.dibujo-flor { width:100px; height:145px; background-position:-5px -10px; left:2%; bottom:4%; transform:rotate(-14deg); }
+.dibujo-nube { width:145px; height:100px; background-position:-620px -5px; right:15%; top:1%; transform:rotate(6deg); }
+.dibujo-estrella { width:90px; height:100px; background-position:-5px -145px; left:48%; top:25%; transform:rotate(18deg); }
+.dibujo-corazon { width:95px; height:95px; background-position:-675px -145px; right:1%; top:57%; transform:rotate(-12deg); }
+.dibujo-libro { width:145px; height:115px; background-position:-5px -395px; left:35%; bottom:0; transform:rotate(9deg); }
+.dibujo-ramita { width:90px; height:130px; background-position:-690px -265px; left:1%; top:43%; transform:rotate(18deg); }
+.dibujo-estrella-pequena { width:90px; height:100px; background-position:-5px -145px; left:8%; top:9%; transform:scale(.65) rotate(-20deg); }
+.dibujo-corazon-pequeno { width:95px; height:95px; background-position:-675px -145px; left:66%; bottom:22%; transform:scale(.7) rotate(14deg); }
+.diario-pausa, .perfil-privacidad, .agenda-pausa { position:relative; overflow:hidden; }
+.diario-pausa::after, .perfil-privacidad::after, .agenda-pausa::after { content:''; position:absolute; right:-10px; bottom:0; width:100px; height:125px; pointer-events:none; background:url('../img/fondo-dibujado.png') -690px -265px / 768px 512px no-repeat; opacity:.15; }
+.diario-pausa > *, .perfil-privacidad > *, .agenda-pausa > * { position:relative; z-index:1; }
+@media (min-width:64rem) { .app-shell .decoracion-sitio { inset-inline-start:var(--sidebar); } }
+@media (max-width:39.99rem) { .dibujo-fondo { opacity:.2; } .dibujo-flor { bottom:17%; left:-1rem; transform:scale(.65) rotate(-14deg); } .dibujo-nube { right:-1rem; top:7%; transform:scale(.65) rotate(6deg); } .dibujo-estrella { left:25%; top:48%; transform:scale(.5) rotate(18deg); } .dibujo-corazon { top:30%; right:-1rem; transform:scale(.6) rotate(-12deg); } .dibujo-libro, .dibujo-ramita { display:none; } .dibujo-corazon-pequeno { bottom:13%; left:63%; } }
+
+/* La selección usa fondo tonal; las acciones conservan contraste también al pasar el puntero. */
+.app-shell .menu-principal .menu-enlace.destacado.activo { box-shadow:none; }
+.boton:not(.boton-secundario):hover { color:var(--blanco); background:var(--morado-fuerte); }
+.boton.boton-secundario:hover { color:var(--texto); background:var(--rosa); }
+
+.perfil-cabecera { display:flex; justify-content:flex-start; width:100%; text-align:left; }
+.perfil-cabecera > div { width:100%; }
+[data-icono="editar"] { --icono:url('../img/editar.svg'); }
+.historial-herramientas summary { min-height:2.75rem; font-weight:650; cursor:pointer; }
+.historial-herramientas[open] summary { margin-bottom:1rem; }

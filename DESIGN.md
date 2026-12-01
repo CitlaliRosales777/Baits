@@ -129,7 +129,7 @@ El titular principal de tareas usa `headline`; los encabezados de panel usan `ti
 
 La composición parte de una columna y amplía los grupos al disponer de espacio. Los puntos observados son 40 rem y 64 rem; la agenda incorpora su columna lateral desde 75 rem. Desde 64 rem, la aplicación dispone de navegación lateral de 15.5 rem; por debajo mantiene cinco destinos inferiores y espacio reservado con área segura.
 
-Los paneles usan separación de grupo y densidad moderada. El inicio organiza agenda y emociones recientes en dos columnas de distinta anchura en escritorio. Los documentos legales tienen medida máxima de 48 rem y margen lateral adaptable; los párrafos de apoyo se limitan habitualmente a 60–65 caracteres tipográficos.
+Los paneles usan separación de grupo y densidad moderada. El inicio organiza el resumen de agenda y emociones recientes en dos columnas de distinta anchura en escritorio. Los documentos legales tienen medida máxima de 48 rem y margen lateral adaptable; los párrafos de apoyo se limitan habitualmente a 60–65 caracteres tipográficos.
 
 ## Elevation & Depth
 
@@ -183,12 +183,29 @@ La aceptación inicial explica que Groq procesará mensajes y contexto personal;
 
 El reproductor de Cuidarme agrupa ambiente, volumen, duración y una única acción Reproducir/Detener. Tiene una columna en móvil y dos columnas de contenido desde 64 rem. Audio original sintetizado en el navegador, sin reproducción automática; cambiar ajustes o salir detiene el sonido. Las etiquetas y el estado escrito permanecen visibles.
 
-La decoración usa el SVG geométrico original `img/fondo-calma.svg`, con trazos rosa de opacidad 0.17 y rellenos de 0.10. El fondo cubre la página sin animación; formularios y paneles mantienen superficies sólidas.
+La decoración actual usa el original raster transparente `img/fondo-dibujado.png`, generado para esta entrega y solicitado expresamente por el usuario. Flores, nubes, estrellas, corazones, libro y ramita se recortan mediante sprites CSS y se distribuyen en ocho posiciones distintas de ambos ejes; no forman columnas ornamentales. El recurso se representa con escala de fondo 768 × 512 px. Sus opacidades son 0.25 en escritorio y 0.20 en móvil; los motivos de apoyo dentro de paneles usan 0.15. La decoración no recibe eventos, no se anima y queda detrás del contenido. En móvil se ocultan libro y ramita, y otros motivos reducen tamaño. Formularios y paneles mantienen superficies sólidas.
+
+Esta petición explícita autoriza el carácter dibujado a mano dentro de la identidad existente; no se convierte en una recomendación general de ilustración para otras marcas.
+
+**The Motivos Dispersos Rule.** Los dibujos autorizados ocupan posiciones distintas en ambos ejes y permanecen detrás del contenido; no forman columnas ni reemplazan el logo o las cartas.
+
+### Emotional journal and history
+
+El registro conserva las seis cartas del catálogo, su letra de marca y sus iconos. La superficie de tareas añade introducción y guía lateral desde 75 rem; el mazo usa dos columnas en móvil y tres en escritorio. Cada carta conserva nombre, significado y color. Al entrar al detalle desaparece la guía lateral para dar espacio a matices, intensidad y nota.
+
+El historial separa resumen, filtros y resultados. Desde 75 rem los filtros ocupan 17 rem a la izquierda. En móvil Buscar y filtrar es un desplegable, cerrado al llegar para mantener compacta la herramienta. Cada registro muestra fecha y hora, nombre de emoción con señal de color, matices, intensidad numérica y nota. El color complementa las etiquetas; no sustituye sus nombres ni expresa una evaluación clínica.
+
+### Personal profile
+
+El perfil presenta datos mediante pares de etiqueta y valor, sin simular campos de formulario deshabilitados. Una acción explícita abre la edición. En móvil la acción ocupa el ancho disponible; desde 75 rem la lectura personal y las herramientas laterales forman dos columnas, con una lateral de 17 rem. Preferencia de movimiento, privacidad y sesión permanecen en grupos identificables.
+
+La identidad utiliza iniciales decorativas y nombre completo; el nombre admite salto de línea. Los valores ausentes se expresan como Sin registrar. La edición conserva los datos ante un error recuperable y Cancelar devuelve el foco a la acción de origen.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** conservar logo, fotografía y cartas de la marca existente.
+- **Do** distribuir los dibujos autorizados en ambos ejes y mantenerlos subordinados a la lectura.
 - **Do** mantener etiquetas visibles, foco de teclado y movimiento reducido.
 - **Do** comunicar el resultado confirmado por el servidor y conservar borradores ante errores recuperables.
 

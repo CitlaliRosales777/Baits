@@ -172,6 +172,7 @@ function llenarPerfil(datos) {
         "perfil-usuario": datos.Username || "",
         "perfil-correo": datos.Email || "",
         "perfil-telefono": datos.Phone || "",
+        "perfil-emergencia": datos.EmergencyPhone || "",
         "perfil-nacimiento": Number.isFinite(nacimiento.getTime())
             ? nacimiento.toLocaleDateString("es-MX", { dateStyle: "long" })
             : ""

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mi perfil | Moodsitto</title>
     <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
-    <link rel="stylesheet" href="css/styles.css?v=20261201-burbuja-6">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
     <!-- Estilos de controles de acceso y documentos públicos. -->
-    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-burbuja-6">
-    <link rel="stylesheet" href="css/producto.css?v=20261201-burbuja-6">
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-producto-11">
 </head>
 <body class="pagina-perfil">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -29,22 +29,23 @@
     </header>
 
     <!-- contenido del perfil -->
-    <main id="contenido" tabindex="-1">
-        <section class="franja-perfil"><h1>Mi perfil</h1></section>
-        <section class="contenido-perfil" aria-labelledby="perfil-nombre">
-            <div class="identidad-perfil">
-                <span id="perfil-iniciales" class="foto-perfil perfil-iniciales" data-icono="perfil" aria-hidden="true"></span>
-                <h2 id="perfil-nombre">Mi cuenta</h2>
-            </div>
-            <dl class="datos-perfil" hidden>
-                <div><dt>Nombre de usuario</dt><dd id="perfil-usuario"></dd></div>
-                <div><dt>Correo electrónico</dt><dd id="perfil-correo"></dd></div>
-                <div><dt>Teléfono</dt><dd id="perfil-telefono"></dd></div>
-                <div><dt>Fecha de nacimiento</dt><dd id="perfil-nacimiento"></dd></div>
-            </dl>
-            <p id="mensaje-conexion" class="mensaje" role="status">Cargando perfil…</p>
-            <!-- PATCH solo de campos personales. Correo y credenciales requieren verificación propia. -->
-            <button type="button" class="boton" id="abrir-edicion-perfil">Editar mis datos</button>
+    <main id="contenido" class="perfil-contenido" tabindex="-1">
+        <header class="cabecera-diario perfil-cabecera"><div><h1>Mi perfil</h1><p>Tus datos, tus preferencias y tu espacio personal.</p></div></header>
+        <div class="perfil-layout">
+            <section class="contenido-perfil" aria-labelledby="perfil-nombre">
+                <div class="perfil-identidad-cabecera">
+                    <div class="identidad-perfil"><span id="perfil-iniciales" class="foto-perfil perfil-iniciales" data-icono="perfil" aria-hidden="true"></span><div><h2 id="perfil-nombre">Mi cuenta</h2><p class="mensaje-producto">Información de tu cuenta de Moodsitto</p></div></div>
+                    <button type="button" class="boton" id="abrir-edicion-perfil" data-icono="editar">Editar mis datos</button>
+                </div>
+                <p id="mensaje-conexion" class="mensaje" role="status">Cargando perfil…</p>
+                <dl class="datos-perfil" hidden>
+                    <div><dt>Nombre de usuario</dt><dd id="perfil-usuario"></dd></div>
+                    <div><dt>Correo electrónico</dt><dd id="perfil-correo"></dd></div>
+                    <div><dt>Teléfono</dt><dd id="perfil-telefono"></dd></div>
+                    <div><dt>Teléfono de emergencia</dt><dd id="perfil-emergencia"></dd></div>
+                    <div><dt>Fecha de nacimiento</dt><dd id="perfil-nacimiento"></dd></div>
+                </dl>
+                <!-- La edición conserva la identidad de cuenta; solo actualiza campos autorizados. -->
             <form id="editar-perfil" class="form-perfil" hidden>
                 <h2>Editar datos personales</h2>
                 <p class="mensaje-producto">Tu correo y nombre de usuario se conservan. Los campos con * son obligatorios.</p>
@@ -52,20 +53,24 @@
                     <div><label for="editar-nombre">Nombre *</label><input id="editar-nombre" name="Name" maxlength="45" autocomplete="given-name" required></div>
                     <div><label for="editar-apellido">Apellido paterno *</label><input id="editar-apellido" name="PaternalSurname" maxlength="25" autocomplete="family-name" required></div>
                     <div><label for="editar-materno">Apellido materno</label><input id="editar-materno" name="MaternalSurname" maxlength="25"></div>
-                    <div><label for="editar-telefono">Teléfono</label><input id="editar-telefono" name="Phone" type="tel" maxlength="15" pattern="\+?[0-9 ()\-]{7,15}" autocomplete="tel"></div>
-                    <div><label for="editar-emergencia">Teléfono de emergencia</label><input id="editar-emergencia" name="EmergencyPhone" type="tel" maxlength="15" pattern="\+?[0-9 ()\-]{7,15}"></div>
+                    <div><label for="editar-telefono">Teléfono</label><input id="editar-telefono" name="Phone" type="tel" maxlength="15" pattern="\+?[0-9 \(\)\-]{7,15}" autocomplete="tel"></div>
+                    <div><label for="editar-emergencia">Teléfono de emergencia</label><input id="editar-emergencia" name="EmergencyPhone" type="tel" maxlength="15" pattern="\+?[0-9 \(\)\-]{7,15}"></div>
                 </div>
                 <div class="acciones"><button type="submit" class="boton">Guardar cambios</button><button type="button" class="boton boton-secundario" id="cancelar-edicion-perfil">Cancelar</button></div>
             </form>
-            <p id="estado-perfil" class="mensaje" role="status" aria-live="polite"></p>
-            <button type="button" class="boton boton-secundario" id="cerrar-sesion" data-icono="salir">Cerrar sesión</button>
-        </section>
-        <section class="preferencias" aria-labelledby="titulo-preferencias">
-            <h2 id="titulo-preferencias">Tu experiencia</h2>
-            <label><input type="checkbox" id="preferencia-movimiento"> Reducir animaciones</label>
-            <p id="estado-preferencias" class="mensaje-producto" role="status">Esta preferencia se guarda solo en este navegador.</p>
-            <p class="mensaje-producto">Para conocer el tratamiento de tus datos, consulta el <a href="privacidad.html">aviso de privacidad</a>.</p>
-        </section>
+                <p id="estado-perfil" class="mensaje" role="status" aria-live="polite"></p>
+                <p class="perfil-nota mensaje-producto">El correo y el nombre de usuario identifican tu cuenta. Este formulario permite actualizar tus datos personales y de contacto.</p>
+            </section>
+            <aside class="perfil-lateral" aria-label="Preferencias y privacidad">
+                <section class="preferencias" aria-labelledby="titulo-preferencias">
+                    <h2 id="titulo-preferencias">A tu ritmo</h2>
+                    <label class="preferencia-fila"><span>Reducir animaciones</span><input type="checkbox" id="preferencia-movimiento"></label>
+                    <p id="estado-preferencias" class="mensaje-producto" role="status">Esta preferencia se guarda solo en este navegador.</p>
+                </section>
+                <section class="perfil-privacidad" aria-labelledby="titulo-privacidad-perfil"><h2 id="titulo-privacidad-perfil">Tus datos y tu privacidad</h2><p>Consulta cómo se usan tus datos y descarga tus registros emocionales desde el historial.</p><a href="trackingmazz0o.html#historial" data-icono="emociones">Abrir mis registros</a><a href="privacidad.html">Aviso de privacidad</a><a href="contacto.html">Contacto y soporte</a></section>
+                <section class="perfil-sesion" aria-labelledby="titulo-sesion"><h2 id="titulo-sesion">Tu sesión</h2><p class="mensaje-producto">Si compartes este equipo, cierra tu sesión al terminar.</p><button type="button" class="boton boton-secundario" id="cerrar-sesion" data-icono="salir">Cerrar sesión</button></section>
+            </aside>
+        </div>
     </main>
 
     <!-- pie de pagina -->
@@ -83,11 +88,12 @@
 </footer>
 
     <!-- conexion con la api -->
-    <script src="js/api.js?v=20261201-burbuja-6"></script>
+    <script src="js/api.js?v=20261201-producto-11"></script>
 
     <!-- datos del perfil y sesion -->
-    <script src="js/auth.js?v=20261201-burbuja-6"></script>
-    <script src="js/producto.js?v=20261201-burbuja-6"></script>
+    <script src="js/auth.js?v=20261201-producto-11"></script>
+    <script src="js/producto.js?v=20261201-producto-11"></script>
     <script src="js/chat-widget.js?v=20261201-burbuja-7"></script>
+    <script src="js/decoracion.js?v=20261201-producto-11"></script>
 </body>
 </html>

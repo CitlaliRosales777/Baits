@@ -17,3 +17,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Límites de entrega
 No anunciar preparación total para producción mientras falten infraestructura, contacto legal y recuperación de acceso reales. Pruebas con datos sintéticos identificados y comprobación separada de disponibilidad de API.
+
+## Extensión de emociones y perfil
+
+Mis emociones prioriza cartas y registro; la guía acompaña sin desplazar la selección.
+El historial permite buscar y filtrar; en móvil la herramienta se despliega a petición.
+Mi perfil distingue datos de lectura, formulario, preferencias y sesión. El usuario
+solicitó dibujos hechos a mano repartidos de forma irregular en varios lugares, sin
+columnas: la decoración conserva contraste y queda subordinada al contenido.
