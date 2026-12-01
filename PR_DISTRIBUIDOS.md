@@ -16,6 +16,6 @@ Añade laboratorios reales Spider, FederatedX y CONNECT, con datos físicamente 
 
 ## Alcance y limitaciones
 
-La matriz integral distingue resultados actuales de históricos. La arquitectura elegida es exclusivamente MariaDB y MongoDB; SQL Server y Durus quedan fuera de alcance. Los plugins MariaDB se instalaron solo en el coordinador aislado. La coordinación XA es académica, no un gestor 2PC de producción. HP tuvo una lectura inicial con runners activos, pero la comprobación final quedó sin confirmar por desconexión Tailscale; también se probó la LAN. No se modificaron sus servicios.
+La matriz integral distingue resultados actuales de históricos. La arquitectura elegida es exclusivamente MariaDB y MongoDB; SQL Server y Durus quedan fuera de alcance. Los plugins MariaDB se instalaron solo en el coordinador aislado. La coordinación XA es académica, no un gestor 2PC de producción. El HP se reconectó: la lectura final confirmó MariaDB y ambos runners activos, réplica IO/SQL Yes y 0 segundos de retraso. Se renovó el inventario de los tres nodos. No se modificaron sus servicios. La verificación puntual no sustituye una prueba de failover operativo.
 
 Evidencias JSON y documentación en `laboratorio/distribuido/evidencias/` y `docs/pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md`. No fusionar automáticamente.

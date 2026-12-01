@@ -26,7 +26,7 @@ La autoprueba gráfica usa mocks únicamente en los controles antiguos de recupe
 
 Los nuevos contenedores VPS consumieron aproximadamente 112.4 MiB para el coordinador y 90.0 MiB para el fragmento. El VPS mantuvo unos 2.5 GiB disponibles. Los puertos 13372/13373 se observaron únicamente en 127.0.0.1. Los contenedores operativos `moodsitto-mariadb-vps`, `moodsitto-maxscale`, `hbbs` y `hbbr` conservaron su actividad.
 
-En la lectura inicial exitosa del HP, ambos runners y MariaDB estaban activos. Luego el equipo dejó de responder a SSH y Tailscale lo mostró Online=False con la misma IP. Por eso no se acredita aquí una lectura final de sus runners. No se emitieron órdenes de instalación, detención ni reinicio al HP.
+El HP presentó una desconexión temporal y después volvió a responder por Tailscale y SSH. La [lectura final](hp-reconectado.json) confirmó MariaDB y ambos runners activos, réplica IO/SQL Yes y retraso de 0 segundos. El [inventario renovado](inventario-motores-hp-recuperado.json) terminó correctamente en Windows fijo, HP y VPS. No se emitieron órdenes de instalación, detención ni reinicio al HP.
 
 ## Pendientes explícitos
 
@@ -40,6 +40,6 @@ La imagen del coordinador instala Spider y CONNECT fijados a la versión exacta 
 
 La [integración heterogénea](../../laboratorio/distribuido/evidencias/20261201T070719Z-Heterogeneo.json) leyó el catálogo real autenticado del replica set rsMoodsitto, cuyo primario reportó 100.94.145.63:27017. Se crearon dos referencias sintéticas en MariaDB y se reconstruyeron sus nombres por aplicación. MongoDB fue exclusivamente de lectura: no se consultaron diarios ni se modificaron documentos. No se declara una transacción atómica entre motores.
 
-El panel se amplió a 33 pruebas y 13 categorías nuevas, con CONNECT y MariaDB/MongoDB como acciones separadas. El alcance pendiente de HP se detalla en [el diagnóstico por Tailscale y LAN](RED_HP_2026-11-30.md). La prueba histórica de replicación/failover y los respaldos operativos no se reemplazan por los resultados de este laboratorio.
+El panel se amplió a 33 pruebas y 13 categorías nuevas, con CONNECT y MariaDB/MongoDB como acciones separadas. La desconexión y recuperación del HP se detallan en [el diagnóstico por Tailscale y LAN](RED_HP_2026-11-30.md). La prueba histórica de replicación/failover y los respaldos operativos no se reemplazan por los resultados de este laboratorio.
 
 La validación final pasó siete pruebas Python, el SelfTest PS 5.1 de 33 pruebas y el UiSmokeTest. Esta última ejecución confirmó el estado ACTIVE de los tres plugins reales mediante PowerShell → Python → SSH/SQL y exportó `reporte-pruebas-20261130-231118.md`. [Resultado de plugins de la arquitectura elegida](../../laboratorio/distribuido/evidencias/20261201T071117Z-Adicionales.json).

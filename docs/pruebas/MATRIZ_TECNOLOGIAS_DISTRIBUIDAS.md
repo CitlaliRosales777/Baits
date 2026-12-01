@@ -22,7 +22,7 @@ Fecha de revisión: 30 de noviembre de 2026, America/Tijuana. Las marcas histór
 | Espejado / failover SQL | MaxScale y réplica asíncrona histórica | Windows fijo, HP y VPS | Reportes de recuperación ya existentes | No es espejado síncrono; cobertura de esta revisión limitada | PARCIAL |
 | MongoDB replica set y mayoría | Implementación histórica, 3 miembros | VPS / Windows fijo / laptop | Scripts y pruebas de panel existentes | No se vuelve a ejecutar una caída operativa en esta ampliación | PARCIAL |
 | Alta disponibilidad del laboratorio Spider/FederatedX | Un coordinador y dos fragmentos | Laptop y VPS | E2 mide indisponibilidad y retorno | No hay réplica de fragmentos ni coordinador redundante; un nodo sigue siendo punto de fallo | PENDIENTE |
-| HP y runners al cierre | Lectura inicial activa; pérdida posterior de conectividad | HP Ubuntu | SSH y Tailscale posteriores sin respuesta; Online=False | No puede acreditarse una nueva lectura final hasta reconectar | BLOQUEADO |
+| HP y runners al cierre | Reconectado; MariaDB y ambos runners activos | HP Ubuntu | `hp-reconectado.json`: SSH correcto, réplica IO/SQL Yes, retraso 0 segundos | Lectura puntual; no acredita failover ni continuidad futura | APROBADO |
 | Respaldos y DR operativos | Scripts/timers históricos | HP y VPS | Evidencias previas; nueva restauración solo laboratorio | Copia cifrada externa y simulacro integral requieren validación adicional | PARCIAL |
 | Bases heterogéneas MariaDB/MongoDB | Ambos motores reales autenticados | MariaDB aislado y catálogo MongoDB del replica set | E6: lectura del catálogo y reconstrucción de 2 referencias SQL por aplicación | No es un JOIN SQL remoto ni una transacción atómica entre motores; MongoDB solo lectura | APROBADO |
 | CONNECT Engine | ACTIVE en MariaDB Linux 11.8.6 de laboratorio | Coordinador aislado VPS y tabla InnoDB remota | E5: CRUD MYSQL remoto y verificación del archivo CSV físico de 2 filas | La biblioteca de Windows sigue NOT INSTALLED; no se toca producción | APROBADO |
@@ -46,5 +46,6 @@ El equipo confirmó el 30 de noviembre de 2026 que los motores elegidos son Mari
 - [Inventario operativo de solo lectura](inventario-motores-2026-11-30.json).
 - [Bibliotecas disponibles, incluido Spider/CONNECT en Windows](compatibilidad-motores-2026-11-30.json). HP no respondió en esta segunda lectura.
 - [Diagnóstico del HP por Tailscale y LAN](RED_HP_2026-11-30.md).
+- [Cierre tras reconectar el HP](hp-reconectado.json) e [inventario renovado de los tres nodos](inventario-motores-hp-recuperado.json).
 
 La evidencia usa UTC en JSON. Por ejemplo, `2026-12-01T06:41Z` corresponde al 30 de noviembre a las 22:41 en Tijuana.

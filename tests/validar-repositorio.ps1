@@ -20,6 +20,7 @@ $required=@(
  'laboratorio\distribuido\ejecutar.ps1','laboratorio\distribuido\Dockerfile',
  'laboratorio\distribuido\leer-mongo.ps1','laboratorio\distribuido\consultar-catalogo.js',
  'laboratorio\distribuido\diagnostico-red-hp.py',
+ 'laboratorio\distribuido\verificar-hp.ps1',
  'docs\pruebas\MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md'
 )
 foreach($f in $required){if(-not(Test-Path (Join-Path $Repo $f))){throw "Falta $f"}}
