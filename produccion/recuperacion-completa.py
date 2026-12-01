@@ -225,6 +225,13 @@ class Recovery:
         self.results.append({'Test':'MongoDB authentication enforced / keyfile / three members','Status':'APROBADO','UnauthenticatedReadRejected':True})
 
     def start_proxies(self):
+        # Las imágenes oficiales asignan distintos UID/GID según su distribución base.
+        ids=docker(['run','--rm','--name',PREFIX+'-client-c','--network','none','--label',LABEL,
+                    '--memory','64m','--cpus','.25','--entrypoint','sh',self.proxy_image,
+                    '-c','id -u maxscale; id -g maxscale']).decode().split()
+        if len(ids)!=2 or any(not value.isdigit() or not 0<int(value)<65536 for value in ids):
+            raise RuntimeError('No se identificó la cuenta de servicio del proxy')
+        uid,gid=ids
         for letter in 'ab':
             cfg=configparser.ConfigParser(interpolation=None)
             cfg['maxscale']={'threads':'1','admin_enabled':'false',**{k:'/var/lib/maxscale' for k in ['logdir','cachedir','datadir','piddir','persistdir']}}
@@ -238,10 +245,11 @@ class Recovery:
             text=io.StringIO();cfg.write(text,space_around_delimiters=False)
             path=self.folder/('proxy-'+letter+'.cnf');path.write_text(text.getvalue())
             docker(['run','-d','--name',PREFIX+'-proxy-'+letter,'--network',PREFIX,'--network-alias','proxy-'+letter,'--label',LABEL,
+                    '--user',uid+':'+gid,'--entrypoint','maxscale',
                     '--memory','128m','--memory-swap','128m','--cpus','.25','--pids-limit','96','--cap-drop','ALL',
                     '--security-opt','no-new-privileges','--read-only','--tmpfs','/tmp:rw,nosuid,size=16m',
-                    '--tmpfs','/var/lib/maxscale:rw,uid=999,gid=999,mode=0750,size=32m',
-                    '--mount','type=bind,source='+str(path)+',target=/etc/maxscale.cnf,readonly',self.proxy_image])
+                    '--tmpfs',f'/var/lib/maxscale:rw,uid={uid},gid={gid},mode=0750,size=32m',
+                    '--mount','type=bind,source='+str(path)+',target=/etc/maxscale.cnf,readonly',self.proxy_image,'--nodaemon','--log=stdout'])
 
     def app_sql(self,proxy):
         credential=self.request['app']
@@ -304,6 +312,7 @@ class Recovery:
         try:
             self.boot();self.restore_sql();self.restore_mongo();self.secure_mongo();self.test_cluster()
             return {'ObservedAtUtc':datetime.now(timezone.utc).isoformat(),'Status':'APROBADO',
+                    'Images':{'sql':self.sql_image,'mongo':self.mongo_image,'proxy':self.proxy_image},
                     'OriginalSourcesUsedDuringRecovery':False,'FreshSqlNodes':3,'FreshMongoNodes':3,
                     'InternalDockerNetwork':True,'Seconds':round(time.monotonic()-started,3),'Results':self.results}
         except Exception as error:

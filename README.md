@@ -10,7 +10,8 @@ escritura sintética con rollback y APIcore HTTP 200; los runners conservaron su
 PID y cero reinicios. La recuperación desde el paquete cifrado reconstruyó tres
 MariaDB, tres MongoDB, usuarios y dos proxies aislados, comparó datos y verificó
 conmutación y reintegración. El panel registra 40 pruebas. Consultar la
-[guía de producción y límites](produccion/README.md) y la
+[guía de producción y límites](produccion/README.md), el
+[cierre con recuperación de SO nuevo](docs/pruebas/CIERRE_RESILIENCIA_2026-12-01.md) y la
 [matriz actual](docs/pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md).
 
 ## Verificación anterior del 30 de noviembre de 2026

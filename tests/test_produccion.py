@@ -54,6 +54,12 @@ class ProductionSafetyTests(unittest.TestCase):
             self.assertEqual(1,docker.call_count)
             self.assertEqual('ps',docker.call_args[0][0][0])
 
+    def test_proxy_image_must_provide_a_non_root_service_account(self):
+        recovery=object.__new__(dr.Recovery);recovery.proxy_image='imagen-sintetica'
+        with patch.object(dr,'docker',return_value=b'0\n0\n') as docker:
+            with self.assertRaises(RuntimeError):recovery.start_proxies()
+            self.assertEqual(1,docker.call_count)
+
     def test_hp_low_memory_prevents_deployment_without_stopping_runners(self):
         with patch.object(ha,'remote',return_value=b'active\nactive\n400000\n') as remote:
             with self.assertRaises(RuntimeError):ha.hp_health()

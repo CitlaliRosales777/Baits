@@ -1,0 +1,35 @@
+{
+  "ObservedAtUtc": "2026-12-01T10:47:51.589729+00:00",
+  "Source": "Egreso HTTPS observado mediante ipify; direcciones públicas no publicadas",
+  "EgressGroups": [
+    [
+      "HP",
+      "Windows fijo",
+      "Laptop"
+    ],
+    [
+      "VPS"
+    ]
+  ],
+  "PowerObservation": {
+    "HP": [],
+    "Windows fijo": [],
+    "Laptop": {
+      "EstimatedChargeRemaining": 98,
+      "BatteryStatus": 2
+    },
+    "VPS": []
+  },
+  "Unknown": [],
+  "IndependentPowerOrInternetCircuitsCertified": false,
+  "DirectPeerPaths": {
+    "HP": {
+      "ExitCode": 0,
+      "Observation": "pong from ubuntu-hp (100.112.196.81) via [IPv6 directa]:41641 in 2ms"
+    },
+    "Windows fijo": {
+      "ExitCode": 0,
+      "Observation": "pong from desktop-smecf2n (100.89.172.17) via 192.168.1.66:41641 in 2ms"
+    }
+  }
+}

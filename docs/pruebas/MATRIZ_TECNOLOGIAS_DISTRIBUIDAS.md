@@ -68,3 +68,13 @@ La evidencia usa UTC en JSON. Por ejemplo, `2026-12-01T06:41Z` corresponde al 30
 - [Pérdida conjunta real de servicios del VPS](perdida-servicios-vps.json): 18,125 segundos observados para confirmar escritura SQL/MongoDB desde otros equipos; sin apagar el VPS.
 - [Transacciones GTID del escritor promovido](reintegracion-escritor-nuevo.json): inserción y limpieza comprometidas verificadas en los tres nodos.
 - [Segunda custodia del paquete cifrado](paquete-segunda-custodia.json) y su ejecución diaria en `continuidad-produccion.json`.
+
+| Ensayo adicional | Alcance y resultado |
+|---|---|
+| SO nuevo en Windows fijo | `recuperacion-so-nuevo.json`: Ubuntu/Hyper-V, tres SQL y tres MongoDB restaurados, cuentas/índices/validadores, dos proxies, caída/reintegración y limpieza de VM/switch/disco aprobadas. Artefactos en caché; no acredita pérdida simultánea de los cuatro hosts. |
+
+[Cierre operativo actualizado](CIERRE_RESILIENCIA_2026-12-01.md).
+
+| Criterio de producción | Estado | Condición |
+|---|---|---|
+| Licencia de MaxScale 24.02 con tres servidores | PENDIENTE | Confirmar suscripción o completar sustitución libre; ver cierre de resiliencia. Las comprobaciones funcionales aprobadas no acreditan derecho de uso productivo. |

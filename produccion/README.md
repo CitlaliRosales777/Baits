@@ -4,6 +4,12 @@ Equipos autorizados: Windows fijo, laptop, HP Ubuntu y VPS. Solo MariaDB y Mongo
 El laboratorio distribuido tiene datos sintéticos y no forma parte de las consultas
 operativas de Moodsitto.
 
+Antes de declarar producción debe resolverse la [condición de licencia del proxy
+activo](../docs/pruebas/CIERRE_RESILIENCIA_2026-12-01.md). MaxScale 24.02 con tres
+servidores requiere revisar su permiso de uso; las pruebas de desarrollo no
+acreditan una suscripción. El candidato GPL se ensaya aparte y no se despliega
+automáticamente por haber pasado una prueba funcional.
+
 ## Estado y conmutación
 
 ```powershell

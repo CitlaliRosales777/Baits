@@ -1,11 +1,16 @@
 {
-  "ObservedAtUtc": "2026-12-01T08:44:06.271979+00:00",
+  "ObservedAtUtc": "2026-12-01T10:47:57.136922+00:00",
   "Status": "APROBADO",
+  "Images": {
+    "sql": "mariadb@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a5821d6da7577",
+    "mongo": "mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01",
+    "proxy": "mariadb/maxscale@sha256:8db6aefe5dc4fa6eb90578efc76be868d133a59cae28e95f09aae00244221b2a"
+  },
   "OriginalSourcesUsedDuringRecovery": false,
   "FreshSqlNodes": 3,
   "FreshMongoNodes": 3,
   "InternalDockerNetwork": true,
-  "Seconds": 228.875,
+  "Seconds": 245.046,
   "Results": [
     {
       "Test": "Recovery network cannot reach operational database endpoints",
@@ -28,7 +33,7 @@
     {
       "Test": "MongoDB full archive / oplog / BSON / indexes / validators / auth",
       "Status": "APROBADO",
-      "ExactBsonHashes": true
+      "CanonicalBsonHashesMatch": true
     },
     {
       "Test": "MongoDB authentication enforced / keyfile / three members",
@@ -40,7 +45,7 @@
       "Status": "APROBADO",
       "SqlWriter": 112,
       "MongoWriter": "mongo-b",
-      "Seconds": 23.266
+      "Seconds": 16.547
     },
     {
       "Test": "Recovered nodes rejoined SQL GTID and MongoDB replica set",

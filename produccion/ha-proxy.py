@@ -47,7 +47,7 @@ def config_text(original, host, cooperative):
     config.read_string(original)
     config['maxscale']['threads']='1'
     config['maxscale']['admin_enabled']='false'
-    # Directorios escribibles del volumen propio; el contenedor ejecuta como fredy, sin capacidades.
+    # Directorios escribibles del volumen propio para la cuenta de servicio, sin capacidades.
     for key in ('logdir','cachedir','piddir','persistdir','datadir'):
         config['maxscale'][key]='/var/lib/maxscale/'+key
     config['APIcoreListener']['address']=host
