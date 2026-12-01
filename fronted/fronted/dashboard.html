@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mi espacio | Moodsitto</title>
     <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-profesional-2">
     <!-- Estilos de controles de acceso y documentos públicos. -->
-    <link rel="stylesheet" href="css/acceso-legal.css">
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-profesional-2">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-profesional-2">
 </head>
 <body class="inicio-app">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -29,8 +30,8 @@
     <main id="contenido" class="tablero" tabindex="-1">
         <section class="cabecera-tablero" aria-labelledby="saludo-tablero">
             <div>
-                <time id="fecha-tablero" class="fecha-tablero"></time>
                 <h1 id="saludo-tablero">Mi espacio</h1>
+                <time id="fecha-tablero" class="fecha-tablero"></time>
                 <div id="pendiente-hoy" class="pendiente-hoy" hidden>
                     <span data-icono="calendario" aria-hidden="true"></span>
                     <p><strong id="titulo-pendiente-hoy"></strong><span id="detalle-pendiente-hoy"></span></p>
@@ -38,9 +39,17 @@
             </div>
         </section>
 
+        <!-- Acciones principales del espacio personal, disponibles incluso sin registros. -->
+        <section class="checkin-inicio" aria-labelledby="titulo-checkin">
+          <div><h2 id="titulo-checkin">¿Cómo llegas hoy?</h2><p>No necesitas tenerlo todo claro para empezar. Puedes escribirlo o tomarte una pausa.</p></div>
+          <div class="inicio-acciones">
+            <a href="trackingmazz0o.html" class="boton" data-icono="agregar">Registrar emoción</a>
+            <a href="bienestar.html" class="boton boton-secundario" data-icono="cuidar">Un momento para cuidarme</a>
+          </div>
+        </section>
         <div class="contenido-tablero">
             <div class="agenda-tablero">
-                <section class="recordatorios" aria-labelledby="titulo-recordatorios">
+                <section class="recordatorios" id="agenda" aria-labelledby="titulo-recordatorios">
                     <div class="cabecera-recordatorios">
                         <div>
                             <h2 id="titulo-recordatorios">Mis recordatorios</h2>
@@ -74,6 +83,7 @@
                     <!-- Anuncia la carga y los errores sin mover el foco del formulario. -->
                     <p id="estado-recordatorios" role="status" aria-live="polite"></p>
                     <p class="sin-recordatorios" role="status" aria-live="polite" hidden>No tienes recordatorios para este día.</p>
+                    <button type="button" id="reintentar-recordatorios" class="boton boton-secundario" hidden>Volver a cargar la agenda</button>
                 </section>
             </div>
             <section class="emociones-tablero" aria-labelledby="titulo-emociones-tablero">
@@ -82,6 +92,11 @@
                     <p id="estado-emociones-tablero" role="status"></p>
                     <ul id="lista-emociones-tablero" class="lista-emociones-tablero" hidden></ul>
                     <a href="trackingmazz0o.html#historial" id="enlace-historial-tablero" class="enlace-historial-tablero" data-icono="siguiente" hidden>Ver historial</a>
+                    <div class="emociones-invitacion">
+                        <h3>¿Cómo te sientes ahora?</h3>
+                        <p>Elige una carta, reconoce sus matices y dedica un momento a escribirlo.</p>
+                        <a href="trackingmazz0o.html" class="boton boton-secundario" data-icono="emociones">Abrir mis cartas</a>
+                    </div>
                 </div>
             </section>
         </div>
@@ -95,7 +110,7 @@
                 <select id="tipo-recordatorio">
                     <option value="medicamento">Medicamento</option>
                     <option value="cita">Cita médica</option>
-                    <option value="actividad">Actividad</option>
+                    <option value="actividad" selected>Actividad</option>
                     <option value="otro">Otro</option>
                 </select>
             </div>
@@ -157,8 +172,9 @@
         <!-- Información legal accesible desde cualquier pantalla. -->
     <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
 </footer>
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/api.js?v=20261201-profesional-2"></script>
+    <script src="js/auth.js?v=20261201-profesional-2"></script>
+    <script src="js/producto.js?v=20261201-profesional-2"></script>
+    <script src="js/main.js?v=20261201-profesional-2"></script>
 </body>
 </html>

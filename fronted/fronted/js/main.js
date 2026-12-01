@@ -17,6 +17,10 @@ let recordatorios = [];
 let recordatoriosCargados = false;
 let cargaRecordatorios;
 let guardandoRecordatorio = false;
+let recordatorioEditando = null;
+const reintentarRecordatorios = document.getElementById('reintentar-recordatorios');
+reintentarRecordatorios?.addEventListener('click', () => cargarRecordatorios());
+window.addEventListener('online', () => cargarRecordatorios(true));
 
 function esInterrupcionDeRecordatorios(error) {
     return error.status === 0 || (error.status >= 500 && error.status < 600);
@@ -26,8 +30,11 @@ function esInterrupcionDeRecordatorios(error) {
 function cargarRecordatorios(reconectando = false) {
     if (!listaRecordatorios || !sesion.token() || cargaRecordatorios) return;
     estadoRecordatorios.textContent = reconectando ? "Reconectando con APIcore…" : "Cargando recordatorios…";
+    reintentarRecordatorios.hidden = true;
+    listaRecordatorios.setAttribute('aria-busy', 'true');
     cargaRecordatorios = (async () => {
-        for (let espera = 1000; sesion.token(); espera = Math.min(espera * 2, 4000)) {
+        // Reintentos acotados: el usuario conserva el control si el servicio sigue caído.
+        for (let intento = 0; intento < 3 && sesion.token(); intento++) {
             try {
                 const respuesta = await api("GET", rutaRecordatorios, undefined, AbortSignal.timeout(7000));
                 if (!Array.isArray(respuesta?.data)) throw new Error("No se pudo leer la lista de recordatorios.");
@@ -40,15 +47,18 @@ function cargarRecordatorios(reconectando = false) {
             } catch (error) {
                 if (!esInterrupcionDeRecordatorios(error)) {
                     estadoRecordatorios.textContent = error.message;
+                    reintentarRecordatorios.hidden = false;
                     return;
                 }
                 if (estadoRecordatorios.textContent !== "Reconectando con APIcore…") {
                     estadoRecordatorios.textContent = "Reconectando con APIcore…";
                 }
-                await new Promise(resolve => setTimeout(resolve, espera));
+                if (intento < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (intento + 1)));
             }
         }
-    })().finally(() => { cargaRecordatorios = undefined; });
+        estadoRecordatorios.textContent = 'No pudimos actualizar tu agenda. Revisa tu conexión y vuelve a intentar. Los datos visibles pueden estar desactualizados.';
+        reintentarRecordatorios.hidden = false;
+    })().finally(() => { cargaRecordatorios = undefined; listaRecordatorios.removeAttribute('aria-busy'); });
 }
 
 // formato de fecha
@@ -85,6 +95,7 @@ async function guardarCambio(metodo, registro, aplicar) {
         return false;
     }
     guardandoRecordatorio = true;
+    listaRecordatorios.querySelectorAll('.acciones-recordatorio button').forEach(boton => { boton.disabled = true; });
     try {
         await api(metodo, rutaRecordatorios + "/" + registro.id, metodo === "PUT" ? registro : undefined, AbortSignal.timeout(7000));
         aplicar();
@@ -101,6 +112,7 @@ async function guardarCambio(metodo, registro, aplicar) {
         return false;
     } finally {
         guardandoRecordatorio = false;
+        listaRecordatorios.querySelectorAll('.acciones-recordatorio button').forEach(boton => { boton.disabled = false; });
     }
 }
 
@@ -141,6 +153,7 @@ function crearRecordatorio(r, fecha) {
         ${contenidoNombre}
         <span class="hora-nueva"></span>
         <div class="acciones-recordatorio">
+            <button type="button" class="editar-recordatorio" data-icono="ajustes" aria-label="Editar recordatorio"></button>
             <button type="button" class="completar"
                     data-icono="confirmar" aria-label="marcar como realizado" aria-pressed="false"></button>
             <button type="button" class="descartar"
@@ -334,9 +347,10 @@ if (listaRecordatorios) {
         // marcar como realizado
         if (boton.classList.contains("completar")) {
             const fecha = recordatorio.dataset.fecha;
-            const completados = registro.completados.includes(fecha)
-                ? registro.completados.filter(d => d !== fecha)
-                : [...registro.completados, fecha];
+            const realizados = registro.completados || [];
+            const completados = realizados.includes(fecha)
+                ? realizados.filter(d => d !== fecha)
+                : [...realizados, fecha];
             await guardarCambio("PUT", {...registro, completados}, () => {
                 registro.completados = completados;
                 mostrarRecordatorios();
@@ -344,15 +358,25 @@ if (listaRecordatorios) {
             });
         }
 
-        // eliminar recordatorio
+        // La edición reutiliza el mismo identificador y conserva las fechas completadas.
+        if (boton.classList.contains('editar-recordatorio')) {
+            if (guardandoRecordatorio) return;
+            recordatorioEditando = registro;
+            document.getElementById('titulo-modal-recordatorio').textContent = 'Editar recordatorio';
+            document.getElementById('guardar-recordatorio').textContent = 'Guardar cambios';
+            const valores = { 'tipo-recordatorio': registro.tipo, 'nombre-recordatorio': registro.nombre, 'dosis-recordatorio': registro.dosis || '', 'hora-recordatorio': registro.hora, 'fecha-inicio': registro.inicio, 'fecha-fin': registro.fin, 'repeticion-recordatorio': registro.repeticion };
+            Object.entries(valores).forEach(([id, valor]) => { document.getElementById(id).value = valor || ''; });
+            document.querySelectorAll('#dias-repeticion input').forEach(input => { input.checked = (registro.diasSemana || []).includes(Number(input.value)); });
+            actualizarOpciones();
+            document.getElementById('panel-recordatorio').showModal();
+        }
+
+        // Confirmar también el borrado de recordatorios únicos evita pérdidas accidentales.
         if (boton.classList.contains("descartar")) {
-            // al eliminar una serie tambien se borran los otros dias
-            if (registro.repeticion !== "una") {
-                const aceptar = confirm(
-                    `¿Eliminar "${registro.nombre}" de todos los días programados?`
-                );
-                if (!aceptar) return;
-            }
+            const aceptar = await confirmarProducto('¿Eliminar este recordatorio?', registro.repeticion !== 'una'
+                ? `Se eliminará “${registro.nombre}” de todos los días programados.`
+                : `Se eliminará “${registro.nombre}”. Esta acción no se puede deshacer.`);
+            if (!aceptar) return;
             await guardarCambio("DELETE", registro, () => {
                 recordatorios = recordatorios.filter(r => r.id !== registro.id);
                 mostrarRecordatorios();
@@ -403,7 +427,12 @@ if (formRecordatorio && listaRecordatorios) {
     fechaInicio?.addEventListener("change", actualizarOpciones);
     actualizarOpciones();
 
-    botonNuevo.addEventListener("click", () => modal.showModal());
+    botonNuevo.addEventListener("click", () => {
+        recordatorioEditando = null;
+        document.getElementById('titulo-modal-recordatorio').textContent = 'Nuevo recordatorio';
+        botonGuardar.textContent = 'Guardar recordatorio';
+        modal.showModal();
+    });
     botonCancelar.addEventListener("click", () => modal.close());
     modal.addEventListener("cancel", evento => {
         if (botonGuardar.disabled) evento.preventDefault();
@@ -412,6 +441,9 @@ if (formRecordatorio && listaRecordatorios) {
         formRecordatorio.reset();
         fechaInicio.value = fechaSeleccionada;
         mensaje.textContent = "";
+        recordatorioEditando = null;
+        delete formRecordatorio.dataset.pendiente;
+        delete formRecordatorio.dataset.idPendiente;
         actualizarOpciones();
     });
 
@@ -444,14 +476,14 @@ if (formRecordatorio && listaRecordatorios) {
         }
 
         // Reutiliza el identificador al reenviar los mismos datos.
-        const datos = {tipo, nombre, hora, dosis, inicio, fin, repeticion, diasSemana, completados: []};
+        const datos = {tipo, nombre, hora, dosis, inicio, fin, repeticion, diasSemana, completados: recordatorioEditando?.completados || []};
         const huella = JSON.stringify(datos);
         if (formRecordatorio.dataset.pendiente !== huella) {
             formRecordatorio.dataset.pendiente = huella;
             formRecordatorio.dataset.idPendiente = crypto.randomUUID();
         }
         const nuevo = {
-            id: formRecordatorio.dataset.idPendiente, ...datos
+            id: recordatorioEditando?.id || formRecordatorio.dataset.idPendiente, ...datos
         };
         // busca el primer dia en que corresponde este recordatorio
         let primeraFecha = inicio;

@@ -13,7 +13,7 @@ function mostrarMensaje(elemento, texto, esError = false) {
 /* evita enviar un formulario dos veces */
 async function conBotonOcupado(formulario, textoOcupado, tarea) {
     const boton = formulario.querySelector('button[type="submit"]');
-    if (!boton) return;
+    if (!boton || boton.disabled) return;
 
     const textoOriginal = boton.textContent;
     boton.disabled = true;
@@ -29,7 +29,7 @@ async function conBotonOcupado(formulario, textoOcupado, tarea) {
 
 function destinoTrasLogin() {
     const destino = new URLSearchParams(location.search).get("volver") || "";
-    return paginasPrivadas.includes(destino.split("#")[0]) ? destino : "dashboard.html";
+    return [...paginasPrivadas, 'bienestar.html'].includes(destino.split("#")[0]) ? destino : "dashboard.html";
 }
 
 /* protege las paginas del usuario */
@@ -40,8 +40,21 @@ if (paginasPrivadas.includes(paginaActual) && !sesion.token()) {
 /* iniciar sesion */
 const formularioLogin = document.getElementById("login-form");
 
+// Cualquier petición autenticada puede detectar una sesión vencida, no solo el perfil.
+window.addEventListener('moodsitto:sesion-vencida', () => {
+    if (paginasPrivadas.includes(paginaActual)) {
+        location.replace('login.html?motivo=sesion&volver=' + encodeURIComponent(paginaActual + location.hash));
+    }
+});
+
 if (formularioLogin) {
     const mensaje = document.getElementById("login-mensaje");
+    if (new URLSearchParams(location.search).get('motivo') === 'sesion') {
+        mostrarMensaje(mensaje, 'Tu sesión terminó. Inicia sesión para continuar.');
+    }
+    if (new URLSearchParams(location.search).get('motivo') === 'cuenta-creada') {
+        mostrarMensaje(mensaje, 'Tu cuenta se creó. Inicia sesión para abrir tu espacio.');
+    }
 
     formularioLogin.addEventListener("submit", async (evento) => {
         evento.preventDefault();
@@ -94,8 +107,13 @@ if (formularioRegistro) {
         await conBotonOcupado(formularioRegistro, "Creando cuenta…", async () => {
             try {
                 await api("POST", "/users", datos);
-                await iniciarSesion(datos.Email, datos.Password);
-                window.location.assign("dashboard.html");
+                // La cuenta ya existe aunque falle el acceso posterior: evitar otro registro.
+                try {
+                    await iniciarSesion(datos.Email, datos.Password);
+                    window.location.assign("dashboard.html");
+                } catch {
+                    window.location.assign('login.html?motivo=cuenta-creada');
+                }
             } catch (error) {
                 mostrarMensaje(mensaje, error.message, true);
             }

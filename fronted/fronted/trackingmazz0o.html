@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mis emociones | Moodsitto</title>
     <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-profesional-2">
     <!-- Estilos de controles de acceso y documentos públicos. -->
-    <link rel="stylesheet" href="css/acceso-legal.css">
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-profesional-2">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-profesional-2">
 </head>
 <body class="pagina-tracking">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -34,6 +35,8 @@
                 <a id="vista-historial" href="#historial">Historial</a>
             </nav>
         </header>
+
+        <p class="mensaje-producto">Si prefieres acompañarte antes de escribir, puedes <a href="bienestar.html">hacer una pausa o explorar una herramienta de autocuidado</a>.</p>
 
         <section id="registrar" aria-label="Registrar emociones">
             <div id="rueda">
@@ -87,6 +90,15 @@
 
         <section id="historial" aria-labelledby="titulo-historial" hidden>
             <h2 id="titulo-historial">Mis registros</h2>
+            <!-- Filtros locales: nunca se transmiten las notas a servicios externos. -->
+            <div class="resumen-emocional" id="resumen-emocional" hidden></div>
+            <form class="filtros-historial" id="filtros-historial" role="search" aria-label="Buscar en mis emociones">
+                <div><label for="buscar-registro">Buscar emoción o nota</label><input type="search" id="buscar-registro" maxlength="100" placeholder="Una emoción, un momento…"></div>
+                <div><label for="desde-registro">Desde</label><input type="date" id="desde-registro"></div>
+                <div><label for="hasta-registro">Hasta</label><input type="date" id="hasta-registro"></div>
+            </form>
+            <div class="historial-acciones"><button class="boton boton-secundario" id="limpiar-filtros" type="button">Limpiar filtros</button><button class="boton boton-secundario" id="reintentar-historial" type="button">Actualizar historial</button><button class="boton boton-secundario" id="exportar-historial" type="button" disabled>Descargar mis registros</button></div>
+            <p class="mensaje-producto">La descarga contiene tus notas personales. Guárdala en un dispositivo de confianza.</p>
             <p id="estado-historial" role="status">Cargando registros…</p>
             <div id="entradas"></div>
         </section>
@@ -108,10 +120,11 @@
     <div class="aviso-mazo" id="quemao" role="status" aria-live="polite"></div>
 
     <!-- conexion con la api -->
-    <script src="js/api.js"></script>
+    <script src="js/api.js?v=20261201-profesional-2"></script>
 
     <!-- control de sesion -->
-    <script src="js/auth.js"></script>
+    <script src="js/auth.js?v=20261201-profesional-2"></script>
+    <script src="js/producto.js?v=20261201-profesional-2"></script>
 
     <script>
         const emociones = new Map();
@@ -131,15 +144,25 @@
         let guardandoEmocion = false;
         let intentoEmocion = null;
         let temporizadorAviso;
+        let cargandoHistorial = false;
+        let historialFiltrado = [];
 
         // Consulta el historial del usuario en MongoDB a través de APIcore.
         async function cargarHistorial() {
-            if (!sesion.token()) return;
+            if (!sesion.token() || cargandoHistorial) return;
+            cargandoHistorial = true;
+            $('reintentar-historial').disabled = true;
+            $('estado-historial').textContent = 'Actualizando tus registros…';
             try {
-                historial = (await api("GET", rutaEmociones)).data;
+                const respuesta = await api("GET", rutaEmociones);
+                if (!Array.isArray(respuesta?.data)) throw new Error('No pudimos leer el historial. Vuelve a actualizarlo.');
+                historial = respuesta.data;
                 mostrarHistorial();
             } catch (error) {
                 $("estado-historial").textContent = error.message;
+            } finally {
+                cargandoHistorial = false;
+                $('reintentar-historial').disabled = false;
             }
         }
 
@@ -494,21 +517,54 @@
 
             const validos = historial.filter(r =>
                 r && Array.isArray(r.group) && r.group.length &&
+                Number.isFinite(new Date(r.t).getTime()) &&
                 r.group.every(g =>
                     g && typeof g.core === "string" && g.core.trim() &&
                     Array.isArray(g.subs) &&
                     Array.isArray(g.fine)
                 )
-            );
+            ).sort((a, b) => new Date(b.t) - new Date(a.t));
+
+            // Fechas locales y búsqueda sin distinguir acentos; las notas no salen del navegador.
+            const normalizar = texto => String(texto).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+            const consulta = normalizar($('buscar-registro').value.trim());
+            const desde = $('desde-registro').value;
+            const hasta = $('hasta-registro').value;
+            const fechaLocal = valor => {
+                const fecha = new Date(valor);
+                return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
+            };
+            historialFiltrado = validos.filter(entrada => {
+                const dia = fechaLocal(entrada.t);
+                return (!desde || dia >= desde) && (!hasta || dia <= hasta) &&
+                    (!consulta || entrada.group.some(g => normalizar([nombreVisible(g.core), ...g.subs, ...g.fine, g.note || ''].join(' ')).includes(consulta)));
+            });
+            $('exportar-historial').disabled = !historialFiltrado.length;
+            const resumen = $('resumen-emocional');
+            resumen.replaceChildren();
+            resumen.hidden = !validos.length;
+            // Cantidades descriptivas, sin inferir diagnósticos ni puntuar el bienestar.
+            const dias = new Set(validos.map(entrada => fechaLocal(entrada.t))).size;
+            for (const [cantidad, etiqueta] of [[validos.length, 'Registros guardados'], [dias, 'Días con registros'], [historialFiltrado.length, 'Coincidencias']]) {
+                const p = document.createElement('p');
+                const numero = document.createElement('strong');
+                numero.textContent = cantidad;
+                p.append(numero, etiqueta);
+                resumen.append(p);
+            }
 
             if (!validos.length) {
                 $("estado-historial").textContent = "Aquí aparecerán tus registros de emociones.";
                 return;
             }
 
-            $("estado-historial").textContent = "";
+            if (desde && hasta && desde > hasta) {
+                $('estado-historial').textContent = 'La fecha Desde debe ser anterior o igual a Hasta.';
+                return;
+            }
+            $("estado-historial").textContent = historialFiltrado.length ? '' : 'No hay registros que coincidan. Prueba otras palabras o limpia los filtros.';
             let ultimoDia;
-            validos.forEach(entrada => {
+            historialFiltrado.forEach(entrada => {
                 const instante = new Date(entrada.t);
                 const dia = instante.toLocaleDateString("es-MX", { dateStyle: "full" });
                 if (dia !== ultimoDia) {
@@ -549,6 +605,24 @@
                 contenedor.appendChild(articulo);
             });
         }
+
+        // El usuario inicia la exportación; JSON evita fórmulas ejecutables de una hoja CSV.
+        $('filtros-historial').addEventListener('submit', evento => evento.preventDefault());
+        $('filtros-historial').addEventListener('input', mostrarHistorial);
+        $('limpiar-filtros').addEventListener('click', () => { $('filtros-historial').reset(); mostrarHistorial(); $('buscar-registro').focus(); });
+        $('reintentar-historial').addEventListener('click', cargarHistorial);
+        $('exportar-historial').addEventListener('click', () => {
+            if (!historialFiltrado.length) return;
+            const contenido = JSON.stringify({ producto: 'Moodsitto', exportado: new Date().toISOString(), registros: historialFiltrado }, null, 2);
+            const url = URL.createObjectURL(new Blob([contenido], { type: 'application/json' }));
+            const enlace = document.createElement('a');
+            enlace.href = url;
+            enlace.download = 'moodsitto-mis-registros.json';
+            document.body.append(enlace);
+            enlace.click();
+            enlace.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
 
         // mensaje de confirmacion
         function mostrarAviso(mensaje) {

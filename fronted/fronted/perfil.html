@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Mi perfil | Moodsitto</title>
     <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-profesional-2">
     <!-- Estilos de controles de acceso y documentos públicos. -->
-    <link rel="stylesheet" href="css/acceso-legal.css">
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-profesional-2">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-profesional-2">
 </head>
 <body class="pagina-perfil">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -42,7 +43,28 @@
                 <div><dt>Fecha de nacimiento</dt><dd id="perfil-nacimiento"></dd></div>
             </dl>
             <p id="mensaje-conexion" class="mensaje" role="status">Cargando perfil…</p>
+            <!-- PATCH solo de campos personales. Correo y credenciales requieren verificación propia. -->
+            <button type="button" class="boton" id="abrir-edicion-perfil">Editar mis datos</button>
+            <form id="editar-perfil" class="form-perfil" hidden>
+                <h2>Editar datos personales</h2>
+                <p class="mensaje-producto">Tu correo y nombre de usuario se conservan. Los campos con * son obligatorios.</p>
+                <div class="campos-perfil">
+                    <div><label for="editar-nombre">Nombre *</label><input id="editar-nombre" name="Name" maxlength="45" autocomplete="given-name" required></div>
+                    <div><label for="editar-apellido">Apellido paterno *</label><input id="editar-apellido" name="PaternalSurname" maxlength="25" autocomplete="family-name" required></div>
+                    <div><label for="editar-materno">Apellido materno</label><input id="editar-materno" name="MaternalSurname" maxlength="25"></div>
+                    <div><label for="editar-telefono">Teléfono</label><input id="editar-telefono" name="Phone" type="tel" maxlength="15" pattern="\+?[0-9 ()\-]{7,15}" autocomplete="tel"></div>
+                    <div><label for="editar-emergencia">Teléfono de emergencia</label><input id="editar-emergencia" name="EmergencyPhone" type="tel" maxlength="15" pattern="\+?[0-9 ()\-]{7,15}"></div>
+                </div>
+                <div class="acciones"><button type="submit" class="boton">Guardar cambios</button><button type="button" class="boton boton-secundario" id="cancelar-edicion-perfil">Cancelar</button></div>
+            </form>
+            <p id="estado-perfil" class="mensaje" role="status" aria-live="polite"></p>
             <button type="button" class="boton boton-secundario" id="cerrar-sesion" data-icono="salir">Cerrar sesión</button>
+        </section>
+        <section class="preferencias" aria-labelledby="titulo-preferencias">
+            <h2 id="titulo-preferencias">Tu experiencia</h2>
+            <label><input type="checkbox" id="preferencia-movimiento"> Reducir animaciones</label>
+            <p id="estado-preferencias" class="mensaje-producto" role="status">Esta preferencia se guarda solo en este navegador.</p>
+            <p class="mensaje-producto">Para conocer el tratamiento de tus datos, consulta el <a href="privacidad.html">aviso de privacidad</a>.</p>
         </section>
     </main>
 
@@ -61,9 +83,10 @@
 </footer>
 
     <!-- conexion con la api -->
-    <script src="js/api.js"></script>
+    <script src="js/api.js?v=20261201-profesional-2"></script>
 
     <!-- datos del perfil y sesion -->
-    <script src="js/auth.js"></script>
+    <script src="js/auth.js?v=20261201-profesional-2"></script>
+    <script src="js/producto.js?v=20261201-profesional-2"></script>
 </body>
 </html>

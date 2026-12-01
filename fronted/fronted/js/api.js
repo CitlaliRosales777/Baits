@@ -1,5 +1,9 @@
 /* conexion con la api de moodsitto */
-const API_URL = "http://localhost:8000";
+// Desarrollo local conserva el puerto de APIcore. Producción usa /api bajo HTTPS.
+// El despliegue puede sobrescribir la ruta con meta[name="moodsitto-api"].
+const apiConfigurada = document.querySelector('meta[name="moodsitto-api"]')?.content;
+const esDesarrollo = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const API_URL = (apiConfigurada || (esDesarrollo ? `${location.protocol}//${location.hostname}:8000` : '/api')).replace(/\/$/, '');
 
 /* mensajes de error */
 const ERRORES = {
@@ -30,27 +34,32 @@ function traducirError(mensaje, estado) {
 const claveSesion = "moodsitto_apicore";
 const sesion = {
     token() {
-        return localStorage.getItem(claveSesion + "_token");
+        return sessionStorage.getItem(claveSesion + "_token");
     },
 
     usuario() {
         try {
-            return JSON.parse(localStorage.getItem(claveSesion + "_usuario") || "null");
+            return JSON.parse(sessionStorage.getItem(claveSesion + "_usuario") || "null");
         } catch (error) {
             return null;
         }
     },
 
     guardar(token, usuario) {
-        localStorage.setItem(claveSesion + "_token", token);
-        localStorage.setItem(claveSesion + "_usuario", JSON.stringify(usuario));
+        sessionStorage.setItem(claveSesion + "_token", token);
+        sessionStorage.setItem(claveSesion + "_usuario", JSON.stringify(usuario));
     },
 
     borrar() {
+        sessionStorage.removeItem(claveSesion + "_token");
+        sessionStorage.removeItem(claveSesion + "_usuario");
         localStorage.removeItem(claveSesion + "_token");
         localStorage.removeItem(claveSesion + "_usuario");
     }
 };
+// Retira las credenciales persistentes de versiones antiguas; se requiere un nuevo acceso.
+localStorage.removeItem(claveSesion + '_token');
+localStorage.removeItem(claveSesion + '_usuario');
 
 /* envia solicitudes al servidor */
 async function api(metodo, ruta, datos, signal) {
@@ -58,7 +67,7 @@ async function api(metodo, ruta, datos, signal) {
         method: metodo,
         headers: {},
         cache: "no-store",
-        signal
+        signal: signal || AbortSignal.timeout(12000)
     };
 
     const token = sesion.token();
@@ -76,8 +85,10 @@ async function api(metodo, ruta, datos, signal) {
 
     try {
         respuesta = await fetch(API_URL + ruta, opciones);
-    } catch {
-        const error = new Error("No se pudo conectar con APIcore. Revisa que el servidor esté encendido.");
+    } catch (causa) {
+        const error = new Error(causa.name === 'TimeoutError' || causa.name === 'AbortError'
+            ? 'La solicitud tardó demasiado. Conservamos tus datos; vuelve a intentar.'
+            : 'No pudimos conectar con el servicio. Revisa tu conexión y vuelve a intentar.');
         error.status = 0;
         throw error;
     }
@@ -89,6 +100,7 @@ async function api(metodo, ruta, datos, signal) {
     if (!respuesta.ok) {
         if (respuesta.status === 401 && ruta !== "/auth/login") {
             sesion.borrar();
+            window.dispatchEvent(new Event('moodsitto:sesion-vencida'));
         }
 
         const error = new Error(traducirError(cuerpo?.error, respuesta.status));
@@ -96,6 +108,11 @@ async function api(metodo, ruta, datos, signal) {
         throw error;
     }
 
+    if (respuesta.status !== 204 && cuerpo === null) {
+        const error = new Error('El servicio devolvió una respuesta incompleta. Vuelve a intentar.');
+        error.status = 502;
+        throw error;
+    }
     return cuerpo;
 }
 
