@@ -9,7 +9,7 @@
 | MongoDB tres miembros | APROBADO | VPS PRIMARY p2, Windows fijo SECONDARY p1, laptop SECONDARY p0; todos health 1 |
 | Esquema híbrido | APROBADO | 23 tablas y cuatro colecciones desplegadas |
 | Usuarios/permisos | APROBADO | usuarios mínimos app/replicación, autenticación interna y firewalls por Tailscale |
-| Fragmentación | APROBADO | horizontal 4/4 y vertical 2/2 reconstruidas |
+| Fragmentación local histórica | APROBADO | horizontal 4/4 y vertical 2/2 reconstruidas en una instancia; esto no acredita distribución física entre servidores |
 | Auditoría | APROBADO | tablas/colección y evento sintético replicado |
 | Respaldos/restauración | APROBADO | MongoDB recuperó las cuatro colecciones base y la del historial de APIcore. MariaDB recuperó las 23 tablas base de moodsitto. |
 | Monitoreo | APROBADO | script ejecutado; detecta correctamente laptop MongoDB pendiente |
@@ -25,4 +25,6 @@
 | Contratos/incompatibilidades | APROBADO | documentación basada en rama backend observada |
 
 Las filas PENDIENTE no se presentan como infraestructura funcional.
+
+La ampliación de Spider, FederatedX y tecnologías adicionales se evalúa en [la matriz integral](MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md). Esta tabla histórica no acredita por sí misma motores distribuidos ni transacciones entre nodos.
 

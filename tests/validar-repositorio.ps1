@@ -1,4 +1,4 @@
-# Valida archivos obligatorios, tablas base y nombres de archivos sensibles rastreados.
+﻿# Valida archivos obligatorios, tablas base y nombres de archivos sensibles rastreados.
 $ErrorActionPreference='Stop'
 $Repo=Split-Path -Parent $PSScriptRoot
 $required=@(
@@ -15,12 +15,15 @@ $required=@(
  'presentacion\interfaz-pruebas.ps1','presentacion\operaciones-panel.ps1',
  'presentacion\instalar-mongodb-php.ps1',
  'presentacion\accesos-panel.ps1','presentacion\enviar-accesos-laptop.ps1',
- 'presentacion\INICIAR-PRUEBAS.cmd','presentacion\GUIA_DEMO.md'
+ 'presentacion\INICIAR-PRUEBAS.cmd','presentacion\GUIA_DEMO.md',
+ 'presentacion\distribuidos-panel.ps1','laboratorio\distribuido\runner.py',
+ 'laboratorio\distribuido\ejecutar.ps1','laboratorio\distribuido\Dockerfile',
+ 'docs\pruebas\MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md'
 )
 foreach($f in $required){if(-not(Test-Path (Join-Path $Repo $f))){throw "Falta $f"}}
 $tables=(Select-String -LiteralPath (Join-Path $Repo 'mariadb\estructura\01-esquema-hibrido.sql') -Pattern '^CREATE TABLE').Count
 if($tables -ne 23){throw "Se esperaban 23 tablas; hay $tables"}
-$trackedSecrets=git -C $Repo ls-files | Select-String -Pattern '(^|/)(\.env|.*\.key|.*\.pem|mongodb-keyfile)$'
+$trackedSecrets=git -C $Repo ls-files | Select-String -Pattern '(^|/)(\.privado/|\.env$|.*\.key$|.*\.pem$|.*\.credential\.xml$|mongodb-keyfile$)'
 if($trackedSecrets){throw "Posibles secretos versionados: $trackedSecrets"}
 Write-Output '[OK] Archivos obligatorios'
 Write-Output '[OK] 23 tablas híbridas'

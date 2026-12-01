@@ -35,11 +35,12 @@ $script:OperationHistory = [Collections.Generic.List[string]]::new()
 . (Join-Path $PSScriptRoot 'operaciones-panel.ps1')
 . (Join-Path $PSScriptRoot 'accesos-panel.ps1')
 . (Join-Path $PSScriptRoot 'datos-panel.ps1')
+. (Join-Path $PSScriptRoot 'distribuidos-panel.ps1')
 
 # Cada prueba devuelve el mismo formato para la tabla y el reporte.
 function New-Result {
     param(
-        [ValidateSet('APROBADO','PENDIENTE','BLOQUEADO')][string]$Status,
+        [ValidateSet('APROBADO','PARCIAL','PENDIENTE','BLOQUEADO')][string]$Status,
         [string]$Summary,
         [string]$Details = ''
     )
@@ -640,10 +641,45 @@ $script:Tests = @(
     [pscustomobject]@{ Id='recovery'; Name='16. Recuperación ante fallos'; Objective='Revisión segura; caída solo con autorización'; Safe=$true; Confirm=$false; Action={ Test-RecoveryReadiness } }
 )
 
+# Las acciones con CRUD o caída controlada nunca se ejecutan con «pruebas seguras».
+$distributedActions = [ordered]@{
+    Preparar='Preparar laboratorio distribuido aislado'
+    Inventario='Inventario de motores distribuidos'
+    Spider='Spider · CRUD, fragmentos y caída'
+    FederatedX='FederatedX · tablas remotas y CRUD'
+    Fragmentacion='Fragmentación física distribuida'
+    Particionamiento='Particionamiento RANGE y HASH'
+    Consultas='Consultas entre servidores físicos'
+    Comparacion='Comparación de motores distribuidos'
+    Transacciones='Transacciones XA y recuperación entre nodos'
+    Recuperacion='Migración y restauración entre nodos'
+    Adicionales='Tecnologías adicionales y limitaciones'
+}
+foreach ($actionName in $distributedActions.Keys) {
+    $selectedAction = $actionName
+    $readOnly = $actionName -in 'Inventario','Adicionales'
+    $script:Tests += [pscustomobject]@{
+        Id="distributed-$actionName"; Name=$distributedActions[$actionName]
+        Objective='Laboratorio laptop/VPS; evidencia por nodo, tiempos y JSON'
+        Safe=$readOnly; Confirm=(-not $readOnly)
+        Confirmation='Esta acción prepara o modifica exclusivamente contenedores y datos sintéticos del laboratorio en laptop/VPS. Spider y FederatedX incluyen una caída del contenedor de datos VPS con recuperación automática. No modifica las bases operativas ni los runners HP. ¿Continuar?'
+        Action={ Invoke-DistributedLabTest -Action $selectedAction }.GetNewClosure()
+    }
+}
+
 if ($SelfTest) {
     $ids = $script:Tests.Id
     if (($ids | Select-Object -Unique).Count -ne $ids.Count) { throw 'Hay identificadores de prueba duplicados.' }
     if ($ids -notcontains 'apicore' -or $script:Tests.Count -lt 19) { throw 'La interfaz no contiene todas las pruebas planeadas.' }
+    # Verifica el despacho de todas las categorías sin ejecutar red ni CRUD.
+    $originalDistributed = ${function:Invoke-DistributedLabTest}
+    function script:Invoke-DistributedLabTest { param($Action) $Action }
+    try {
+        foreach ($entry in ($script:Tests | Where-Object Id -like 'distributed-*')) {
+            $expected = $entry.Id.Substring('distributed-'.Length)
+            if ((& $entry.Action) -ne $expected) { throw "Categoría distribuida mal enlazada: $expected" }
+        }
+    } finally { ${function:Invoke-DistributedLabTest} = $originalDistributed }
     $script:Config.MongoPassword = 'clave sintética@'
     $script:ActiveCommands = [Collections.Generic.List[string]]::new()
     Register-TestCommand 'mongosh' @('--eval', "print('prueba')", [Uri]::EscapeDataString($script:Config.MongoPassword))
@@ -727,12 +763,12 @@ Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
 function Update-Summary {
-    $counts = @{ APROBADO=0; PENDIENTE=0; BLOQUEADO=0; 'NO EJECUTADO'=0 }
+    $counts = @{ APROBADO=0; PARCIAL=0; PENDIENTE=0; BLOQUEADO=0; 'NO EJECUTADO'=0 }
     foreach ($row in $script:Grid.Rows) {
         $state = [string]$row.Cells['Estado'].Value
         if ($counts.ContainsKey($state)) { $counts[$state]++ }
     }
-    $script:SummaryLabel.Text = "Aprobadas $($counts.APROBADO)     Pendientes $($counts.PENDIENTE)     Bloqueadas $($counts.BLOQUEADO)     Sin ejecutar $($counts['NO EJECUTADO'])"
+    $script:SummaryLabel.Text = "Aprobadas $($counts.APROBADO)   Parciales $($counts.PARCIAL)   Pendientes $($counts.PENDIENTE)   Bloqueadas $($counts.BLOQUEADO)   Sin ejecutar $($counts['NO EJECUTADO'])"
 }
 
 function Show-SelectedCommands {
@@ -756,6 +792,7 @@ function Set-RowResult {
     $row.Tag = [pscustomobject]@{ Commands = $Commands; Details = (Protect-LogText $Result.Details) }
     $color = switch ($Result.Status) {
         'APROBADO' { [Drawing.Color]::FromArgb(220,252,231) }
+        'PARCIAL' { [Drawing.Color]::FromArgb(254,235,200) }
         'PENDIENTE' { [Drawing.Color]::FromArgb(254,249,195) }
         'BLOQUEADO' { [Drawing.Color]::FromArgb(254,226,226) }
     }
@@ -768,8 +805,9 @@ function Invoke-TestRow {
     param([int]$RowIndex, [switch]$SkipConfirmation)
     $test = $script:Tests[$RowIndex]
     if ($test.Confirm -and -not $SkipConfirmation) {
+        $confirmation = if ($test.Confirmation) { $test.Confirmation } else { 'Esta prueba restaura un respaldo en una base aislada y la elimina al terminar. No modifica la base operativa. ¿Deseas continuar?' }
         $answer = [Windows.Forms.MessageBox]::Show(
-            'Esta prueba restaura un respaldo en una base aislada y la elimina al terminar. No modifica la base operativa. ¿Deseas continuar?',
+            $confirmation,
             'Confirmar restauración aislada',
             [Windows.Forms.MessageBoxButtons]::YesNo,
             [Windows.Forms.MessageBoxIcon]::Warning
@@ -802,6 +840,7 @@ function Invoke-TestRow {
 }
 
 function Export-Report {
+    param([switch]$Quiet)
     $folder = Join-Path $script:Repo 'evidencias-locales'
     New-Item -ItemType Directory -Path $folder -Force | Out-Null
     $file = Join-Path $folder ("reporte-pruebas-{0:yyyyMMdd-HHmmss}.md" -f (Get-Date))
@@ -849,7 +888,7 @@ function Export-Report {
     }
     [IO.File]::WriteAllLines($file, $lines, [Text.UTF8Encoding]::new($false))
     Write-Log "Reporte guardado en $file" 'OK'
-    [Windows.Forms.MessageBox]::Show("Reporte guardado en:`n$file", 'Reporte listo', 'OK', 'Information') | Out-Null
+    if (-not $Quiet) { [Windows.Forms.MessageBox]::Show("Reporte guardado en:`n$file", 'Reporte listo', 'OK', 'Information') | Out-Null }
 }
 
 $form = [Windows.Forms.Form]::new()
@@ -2074,6 +2113,14 @@ if ($UiSmokeTest) {
             $script:CommandBox.Text -notmatch 'validar-repositorio\.ps1') {
             $script:UiSmokeFailed = $true
         }
+        # Comprueba el enlace real PowerShell/Python y que PENDIENTE no se convierte en aprobado.
+        $additionalIndex = @($script:Tests.Id).IndexOf('distributed-Adicionales')
+        Invoke-TestRow $additionalIndex
+        if ($script:Grid.Rows[$additionalIndex].Cells['Estado'].Value -ne 'PENDIENTE' -or
+            $script:Grid.Rows[$additionalIndex].Tag.Details -notmatch 'SQL Server, Durus') {
+            $script:UiSmokeFailed = $true
+        }
+        Export-Report -Quiet
         $navigation.SelectedTab = $localPage
         $localStatusButton.PerformClick()
         if ($localUi.Output.Text -notmatch 'Invoke-RestMethod' -or $localUi.Output.Text -notmatch 'localhost:5500') {

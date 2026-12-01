@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-01T06:38:43.713664+00:00",
+  "endedAt": "2026-12-01T06:38:45.162700+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Adicionales",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Adicionales",
+      "test": "SQL Server, Durus y CONNECT",
+      "status": "PENDIENTE",
+      "milliseconds": 0,
+      "details": "La arquitectura actual no los requiere. No se instalaron motores en hosts compartidos. CONNECT no figura activo en el inventario operativo; evaluar plugin en imagen aislada. SQL Server y Durus requieren confirmar alcance académico antes de instalar."
+    }
+  ]
+}

@@ -14,6 +14,8 @@ Consulte [el inventario real](docs/INVENTARIO_REAL.md), [la arquitectura](docs/a
 
 ## Estructura
 
+La [ampliación de motores distribuidos](laboratorio/distribuido/README.md) utiliza contenedores separados de producción y dos equipos físicos. Spider, FederatedX, fragmentación física, particionamiento y XA tienen categorías propias en PowerShell. Su estado real se limita a [la matriz integral y sus evidencias](docs/pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md).
+
 - `mariadb/`: esquema híbrido, replicación, seguridad, configuración, respaldo y restauración.
 - `mongodb/`: colecciones, replica set, seguridad, configuración, respaldo y restauración.
 - `despliegue/`: procedimientos por equipo; requieren ejecución administrativa explícita.
