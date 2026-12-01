@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-01T07:06:48.183463+00:00",
+  "endedAt": "2026-12-01T07:07:19.582054+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Heterogeneo",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Heterogeneo",
+      "test": "Heterogeneo",
+      "status": "APROBADO",
+      "milliseconds": 9343,
+      "details": "MariaDB + MongoDB reales. JOIN de aplicación por código de catálogo; MongoDB solo lectura. No es JOIN SQL entre motores ni transacción distribuida.\n{\"mongoOrigen\": \"moodsitto.catalogo_emociones\", \"mongoPrimary\": \"100.94.145.63:27017\", \"mongoObservedAt\": \"2026-12-01T07:06:47.874Z\", \"sqlOrigen\": \"moodsitto_dist_lab.referencias_mongo\", \"reconstruccion\": [{\"codigo\": \"alegria\", \"referenciaSQL\": \"referencia_sintetica_1\", \"nombreMongo\": \"Alegría\"}, {\"codigo\": \"enojo\", \"referenciaSQL\": \"referencia_sintetica_2\", \"nombreMongo\": \"Enojo\"}]}"
+    }
+  ]
+}

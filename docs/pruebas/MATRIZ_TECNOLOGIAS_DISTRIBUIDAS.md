@@ -24,16 +24,15 @@ Fecha de revisión: 30 de noviembre de 2026, America/Tijuana. Las marcas histór
 | Alta disponibilidad del laboratorio Spider/FederatedX | Un coordinador y dos fragmentos | Laptop y VPS | E2 mide indisponibilidad y retorno | No hay réplica de fragmentos ni coordinador redundante; un nodo sigue siendo punto de fallo | PENDIENTE |
 | HP y runners al cierre | Lectura inicial activa; pérdida posterior de conectividad | HP Ubuntu | SSH y Tailscale posteriores sin respuesta; Online=False | No puede acreditarse una nueva lectura final hasta reconectar | BLOQUEADO |
 | Respaldos y DR operativos | Scripts/timers históricos | HP y VPS | Evidencias previas; nueva restauración solo laboratorio | Copia cifrada externa y simulacro integral requieren validación adicional | PARCIAL |
-| Bases heterogéneas SQL/MongoDB | Arquitectura híbrida existente | MariaDB + MongoDB | APIcore y modelo híbrido documentados | Sin JOIN heterogéneo ni transacción distribuida entre ambos | PARCIAL |
-| CONNECT Engine | ha_connect.dll disponible, NOT INSTALLED, en Windows 11.8.6 | Ninguna instalación operativa | Compatibilidad de bibliotecas; materiales previos sin caso funcional CONNECT | Presencia de DLL sin laboratorio no acredita funcionamiento; definir necesidad antes de instalar | PENDIENTE |
-| Durus | No requerido por la arquitectura vigente | Sin instalación nueva | Búsqueda de materiales originales sin caso funcional | Confirmar objetivo académico y laboratorio específico | PENDIENTE |
-| Centro Integral PowerShell | 31 pruebas registradas, 11 categorías nuevas | Laptop | E4: SelfTest PS 5.1, UiSmokeTest, despacho real a Python y exportación Markdown | Las categorías nuevas con CRUD requieren confirmación explícita | APROBADO |
+| Bases heterogéneas MariaDB/MongoDB | Ambos motores reales autenticados | MariaDB aislado y catálogo MongoDB del replica set | E6: lectura del catálogo y reconstrucción de 2 referencias SQL por aplicación | No es un JOIN SQL remoto ni una transacción atómica entre motores; MongoDB solo lectura | APROBADO |
+| CONNECT Engine | ACTIVE en MariaDB Linux 11.8.6 de laboratorio | Coordinador aislado VPS y tabla InnoDB remota | E5: CRUD MYSQL remoto y verificación del archivo CSV físico de 2 filas | La biblioteca de Windows sigue NOT INSTALLED; no se toca producción | APROBADO |
+| Centro Integral PowerShell | 33 pruebas registradas, 13 categorías nuevas | Laptop | E4: SelfTest PS 5.1, UiSmokeTest, despacho real a Python y exportación Markdown; ampliado con CONNECT e integración heterogénea | Las categorías nuevas con CRUD requieren confirmación explícita | APROBADO |
 
 El estado general permanece PARCIAL mientras existan tecnologías sin demostración o criterios operativos sin nueva evidencia. Los documentos legales y la mejora del frontend no son criterios de este laboratorio.
 
 ## Decisión de alcance confirmada
 
-SQL Server fue descartado expresamente por el equipo el 30 de noviembre de 2026. La arquitectura elegida usa MariaDB y MongoDB. SQL Server no es un pendiente, no bloquea la aceptación y no se instalará. Se conserva esta nota únicamente como trazabilidad del requisito anterior.
+El equipo confirmó el 30 de noviembre de 2026 que los motores elegidos son MariaDB y MongoDB y descartó expresamente SQL Server. Durus también queda fuera de esa restricción de motores. Ninguno se instalará ni contará como pendiente o bloqueo. Spider, FederatedX y CONNECT sí permanecen porque son motores de almacenamiento de MariaDB, no bases independientes. Se conserva esta nota como trazabilidad del requisito anterior.
 
 ## Evidencias de esta ampliación
 
@@ -41,8 +40,11 @@ SQL Server fue descartado expresamente por el equipo el 30 de noviembre de 2026.
 - E2: [Spider y caída, versión final del watchdog](../../laboratorio/distribuido/evidencias/20261201T064019Z-Spider.json).
 - E3: [XA, incluida recuperación tras reinicio](../../laboratorio/distribuido/evidencias/20261201T064136Z-Transacciones.json).
 - E4: [verificación y límites de la interfaz PowerShell](AMPLIACION_DISTRIBUIDA_2026-11-30.md).
+- E5: [suite actual con CONNECT y transporte LF/TCP corregido](../../laboratorio/distribuido/evidencias/20261201T070459Z-Todo.json): las ocho comprobaciones pasaron.
+- E6: [integración autenticada MariaDB/MongoDB](../../laboratorio/distribuido/evidencias/20261201T070719Z-Heterogeneo.json).
 - [Preparación y plugins activos](../../laboratorio/distribuido/evidencias/20261201T062944Z-Preparar.json).
 - [Inventario operativo de solo lectura](inventario-motores-2026-11-30.json).
 - [Bibliotecas disponibles, incluido Spider/CONNECT en Windows](compatibilidad-motores-2026-11-30.json). HP no respondió en esta segunda lectura.
+- [Diagnóstico del HP por Tailscale y LAN](RED_HP_2026-11-30.md).
 
 La evidencia usa UTC en JSON. Por ejemplo, `2026-12-01T06:41Z` corresponde al 30 de noviembre a las 22:41 en Tijuana.

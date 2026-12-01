@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 SOURCE = Path(__file__).resolve().parents[1] / 'laboratorio' / 'distribuido' / 'runner.py'
 spec = importlib.util.spec_from_file_location('distributed_runner', SOURCE)
@@ -41,6 +42,23 @@ class DistributedSafetyTests(unittest.TestCase):
         self.lab.sql('laptop', 'SELECT 1;')
         self.assertNotIn(self.lab.password, ' '.join(received['args']))
         self.assertEqual(received['env']['MYSQL_PWD'], self.lab.password)
+        self.assertIn('--protocol=TCP', received['args'])
+
+    def test_ssh_stdin_preserves_linux_line_endings(self):
+        completed = SimpleNamespace(returncode=0, stdout=b'ok\n', stderr=b'')
+        with patch.object(runner.subprocess, 'run', return_value=completed) as execute:
+            self.lab.remote('set -eu\nprintf ok\n')
+        sent = execute.call_args.kwargs['input']
+        self.assertIsInstance(sent, bytes)
+        self.assertEqual(sent, b'set -eu\nprintf ok\n')
+        self.assertNotIn(b'\r', sent)
+
+    def test_mongo_reference_must_be_valid_before_any_sql(self):
+        calls = []
+        self.lab.sql = lambda *args, **kwargs: calls.append(args)
+        with self.assertRaises(RuntimeError):
+            self.lab.heterogeneous({'motor':'MongoDB','replicaSet':'rsMoodsitto','cartas':[{'codigo':"x'; DROP TABLE",'nombre':'X'},{'codigo':'paz','nombre':'Paz'}]})
+        self.assertEqual(calls, [])
 
     def test_failure_trial_always_restarts_only_owned_shard(self):
         calls = []

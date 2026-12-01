@@ -647,6 +647,8 @@ $distributedActions = [ordered]@{
     Inventario='Inventario de motores distribuidos'
     Spider='Spider · CRUD, fragmentos y caída'
     FederatedX='FederatedX · tablas remotas y CRUD'
+    Connect='CONNECT · tabla remota y archivo CSV'
+    Heterogeneo='MariaDB y MongoDB · integración heterogénea real'
     Fragmentacion='Fragmentación física distribuida'
     Particionamiento='Particionamiento RANGE y HASH'
     Consultas='Consultas entre servidores físicos'
@@ -2116,8 +2118,8 @@ if ($UiSmokeTest) {
         # Comprueba el enlace real PowerShell/Python y que PENDIENTE no se convierte en aprobado.
         $additionalIndex = @($script:Tests.Id).IndexOf('distributed-Adicionales')
         Invoke-TestRow $additionalIndex
-        if ($script:Grid.Rows[$additionalIndex].Cells['Estado'].Value -ne 'PENDIENTE' -or
-            $script:Grid.Rows[$additionalIndex].Tag.Details -notmatch 'Durus y CONNECT') {
+        if ($script:Grid.Rows[$additionalIndex].Cells['Estado'].Value -ne 'APROBADO' -or
+            $script:Grid.Rows[$additionalIndex].Tag.Details -notmatch 'Arquitectura MariaDB y MongoDB') {
             $script:UiSmokeFailed = $true
         }
         Export-Report -Quiet

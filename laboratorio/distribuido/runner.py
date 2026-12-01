@@ -39,7 +39,10 @@ class Lab:
         if remote:
             args = SSH + [TARGET, ' '.join(shlex.quote(a) for a in args)]
         try:
-            result = subprocess.run(args, input=data, text=True, encoding='utf-8', errors='replace', capture_output=True, timeout=timeout, env=env)
+            # Binario evita que Windows convierta LF en CRLF dentro de scripts Bash enviados por SSH.
+            result = subprocess.run(args, input=data.encode('utf-8') if data is not None else None, capture_output=True, timeout=timeout, env=env)
+            result.stdout = result.stdout.decode('utf-8', errors='replace').replace('\r\n', '\n')
+            result.stderr = result.stderr.decode('utf-8', errors='replace').replace('\r\n', '\n')
         except subprocess.TimeoutExpired as exc:
             raise RuntimeError('Tiempo agotado al consultar el laboratorio aislado') from exc
         if result.returncode and not allow:
@@ -63,7 +66,7 @@ class Lab:
     def sql(self, node, statement, allow=False, database=DB, timeout=35):
         self.ownership(node)
         name, remote, port = NODES[node]
-        args = ['docker', 'exec', '-i', '--env', 'MYSQL_PWD', name, 'mariadb', '--connect-timeout=4', '--batch', '--skip-column-names', '-uroot', '-P', str(port)]
+        args = ['docker', 'exec', '-i', '--env', 'MYSQL_PWD', name, 'mariadb', '--connect-timeout=4', '--batch', '--skip-column-names', '--protocol=TCP', '-h127.0.0.1', '-uroot', '-P', str(port)]
         if database:
             args.append(database)
         if remote:
@@ -100,6 +103,7 @@ class Lab:
         if existing.returncode == 0:
             self.ownership(node)
             self.docker(['start', name], remote)
+            self.align_legacy_root(node)
             self.wait(node)
             return
         image = 'moodsitto-distribuido-coord:11.8.6' if node == 'coord' else IMAGE
@@ -111,6 +115,21 @@ class Lab:
         else:
             self.command(args, env={**os.environ, 'MARIADB_ROOT_PASSWORD': self.password}, timeout=240)
         self.wait(node)
+
+    def align_legacy_root(self, node):
+        """Migra solo contenedores propios creados antes de corregir CRLF por SSH."""
+        result = self.sql(node, 'SELECT 1;', database=None, allow=True)
+        if result.returncode == 0:
+            return
+        name, remote, port = NODES[node]
+        if not remote or '1045' not in result.stderr:
+            raise RuntimeError(self.clean(result.stderr))
+        # Solo intenta la variante conocida de la misma credencial, nunca credenciales operativas.
+        sql = f"ALTER USER 'root'@'localhost' IDENTIFIED BY '{self.password}'; ALTER USER 'root'@'%' IDENTIFIED BY '{self.password}';"
+        args = ['docker','exec','-i','--env','MYSQL_PWD',name,'mariadb','--protocol=TCP','-h127.0.0.1','-uroot','-P',str(port)]
+        script = 'export MYSQL_PWD=' + shlex.quote(self.password + '\r') + '\n' + ' '.join(shlex.quote(a) for a in args) + " <<'ROOT_LAB_SQL'\n" + sql + '\nROOT_LAB_SQL\n'
+        self.remote(script)
+        assert self.sql(node, 'SELECT 1;', database=None).stdout.strip() == '1', 'No se pudo confirmar la credencial del laboratorio'
 
     def setup(self):
         # Verifica recursos antes de descargar o iniciar instancias adicionales.
@@ -129,6 +148,7 @@ class Lab:
             self.sql(node, 'CREATE TABLE IF NOT EXISTS horizontal(id INT PRIMARY KEY, alias VARCHAR(40)) ENGINE=InnoDB; CREATE TABLE IF NOT EXISTS identidad(id INT PRIMARY KEY, alias VARCHAR(40)) ENGINE=InnoDB; CREATE TABLE IF NOT EXISTS contacto(id INT PRIMARY KEY, correo VARCHAR(80)) ENGINE=InnoDB; CREATE TABLE IF NOT EXISTS transacciones(id INT PRIMARY KEY, valor INT) ENGINE=InnoDB; INSERT IGNORE INTO transacciones VALUES(1,0);')
         self.sql('coord', "INSTALL SONAME 'ha_spider';", allow=True)
         self.sql('coord', "INSTALL SONAME 'ha_federatedx';", allow=True)
+        self.sql('coord', "INSTALL SONAME 'ha_connect';", allow=True)
         return self.inventory()
 
     def inventory(self):
@@ -203,12 +223,66 @@ class Lab:
         out += ['laptop física\n' + self.value('laptop', 'SELECT * FROM horizontal ORDER BY id; SELECT * FROM identidad ORDER BY id;'), 'VPS físico\n' + self.value('vps', 'SELECT * FROM horizontal ORDER BY id; SELECT * FROM contacto ORDER BY id;')]
         return '\n'.join(out)
 
+    def connect(self):
+        """CONNECT real dentro de MariaDB: tabla remota y archivo CSV local aislado."""
+        active = self.value('coord', "SELECT SUPPORT FROM information_schema.ENGINES WHERE ENGINE='CONNECT';")
+        if active != 'YES':
+            self.ownership('coord')
+            # Paquete de la misma versión del servidor; jamás actualiza la instancia operativa.
+            install = """set -eu
+version=$(dpkg-query -W -f='${Version}' mariadb-server)
+apt-get update >/dev/null
+apt-get install -y --no-install-recommends "mariadb-plugin-connect=$version"
+"""
+            self.docker(['exec','-i','-u','0',NODES['coord'][0],'bash','-s'], True, data=install, timeout=300)
+            self.sql('coord', "INSTALL SONAME 'ha_connect';")
+        assert self.value('coord', "SELECT SUPPORT FROM information_schema.ENGINES WHERE ENGINE='CONNECT';") == 'YES', 'CONNECT no pudo cargarse'
+        uri = f'mysql://lab_bridge:{self.password}@127.0.0.1:13372/{DB}/horizontal'
+        self.sql('coord', f"CREATE TABLE IF NOT EXISTS connect_vps(id INT NOT NULL,alias VARCHAR(40)) ENGINE=CONNECT TABLE_TYPE=MYSQL CONNECTION='{uri}';")
+        self.sql('coord', "INSERT INTO connect_vps VALUES(1301,'connect_sintetica'); UPDATE connect_vps SET alias='connect_actualizada' WHERE id=1301;")
+        assert self.value('vps', 'SELECT alias FROM horizontal WHERE id=1301;') == 'connect_actualizada'
+        remote_rows = self.value('coord','SELECT * FROM connect_vps ORDER BY id;')
+        self.sql('coord','DELETE FROM connect_vps WHERE id=1301;')
+        assert self.value('vps','SELECT COUNT(*) FROM horizontal WHERE id=1301;') == '0'
+        self.sql('coord', "CREATE TABLE IF NOT EXISTS connect_csv(id INT,alias VARCHAR(40)) ENGINE=CONNECT TABLE_TYPE=CSV; DELETE FROM connect_csv; INSERT INTO connect_csv VALUES(1,'archivo_uno'),(2,'archivo_dos');")
+        assert self.value('coord','SELECT COUNT(*) FROM connect_csv;') == '2'
+        # Verificación del archivo real, no una tabla InnoDB presentada como CSV.
+        file_rows = self.docker(['exec',NODES['coord'][0],'sh','-c',f"find /var/lib/mysql/{DB} -maxdepth 1 -type f -name 'connect_csv.*' ! -name '*.frm' -exec head -n 5 {{}} \\;"], True).stdout
+        assert 'archivo_uno' in file_rows and 'archivo_dos' in file_rows, 'No se encontró el contenido físico del CSV'
+        return 'CONNECT ACTIVE. CRUD remoto MYSQL verificado directamente en VPS. CSV físico en el coordinador, 2 filas.\n' + remote_rows + '\nArchivo CSV:\n' + file_rows
+
     def partitioning(self):
         self.sql('coord', 'CREATE TABLE IF NOT EXISTS particion_rango(id INT PRIMARY KEY) ENGINE=InnoDB PARTITION BY RANGE(id)(PARTITION p_bajo VALUES LESS THAN(1000),PARTITION p_alto VALUES LESS THAN MAXVALUE); CREATE TABLE IF NOT EXISTS particion_hash(id INT PRIMARY KEY) ENGINE=InnoDB PARTITION BY HASH(id) PARTITIONS 2; DELETE FROM particion_rango; DELETE FROM particion_hash; INSERT INTO particion_rango VALUES(1),(2),(1001),(1002); INSERT INTO particion_hash SELECT * FROM particion_rango;')
         assert self.value('coord','SELECT COUNT(*) FROM particion_rango PARTITION(p_bajo);') == '2'
         assert self.value('coord','SELECT COUNT(*) FROM particion_rango PARTITION(p_alto);') == '2'
         assert self.value('coord','SELECT COUNT(*),COUNT(DISTINCT id) FROM particion_hash;') == '4\t4'
         return 'Particionamiento LOCAL InnoDB, no distribución física. RANGE 2/2; HASH 4 filas únicas.\n' + self.value('coord', f"SELECT TABLE_NAME,PARTITION_NAME,PARTITION_METHOD FROM information_schema.PARTITIONS WHERE TABLE_SCHEMA='{DB}' AND TABLE_NAME IN('particion_rango','particion_hash') ORDER BY TABLE_NAME,PARTITION_ORDINAL_POSITION;")
+
+    def heterogeneous(self, source):
+        """Integración real de MariaDB y MongoDB por aplicación; sin transacción entre motores."""
+        if not isinstance(source, dict) or source.get('motor') != 'MongoDB' or source.get('replicaSet') != 'rsMoodsitto':
+            raise RuntimeError('MongoDB no confirmó una lectura autenticada del catálogo del replica set real.')
+        cards = source.get('cartas', [])[:2]
+        if len(cards) != 2 or any(not re.fullmatch('[a-z0-9-]{1,80}', card.get('codigo', '')) for card in cards):
+            raise RuntimeError('El catálogo no devolvió dos referencias válidas para la reconstrucción.')
+        self.sql('coord', 'CREATE TABLE IF NOT EXISTS referencias_mongo(codigo VARCHAR(80) PRIMARY KEY,alias VARCHAR(40)) ENGINE=InnoDB; DELETE FROM referencias_mongo;')
+        for index, card in enumerate(cards):
+            self.sql('coord', f"INSERT INTO referencias_mongo VALUES('{card['codigo']}','referencia_sintetica_{index + 1}');")
+        rows = self.value('coord','SELECT codigo,alias FROM referencias_mongo ORDER BY codigo;').splitlines()
+        names = {card['codigo']: card['nombre'] for card in cards}
+        joined = []
+        for row in rows:
+            code, alias = row.split('\t')
+            if code not in names:
+                raise RuntimeError('Referencia SQL sin correspondencia en MongoDB')
+            joined.append({'codigo':code,'referenciaSQL':alias,'nombreMongo':names[code]})
+        assert len(joined) == 2, 'La reconstrucción heterogénea está incompleta'
+        return 'MariaDB + MongoDB reales. JOIN de aplicación por código de catálogo; MongoDB solo lectura. No es JOIN SQL entre motores ni transacción distribuida.\n' + json.dumps({'mongoOrigen':source['origen'],'mongoPrimary':source.get('primary'),'mongoObservedAt':source.get('observedAt'),'sqlOrigen':DB + '.referencias_mongo','reconstruccion':joined},ensure_ascii=False)
+
+    def additional(self):
+        active = self.value('coord', "SELECT GROUP_CONCAT(PLUGIN_NAME ORDER BY PLUGIN_NAME) FROM information_schema.PLUGINS WHERE PLUGIN_NAME IN('SPIDER','FEDERATED','CONNECT') AND PLUGIN_STATUS='ACTIVE';")
+        assert active == 'CONNECT,FEDERATED,SPIDER', 'No están activos todos los plugins MariaDB del laboratorio: ' + active
+        return 'Arquitectura MariaDB y MongoDB. Plugins activos comprobados: ' + active + '. SQL Server y Durus quedan fuera del alcance de motores elegido; no son pendientes ni bloqueos.'
 
     def outage(self):
         name = NODES['vps'][0]
@@ -297,13 +371,13 @@ def main():
     elif action == 'Inventario':
         lab.check('Inventario','Versiones, SHOW ENGINES y SHOW PLUGINS',lab.inventory)
     elif action == 'Adicionales':
-        lab.results.append({'category':'Adicionales','test':'Durus y CONNECT','status':'PENDIENTE','milliseconds':0,'details':'No se instalaron motores adicionales en hosts compartidos. CONNECT tiene biblioteca disponible en Windows, pero no laboratorio funcional. Durus requiere confirmar un caso académico. SQL Server fue excluido por decisión explícita del equipo; no es un pendiente ni un bloqueo. Arquitectura operativa: MariaDB y MongoDB.'})
+        lab.check('Adicionales','Plugins de la arquitectura elegida',lab.additional)
     else:
         try:
             with lab.tunnel():
                 lab.definitions()
                 lab.seed()
-                methods = [('Spider',lab.spider),('FederatedX',lab.federated),('Fragmentacion',lab.fragmentation),('Particionamiento',lab.partitioning),('Transacciones',lab.transactions),('Recuperacion',lab.restore)]
+                methods = [('Spider',lab.spider),('FederatedX',lab.federated),('Connect',lab.connect),('Heterogeneo',lambda: lab.heterogeneous(payload.get('mongo'))),('Fragmentacion',lab.fragmentation),('Particionamiento',lab.partitioning),('Transacciones',lab.transactions),('Recuperacion',lab.restore)]
                 if action in ('Consultas','Comparacion'):
                     methods = [('Spider',lab.spider),('FederatedX',lab.federated),('Fragmentacion',lab.fragmentation)]
                 else:
