@@ -1,0 +1,3 @@
+
+# Los PDF conservan sus bytes y no reciben conversión de finales de línea.
+*.pdf binary
