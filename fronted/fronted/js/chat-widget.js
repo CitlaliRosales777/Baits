@@ -33,5 +33,5 @@
     acceso.href='login.html?volver='+encodeURIComponent(location.pathname.split('/').pop()+'#chat');
     if(location.hash==='#chat') mostrar(true);
     // Se carga tras el marcado y comprueba disponibilidad al abrir, sin enviar aún contexto personal.
-    const script=document.createElement('script');script.src='js/chat.js?v=20261201-burbuja-6';document.body.append(script);
+    const script=document.createElement('script');script.src='js/chat.js?v=20261201-burbuja-7';document.body.append(script);
 })();

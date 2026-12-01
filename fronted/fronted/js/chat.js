@@ -77,7 +77,7 @@
         estado.textContent='Tu sesión terminó. Inicia sesión para volver a conversar.';
     });
     // No deja una conversación personal en la caché de navegación del navegador.
-    addEventListener('pagehide',()=>{generacion++;controlador?.abort();mensajes=[];lista.replaceChildren();lista.hidden=true;texto.value='';consentimiento.checked=false;});
+    addEventListener('pagehide',()=>{generacion++;controlador?.abort();mensajes=[];lista.replaceChildren();lista.hidden=true;texto.value='';consentimiento.checked=false;form.hidden=true;permiso.hidden=!consentimientoVersion||!sesion.token();estado.textContent='';});
     let consultado=false;
     document.addEventListener('moodsitto:abrir-chat',()=>{if(!consultado){consultado=true;disponibilidad();}});
     if(!document.getElementById('chat-ventana').hidden){consultado=true;disponibilidad();}
