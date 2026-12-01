@@ -1,0 +1,15 @@
+/* Controles adicionales: heredan colores y tipografía de cada versión de Moodsitto. */
+.clave-control { display: flex; align-items: stretch; gap: .5rem; min-width: 0; }
+.clave-control input { flex: 1; width: 0; min-width: 0; }
+.clave-mostrar { flex: 0 0 auto; border: 1px solid var(--borde, #ccc); border-radius: 8px; padding: .6rem; background: var(--blanco, white); color: var(--texto, #333); font: inherit; cursor: pointer; }
+.clave-mostrar:focus-visible, .legal-enlaces a:focus-visible { outline: 3px solid var(--enfoque, #526f63); outline-offset: 3px; }
+.ayuda-campo, .aviso-registro, .ayuda-acceso { font-size: .9rem; line-height: 1.6; margin-block: .65rem; }
+.error-campo { color: var(--error, #92213c); font-size: .9rem; margin-block: .35rem; }
+[aria-invalid="true"] { border-color: var(--error, #92213c); }
+.legal-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.4rem; padding: 1rem; font-size: .9rem; }
+.legal-contenido { width: min(100% - 2rem, 760px); margin: 2rem auto; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid var(--borde, #ddd); border-radius: 16px; background: var(--blanco, white); overflow-wrap: anywhere; }
+.legal-contenido h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+.legal-contenido h2 { font-size: 1.35rem; margin-top: 1.7rem; }
+.legal-demo { border-left: 4px solid var(--morado, #526f63); padding: .8rem 1rem; background: var(--fondo, #faf9f6); }
+/* Permite usar enlaces y controles nuevos también en pantallas estrechas. */
+@media (max-width: 400px) { .clave-mostrar { padding-inline: .5rem; font-size: .85rem; } }
