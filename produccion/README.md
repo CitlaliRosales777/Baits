@@ -10,6 +10,7 @@ operativas de Moodsitto.
 .\produccion\estado-ha.ps1 -ReportPath .\docs\pruebas\estado-ha-produccion.json
 .\produccion\probar-proxies.ps1 -ReportPath .\docs\pruebas\ha-proxies-reales.json
 .\produccion\probar-python.ps1 -ReportPath .\docs\pruebas\cliente-python-ha.json
+.\produccion\probar-perdida-vps.ps1 -ReportPath .\docs\pruebas\perdida-servicios-vps.json
 ```
 
 MariaDB tiene tres nodos con GTID. Los roles se consultan en cada operación: no se
@@ -29,6 +30,15 @@ La prueba de proxies detiene **solo un MaxScale a la vez**. Exige comprobar que 
 proxy sigue detenido durante una escritura sintética con rollback y que APIcore
 responde 200. Cada detención tiene watchdog y `finally` para volver a arrancarlo.
 No detiene motores originales ni runners.
+
+La prueba conjunta del VPS tiene otro alcance: detiene únicamente MariaDB,
+MongoDB y MaxScale de Moodsitto en ese equipo. Exige que ambos primarios estén en
+VPS, los tres SQL compartan GTID, los tres miembros MongoDB estén saludables y el
+paquete integral tenga menos de treinta minutos. Rechaza bases de otras
+aplicaciones. Un watchdog independiente reinicia esos servicios a los noventa
+segundos; `finally` los reinicia al terminar el recorrido. Se exige observar los
+servicios todavía detenidos durante las escrituras por otros equipos y comprobar
+su reintegración. No equivale a apagar el VPS o interrumpir su red.
 
 ## Paquete cifrado y recuperación completa
 
@@ -75,6 +85,18 @@ y una red interna sin puerta de enlace. Los artefactos se verifican por SHA-256;
 el medio NoCloud se genera localmente. La primera preparación descarga una caché
 del VPS; los siguientes arranques usan esa caché. La clave del respaldo viaja por
 stdin SSH y no aparece en argumentos, logs o archivos públicos.
+
+Windows conserva además una imagen base limpia en el kit privado, verificada
+antes del primer arranque. Los reintentos clonan esa base localmente. Las MAC
+de Hyper-V se convierten a minúsculas para el identificador físico de cloud-init.
+El diagnóstico de consola se captura antes de enviar datos o credenciales.
+
+Para preparar por primera vez los artefactos públicos en VPS, el operador instala
+`qemu-utils`, `cloud-image-utils`, `genisoimage` y `ubuntu-cloudimage-keyring`, y
+ejecuta `vm-source.sh` allí como root. El script verifica la firma GPG oficial de
+Ubuntu y los hashes de Docker. La versión auditada de los artefactos está fijada
+por SHA-256 en `vm-dr.py`; un cambio de imagen requiere revisar esos valores antes
+de aceptar otra base. No se ejecuta este paso en HP.
 
 Este ensayo adicional tiene su propio reporte: no se acredita como aprobado por
 el resultado del ensayo de contenedores. El arranque y la recuperación deben

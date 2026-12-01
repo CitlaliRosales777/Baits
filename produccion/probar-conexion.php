@@ -7,6 +7,9 @@ $request = json_decode((string) stream_get_contents(STDIN), true, 12, JSON_THROW
 $started = microtime(true);
 $pdo = \Apicore\Core\PdoFailover::connect($request['endpoints'], 'apicore', $request['user'], $request['password'], empty($request['directProbe']));
 $identity = $pdo->query('SELECT @@server_id AS server_id, @@read_only AS read_only')->fetch();
+if (!empty($request['gtidProbe'])) {
+    $identity['gtid'] = $pdo->query('SELECT @@gtid_current_pos')->fetchColumn();
+}
 if (!empty($request['readOnlyProbe'])) {
     echo json_encode(['Status'=>'APROBADO', 'Node'=>$identity, 'Milliseconds'=>(int) ((microtime(true)-$started)*1000)]);
     exit(0);

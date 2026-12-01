@@ -1,0 +1,40 @@
+{
+  "ObservedAtUtc": "2026-12-01T10:16:36.396435+00:00",
+  "Status": "APROBADO",
+  "WriterServerId": 1,
+  "CommittedInsertOnAllNodes": [
+    {
+      "ServerId": 1,
+      "Count": 1,
+      "Gtid": "0-1-232"
+    },
+    {
+      "ServerId": 2,
+      "Count": 1,
+      "Gtid": "0-1-232"
+    },
+    {
+      "ServerId": 3,
+      "Count": 1,
+      "Gtid": "0-1-232"
+    }
+  ],
+  "CommittedCleanupOnAllNodes": [
+    {
+      "ServerId": 1,
+      "Count": 0,
+      "Gtid": "0-1-233"
+    },
+    {
+      "ServerId": 2,
+      "Count": 0,
+      "Gtid": "0-1-233"
+    },
+    {
+      "ServerId": 3,
+      "Count": 0,
+      "Gtid": "0-1-233"
+    }
+  ],
+  "SyntheticDataOnly": true
+}

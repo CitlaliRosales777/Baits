@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 ROOT=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('backup',ROOT.parent/'continuidad/respaldo-externo.py')
 backup=importlib.util.module_from_spec(spec);spec.loader.exec_module(backup)
-SQL_IMAGE='mariadb:11.8.6'
+SQL_IMAGE='mariadb@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a5821d6da7577'
 MONGO_IMAGE='mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01'
 PREFIX='moodsitto-dr-full'
 LABEL='moodsitto.dr=full-v1'

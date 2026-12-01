@@ -1,0 +1,117 @@
+{
+  "ObservedAtUtc": "2026-12-01T10:12:25.140789+00:00",
+  "Status": "APROBADO",
+  "Scope": "P\u00e9rdida simult\u00e1nea de servicios SQL/MongoDB/MaxScale de Moodsitto en VPS; no se apaga el host ni se corta su red",
+  "BeforeSqlNodes": [
+    {
+      "server_id": 1,
+      "read_only": 1,
+      "gtid": "0-3-231"
+    },
+    {
+      "server_id": 2,
+      "read_only": 1,
+      "gtid": "0-3-231"
+    },
+    {
+      "server_id": 3,
+      "read_only": 0,
+      "gtid": "0-3-231"
+    }
+  ],
+  "DuringFailure": {
+    "Sql": {
+      "Status": "APROBADO",
+      "Writer": {
+        "server_id": 1,
+        "read_only": 0
+      },
+      "WriteReadRollback": true,
+      "Milliseconds": 342
+    },
+    "Mongo": {
+      "Status": "APROBADO",
+      "PrimaryHost": "100.89.172.17",
+      "MajorityWriteRead": true,
+      "SyntheticDocumentRemoved": true
+    },
+    "Seconds": 18.125,
+    "ServicesStillStopped": true
+  },
+  "RejoinedSqlNodes": [
+    {
+      "server_id": 1,
+      "read_only": 0,
+      "gtid": "0-3-231"
+    },
+    {
+      "server_id": 2,
+      "read_only": 1,
+      "gtid": "0-3-231"
+    },
+    {
+      "server_id": 3,
+      "read_only": 1,
+      "gtid": "0-3-231"
+    }
+  ],
+  "RejoinedMongoMembers": [
+    {
+      "name": "100.94.145.63:27017",
+      "health": 1,
+      "state": "SECONDARY"
+    },
+    {
+      "name": "100.89.172.17:27017",
+      "health": 1,
+      "state": "PRIMARY"
+    },
+    {
+      "name": "100.86.5.50:27017",
+      "health": 1,
+      "state": "SECONDARY"
+    }
+  ],
+  "HpBefore": {
+    "Runners": [
+      "active",
+      "active"
+    ],
+    "AvailableKiB": 1176036,
+    "RunnerProcesses": [
+      {
+        "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3221",
+        "NRestarts": "0"
+      },
+      {
+        "Unit": "actions.runner.tec-2022-transportesjulian.ubuntu-hp-transportesjulian.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3227",
+        "NRestarts": "0"
+      }
+    ]
+  },
+  "HpAfter": {
+    "Runners": [
+      "active",
+      "active"
+    ],
+    "AvailableKiB": 1138740,
+    "RunnerProcesses": [
+      {
+        "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3221",
+        "NRestarts": "0"
+      },
+      {
+        "Unit": "actions.runner.tec-2022-transportesjulian.ubuntu-hp-transportesjulian.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3227",
+        "NRestarts": "0"
+      }
+    ]
+  }
+}

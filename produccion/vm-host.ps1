@@ -54,6 +54,7 @@ if($Action -eq 'Create'){
     Set-VMMemory -VMName $name -DynamicMemoryEnabled $false
     Set-VMProcessor -VMName $name -Count 2 -Maximum 50
     Set-VMFirmware -VMName $name -EnableSecureBoot On -SecureBootTemplate MicrosoftUEFICertificateAuthority
+    Set-VMComPort -VMName $name -Number 1 -Path '\\.\pipe\MoodsittoDRConsole'
     $owned.VmId=[string]$vm.Id
     [IO.File]::WriteAllText($marker,($owned | ConvertTo-Json),[Text.UTF8Encoding]::new($false))
     [pscustomobject]@{Name=$name;VmId=[string]$vm.Id;Root=$root;Mac=(Get-VMNetworkAdapter -VMName $name).MacAddress;MemoryMiB=3072;VirtualCpus=2;CpuMaximumPercent=50;PrivateAddress='192.168.253.2';HostFreeMiBBefore=$owned.HostFreeMiBBefore} | ConvertTo-Json -Compress

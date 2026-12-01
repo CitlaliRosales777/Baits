@@ -89,6 +89,24 @@ def receive_windows(path,target_path):
     return win.windows("[Console]::Write((Get-FileHash -Algorithm SHA256 -LiteralPath '"+target_path+"').Hash.ToLowerInvariant())")
 
 
+def disk_from_kit(path,target,expected):
+    # Conserva una base limpia: los intentos siguientes no repiten una transferencia grande.
+    kit='C:\\ProgramData\\MoodsittoDR\\disaster-kit'
+    check=win.windows("$d='"+kit+"';$m=Join-Path $d 'ownership.json';if(Test-Path -LiteralPath $m){$o=Get-Content $m -Raw | ConvertFrom-Json;if($o.Tag -ne 'moodsitto.dr.kit.v1'){throw 'Kit ajeno'};$p=Join-Path $d 'ubuntu.vhdx';if(Test-Path $p){[Console]::Write((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLowerInvariant())}};exit 0")
+    if check==expected:
+        return win.windows("Copy-Item -LiteralPath '"+kit+"\\ubuntu.vhdx' -Destination '"+target+"';[Console]::Write((Get-FileHash -Algorithm SHA256 -LiteralPath '"+target+"').Hash.ToLowerInvariant())")
+    result=receive_windows(path,target)
+    if result!=expected:raise RuntimeError('No coincide la imagen base transferida')
+    # El directorio del kit debe haberse creado mediante duplicar-paquete.py y sus ACL.
+    win.windows("$d='"+kit+"';$m=Get-Content (Join-Path $d 'ownership.json') -Raw | ConvertFrom-Json;if($m.Tag -ne 'moodsitto.dr.kit.v1'){throw 'Kit ajeno'};Copy-Item -LiteralPath '"+target+"' -Destination (Join-Path $d 'ubuntu.vhdx') -Force;exit 0")
+    return result
+
+
+def capture_boot_console():
+    # Diagnóstico del SO vacío, antes de enviar el respaldo o cualquier credencial.
+    win.windows(r"""$p=[IO.Pipes.NamedPipeClientStream]::new('.','MoodsittoDRConsole',[IO.Pipes.PipeDirection]::InOut);$m=[IO.MemoryStream]::new();try{$p.Connect(10000);$b=New-Object byte[] 8192;$clock=[Diagnostics.Stopwatch]::StartNew();$task=$null;while($clock.Elapsed.TotalSeconds -lt 22){if(-not $task){$task=$p.ReadAsync($b,0,$b.Length)};if($task.Wait(300)){$n=$task.Result;if($n -eq 0){break};$m.Write($b,0,$n);$task=$null}};[IO.File]::WriteAllBytes('C:\ProgramData\MoodsittoDR\os-test\boot-console.txt',$m.ToArray())}finally{$p.Dispose();$m.Dispose()};exit 0""")
+
+
 def artifacts(private):
     # La caché permite reconstruir sin consultar al VPS una vez preparado el kit.
     cache=private/'cache';cache.mkdir(exist_ok=True)
@@ -118,11 +136,18 @@ def seed_iso(path,user,network,identity):
         for file in files:file.close()
 
 
+def network_config(mac):
+    # cloud-init compara los dispositivos físicos usando MAC canónica en minúsculas.
+    canonical=':'.join(mac[i:i+2] for i in range(0,12,2)).lower()
+    return json.dumps({'version':2,'ethernets':{'recovery':{'match':{'macaddress':canonical},'set-name':'eth0','dhcp4':False,'addresses':['192.168.253.2/30']}}})
+
+
 def run(request):
     started=time.monotonic()
     before=ha.hp_health()
     private=Path(request['folder'])/'vm-os'
     private.mkdir(exist_ok=True)
+    command([sys.executable,str(ROOT/'duplicar-paquete.py')])
     cache,hashes=artifacts(private)
     key=private/'guest_ed25519'
     if not key.exists():command(['ssh-keygen','-q','-t','ed25519','-f',str(key),'-N','','-C','moodsitto-dr-os'])
@@ -132,18 +157,18 @@ def run(request):
         created=json_output(host('Create'))
         (private/'created.json').write_text(json.dumps(created,indent=2))
         print('VM nueva creada con 3 GiB y CPU limitada.',file=sys.stderr,flush=True)
-        mac=':'.join(created['Mac'][i:i+2] for i in range(0,12,2))
         userdata='#cloud-config\n'+json.dumps({'hostname':'moodsitto-recovery','disable_root':True,'ssh_pwauth':False,
                  'users':[{'name':'moodsitto-recovery','shell':'/bin/bash','sudo':['ALL=(ALL) NOPASSWD:ALL'],'lock_passwd':True,'ssh_authorized_keys':[public]}],
                  'datasource_list':['NoCloud','None'],'growpart':{'mode':'auto','devices':['/']},'resize_rootfs':True})
-        network=json.dumps({'version':2,'ethernets':{'recovery':{'match':{'macaddress':mac},'set-name':'eth0','dhcp4':False,'addresses':['192.168.253.2/30']}}})
+        network=network_config(created['Mac'])
         seed=private/'seed.iso';seed_iso(seed,userdata,network,created['VmId'])
         hashes['seed.iso']=checksum(seed)
-        disk_hash=receive_windows(cache/'ubuntu.vhdx',created['Root']+'\\ubuntu.vhdx')
+        disk_hash=disk_from_kit(cache/'ubuntu.vhdx',created['Root']+'\\ubuntu.vhdx',hashes['ubuntu.vhdx'])
         seed_hash=receive_windows(seed,created['Root']+'\\seed.iso')
         if disk_hash!=hashes['ubuntu.vhdx'] or seed_hash!=hashes['seed.iso']:raise RuntimeError('Una imagen o medio cambió durante la transferencia')
         host('Attach');host('Start')
         print('SO Ubuntu arrancando en una red sin puerta de enlace.',file=sys.stderr,flush=True)
+        capture_boot_console()
         known=private/('known-hosts-'+created['VmId'])
         forward=subprocess.Popen(win.SSH[:-1]+['-o','ExitOnForwardFailure=yes','-N','-L','127.0.0.1:13488:192.168.253.2:22',win.SSH[-1]],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         guest=['ssh','-i',str(key),'-o','IdentitiesOnly=yes','-o','BatchMode=yes','-o','StrictHostKeyChecking=accept-new','-o','UserKnownHostsFile='+str(known),'-o','ConnectTimeout=3','-p','13488','moodsitto-recovery@127.0.0.1']
@@ -179,7 +204,7 @@ python3 -c 'import cryptography; print(cryptography.__version__)'
 '''
         crypto=command(guest+['bash -s'],bootstrap.encode(),timeout=120).decode().strip()
         print('Motor Docker instalado; cargando imágenes verificadas sin registro externo.',file=sys.stderr,flush=True)
-        refs={'sql':'mariadb:11.8.6','mongo':'mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01','proxy':ha.IMAGE}
+        refs={'sql':'mariadb@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a5821d6da7577','mongo':'mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01','proxy':ha.IMAGE}
         aliases=[];images={}
         for kind,reference in refs.items():
             images[kind]=command(['docker','image','inspect','--format','{{.Id}}',reference]).decode().strip()
@@ -203,7 +228,7 @@ python3 -c 'import cryptography; print(cryptography.__version__)'
         result={'ObservedAtUtc':datetime.now(timezone.utc).isoformat(),'Status':'APROBADO','HypervisorHost':'Windows fijo',
                 'NewOperatingSystem':os_info,'Vm':created,'UbuntuImageSignature':'UEC Image Automatic Signing Key / verified gpgv',
                 'ArtifactSha256':hashes,'OfflineImageIds':images,'DockerVersion':'29.10.1','PythonCryptography':crypto,
-                'BootAndProvisionSeconds':round(time.monotonic()-boot,3),'TotalSeconds':round(time.monotonic()-started,3),
+                'BootThroughRecoverySeconds':round(time.monotonic()-boot,3),'TotalSeconds':round(time.monotonic()-started,3),
                 'Recovery':recovered,'HpBefore':before,'HpAfter':ha.hp_health()}
     finally:
         if forward is not None:forward.terminate();forward.wait(timeout=10)

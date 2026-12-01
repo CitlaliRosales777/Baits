@@ -686,7 +686,8 @@ foreach ($actionName in $distributedActions.Keys) {
         Objective='Laboratorio laptop/VPS; evidencia por nodo, tiempos y JSON'
         Safe=$readOnly; Confirm=(-not $readOnly)
         Confirmation='Esta acción prepara o modifica exclusivamente contenedores y datos sintéticos del laboratorio en laptop/VPS. Spider y FederatedX incluyen una caída del contenedor de datos VPS con recuperación automática. No modifica las bases operativas ni los runners HP. ¿Continuar?'
-        Action={ Invoke-DistributedLabTest -Action $selectedAction }.GetNewClosure()
+        ActionArgument=$selectedAction
+        Action={ param($Selected) Invoke-DistributedLabTest -Action $Selected }
     }
 }
 
@@ -728,7 +729,8 @@ foreach($productionAction in $productionActions.Keys){
         Id="production-$productionAction";Name=$productionActions[$productionAction]
         Objective='Evidencia real y límites por dominio de fallo';Safe=($productionAction -eq 'Estado');Confirm=($productionAction -ne 'Estado')
         Confirmation='Estado es de solo lectura. Proxies detiene temporalmente cada proxy con arranque programado, sin parar motores ni runners. Capture lee los originales y guarda una copia cifrada. Recover crea y elimina solo contenedores nuevos en la laptop y prueba pérdida de sus nodos. Coordinador modifica solo el laboratorio sintético. ¿Ejecutar la acción seleccionada?'
-        Action={Invoke-ProductionTest $selectedProduction}.GetNewClosure()
+        ActionArgument=$selectedProduction
+        Action={param($Selected) Invoke-ProductionTest $Selected}
     }
 }
 
@@ -742,9 +744,17 @@ if ($SelfTest) {
     try {
         foreach ($entry in ($script:Tests | Where-Object Id -like 'distributed-*')) {
             $expected = $entry.Id.Substring('distributed-'.Length)
-            if ((& $entry.Action) -ne $expected) { throw "Categoría distribuida mal enlazada: $expected" }
+            if ((& $entry.Action $entry.ActionArgument) -ne $expected) { throw "Categoría distribuida mal enlazada: $expected" }
         }
     } finally { ${function:Invoke-DistributedLabTest} = $originalDistributed }
+    $originalProduction = ${function:Invoke-ProductionTest}
+    function script:Invoke-ProductionTest { param($Action) $Action }
+    try {
+        foreach($entry in ($script:Tests | Where-Object Id -like 'production-*')) {
+            $expected=$entry.Id.Substring('production-'.Length)
+            if((& $entry.Action $entry.ActionArgument) -ne $expected){throw "Prueba de producción mal enlazada: $expected"}
+        }
+    } finally { ${function:Invoke-ProductionTest}=$originalProduction }
     $script:Config.MongoPassword = 'clave sintética@'
     $script:ActiveCommands = [Collections.Generic.List[string]]::new()
     Register-TestCommand 'mongosh' @('--eval', "print('prueba')", [Uri]::EscapeDataString($script:Config.MongoPassword))
@@ -831,7 +841,7 @@ if ($RunTests) {
     $records = @()
     foreach ($test in $selected) {
         $clock = [Diagnostics.Stopwatch]::StartNew()
-        try { $result = & $test.Action }
+        try { $result = & $test.Action $test.ActionArgument }
         catch { $result = New-Result BLOQUEADO 'La comprobación no terminó.' (Protect-LogText $_.Exception.Message) }
         $records += [pscustomobject]@{
             Id=$test.Id; Status=$result.Status; Summary=(Protect-LogText $result.Summary)
@@ -919,7 +929,7 @@ function Invoke-TestRow {
     Write-Log "Iniciando: $($test.Name)"
     $script:ActiveCommands = [Collections.Generic.List[string]]::new()
     try {
-        $result = & $test.Action
+        $result = & $test.Action $test.ActionArgument
         if (-not $result) { throw 'La prueba no devolvió un resultado.' }
     } catch {
         $message = $_.Exception.Message
