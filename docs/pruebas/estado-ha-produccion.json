@@ -1,5 +1,5 @@
 {
-  "ObservedAtUtc": "2026-12-01T10:15:26.626002+00:00",
+  "ObservedAtUtc": "2026-12-01T10:52:20.561885+00:00",
   "Status": "APROBADO",
   "SqlNodes": [
     {
@@ -8,7 +8,7 @@
         "server_id": 1,
         "read_only": 0
       },
-      "Milliseconds": 32,
+      "Milliseconds": 28,
       "Endpoint": "100.89.172.17:3306"
     },
     {
@@ -17,7 +17,7 @@
         "server_id": 2,
         "read_only": 1
       },
-      "Milliseconds": 31,
+      "Milliseconds": 27,
       "Endpoint": "100.112.196.81:3306"
     },
     {
@@ -26,7 +26,7 @@
         "server_id": 3,
         "read_only": 1
       },
-      "Milliseconds": 419,
+      "Milliseconds": 413,
       "Endpoint": "100.94.145.63:3306"
     }
   ],
@@ -37,7 +37,7 @@
         "server_id": 1,
         "read_only": 0
       },
-      "Milliseconds": 1034,
+      "Milliseconds": 1009,
       "Endpoint": "100.94.145.63:4006"
     },
     {
@@ -46,7 +46,7 @@
         "server_id": 1,
         "read_only": 0
       },
-      "Milliseconds": 177,
+      "Milliseconds": 164,
       "Endpoint": "100.112.196.81:4006"
     }
   ],
@@ -59,7 +59,7 @@
       "active",
       "active"
     ],
-    "AvailableKiB": 1156268,
+    "AvailableKiB": 1152868,
     "RunnerProcesses": [
       {
         "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",

@@ -1,0 +1,21 @@
+{
+  "ObservedAtUtc": "2026-12-01T10:52:40.525940+00:00",
+  "Status": "APROBADO",
+  "Members": [
+    {
+      "name": "100.94.145.63:27017",
+      "health": 1,
+      "state": "PRIMARY"
+    },
+    {
+      "name": "100.89.172.17:27017",
+      "health": 1,
+      "state": "SECONDARY"
+    },
+    {
+      "name": "100.86.5.50:27017",
+      "health": 1,
+      "state": "SECONDARY"
+    }
+  ]
+}
