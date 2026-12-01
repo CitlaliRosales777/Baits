@@ -30,6 +30,9 @@ final class Settings
     public int $TOKEN_LIFETIME_MINUTES;
     public int $TOKEN_MIN_REMAINING_MINUTES;
     public string $CORS_ALLOW_ORIGIN;
+    public bool $GROQ_ENABLED;
+    public string $GROQ_API_KEY;
+    public string $GROQ_MODEL;
 
     private static ?self $instance = null;
 
@@ -65,6 +68,10 @@ final class Settings
         $this->TOKEN_MIN_REMAINING_MINUTES = (int) $get('TOKEN_MIN_REMAINING_MINUTES', '10');
         // '*' allows any origin (fine for a classroom API); set a URL to restrict it
         $this->CORS_ALLOW_ORIGIN = $get('CORS_ALLOW_ORIGIN', '*');
+        // Opcional: no impide iniciar APIcore cuando el chat no está configurado.
+        $this->GROQ_ENABLED = $get('GROQ_ENABLED', 'false') === 'true';
+        $this->GROQ_API_KEY = (string) $get('GROQ_API_KEY', '');
+        $this->GROQ_MODEL = (string) $get('GROQ_MODEL', 'openai/gpt-oss-20b');
     }
 
     public static function instance(): self
