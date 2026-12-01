@@ -1,6 +1,6 @@
 /* formularios y sesion de moodsitto */
 const paginaActual = window.location.pathname.split("/").pop() || "index.html";
-const paginasPrivadas = ["dashboard.html", "perfil.html", "trackingmazz0o.html"];
+const paginasPrivadas = ["dashboard.html", "agenda.html", "perfil.html", "trackingmazz0o.html"];
 
 /* muestra mensajes en los formularios */
 function mostrarMensaje(elemento, texto, esError = false) {

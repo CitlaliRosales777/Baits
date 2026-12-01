@@ -292,3 +292,110 @@ dialog::backdrop { background: rgb(40 32 50 / 45%); }
 .app-shell .cabecera-tablero h1, .app-shell .cabecera-diario h1, .pagina-bienestar .cabecera-diario h1 { font-family:inherit; font-size:2rem; font-weight:650; line-height:1.2; }
 @media (min-width:64rem) { .app-shell .menu-principal { align-items:stretch; } .app-shell .menu-principal .menu-enlace { width:100%; } }
 @media (min-width:64rem) { .nav-label-largo { display:inline; } .nav-label-corto { display:none; } }
+
+/* La agenda tiene su propia ruta; el inicio muestra solo el resumen del día. */
+.resumen-agenda-inicio { padding:1.5rem; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); }
+.resumen-agenda-inicio h2 { margin-top:0; }
+.resumen-agenda-inicio .boton { margin-top:1rem; }
+.agenda-completa { width:100%; max-width:85rem; margin-inline:auto; }
+.agenda-completa .recordatorios { width:100%; }
+/* El chat permanece encima del contenido sin tapar la navegación inferior. */
+.chat-flotante { position:fixed; z-index:40; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom)); }
+.app-shell .chat-flotante { bottom:calc(5.5rem + env(safe-area-inset-bottom)); }
+.chat-burbuja { display:flex; align-items:center; gap:.6rem; min-height:3.25rem; padding:.8rem 1.1rem; border:0; border-radius:2rem; background:var(--morado); color:var(--blanco); font-weight:600; box-shadow:0 6px 20px rgb(48 40 61 / 20%); cursor:pointer; }
+.chat-burbuja img { filter:brightness(0) invert(1); }
+.chat-burbuja:hover { background:var(--morado-fuerte); }
+.chat-ventana { position:absolute; right:0; bottom:4rem; width:min(26rem,calc(100vw - 2rem)); max-height:calc(100dvh - 7rem); overflow:auto; overscroll-behavior:contain; border-radius:var(--radio); background:var(--blanco); box-shadow:0 12px 40px rgb(48 40 61 / 22%); }
+.app-shell .chat-ventana { max-height:calc(100dvh - 11.5rem); }
+.chat-ventana[hidden] { display:none; }
+.chat-ventana-cabecera { position:sticky; top:0; z-index:2; display:flex; align-items:start; justify-content:space-between; gap:1rem; padding:1.1rem; background:var(--morado); color:var(--blanco); }
+.chat-ventana-cabecera h2 { margin:0; font:600 1.1rem/1.35 "Segoe UI",system-ui,sans-serif; }
+.chat-ventana-cabecera p { margin:.3rem 0 0; font-size:.8rem; }
+.chat-ventana-cabecera button { min-width:2.75rem; padding:.5rem; border:1px solid currentColor; border-radius:.5rem; background:transparent; color:inherit; cursor:pointer; }
+.chat-limites { padding:1rem 1.1rem 0; margin:0; font-size:.85rem; line-height:1.5; }
+.chat-ventana .chat-panel { padding:1.1rem; border:0; border-radius:0; background:transparent; }
+.chat-ventana .chat-cabecera { gap:.5rem; }
+.chat-ventana .chat-cabecera h3 { font:600 1rem/1.4 "Segoe UI",system-ui,sans-serif; }
+.chat-ventana .chat-mensajes { max-height:14rem; min-height:0; overflow:auto; }
+.chat-ventana textarea { width:100%; min-height:5rem; }
+.chat-ventana .chat-consentimiento { font-size:.82rem; }
+@media (min-width:64rem) { .app-shell .chat-flotante { bottom:1.5rem; } .app-shell .chat-ventana { max-height:calc(100dvh - 7rem); } }
+
+/* Geometría de la marca: trazos tenues en las esquinas, fuera del contenido. */
+body { background-image:url('../img/fondo-calma.svg'); background-size:cover; background-position:center top; background-repeat:no-repeat; background-attachment:fixed; }
+.audio-bienestar { display:grid; gap:1.25rem; padding-block:2.5rem; border-bottom:1px solid var(--borde); }
+.audio-bienestar h2 { margin-top:0; }
+.audio-controles { display:grid; gap:1rem; align-content:start; padding:1.5rem; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); }
+.audio-controles label { display:grid; gap:.4rem; font-weight:600; }
+.audio-controles select { min-height:2.75rem; padding:.5rem; background:var(--blanco); color:var(--texto); border:1px solid #9a8d9e; border-radius:.5rem; }
+.audio-controles input[type=range] { width:100%; accent-color:var(--morado); min-height:2.75rem; }
+@media (min-width:64rem) { .audio-bienestar { grid-template-columns:1.1fr 1fr; gap:4rem; } }
+
+/* El panel dedica su espacio a mensajes; el contexto y los límites se consultan a demanda. */
+.solo-lectores { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.chat-simple { display:flex; flex-direction:column; height:min(38rem,calc(100dvh - 7rem)); }
+.chat-simple .chat-ventana-cabecera { flex-shrink:0; align-items:center; }
+.chat-ventana-botones { display:flex; gap:.3rem; }
+.chat-ventana-botones button { display:grid; place-items:center; width:2.75rem; height:2.75rem; padding:.5rem; }
+.chat-simple .chat-mensajes { flex:1; min-height:6rem; max-height:none; padding:1rem; margin:0; scrollbar-gutter:auto; }
+.chat-simple .chat-mensajes[hidden] { display:block; }
+.chat-simple .chat-estado { margin:0; padding:.5rem 1rem; font-size:.85rem; }
+.chat-simple .chat-estado:empty { display:none; }
+.chat-simple #chat-acceso { margin:1rem; }
+.chat-permiso { padding:1rem; background:#f1ebf3; font-size:.85rem; }
+.chat-permiso p { margin:0 0 .5rem; }
+.chat-permiso label { display:flex; gap:.65rem; align-items:center; min-height:2.75rem; font-weight:600; cursor:pointer; }
+.chat-permiso input, .chat-info input { accent-color:var(--morado); width:1.2rem; height:1.2rem; }
+.chat-compositor { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:.5rem; padding:.85rem 1rem; border-top:1px solid var(--borde); }
+.chat-compositor[hidden] { display:none; }
+.chat-simple .chat-compositor textarea { min-height:3.5rem; max-height:8rem; margin:0; padding:.75rem; border:1px solid #9a8d9e; border-radius:.65rem; resize:vertical; font:inherit; line-height:1.4; background:var(--blanco); color:var(--texto); }
+.chat-compositor .boton { display:grid; place-items:center; width:2.75rem; min-height:2.75rem; padding:.5rem; }
+.chat-info { flex-shrink:0; padding:0 1rem .5rem; font-size:.75rem; color:var(--texto-secundario); }
+.chat-info summary { min-height:2rem; cursor:pointer; }
+.chat-info p { margin:.5rem 0; }
+.chat-info label { display:flex; align-items:center; gap:.5rem; min-height:2.75rem; }
+
+/* Agenda de trabajo: semana, detalle del día y próximas actividades en una jerarquía clara. */
+.agenda-titulo { align-items:center; }
+.agenda-layout { display:grid; gap:1.5rem; align-items:start; }
+.agenda-principal, .agenda-lateral { display:grid; gap:1.5rem; min-width:0; }
+.agenda-calendario, .agenda-proximos { padding:1.5rem; border:1px solid var(--borde); border-radius:var(--radio); background:var(--blanco); }
+.agenda-calendario .cabecera-semana { margin-bottom:1rem; }
+.agenda-calendario h2, .agenda-dia h2, .agenda-lateral h2 { font-size:1.15rem; margin:0; }
+.agenda-calendario .dia { min-height:5rem; }
+.agenda-calendario .dia strong { font-size:1.45rem; }
+.dia-cantidad { position:absolute; right:.25rem; top:.15rem; font-size:.65rem; font-weight:600; }
+.agenda-calendario .resumen-semana { margin-top:1rem; }
+.agenda-calendario .resumen-semana p { padding:.5rem .75rem; }
+.agenda-dia { min-height:20rem; }
+.agenda-dia .fecha-recordatorios { display:block; font-size:1rem; margin-top:.35rem; }
+.agenda-filtro { display:grid; gap:.3rem; font-size:.75rem; color:var(--texto-secundario); }
+.agenda-filtro select { min-height:2.75rem; max-width:100%; padding:.5rem; border:1px solid var(--borde); border-radius:.5rem; color:var(--texto); background:var(--blanco); }
+.agenda-vacia { padding:2.5rem 1rem; }
+.agenda-vacia h3 { margin:.9rem 0 .5rem; font-size:1.15rem; color:var(--morado-fuerte); }
+.agenda-vacia p { max-width:34ch; margin:.5rem auto 1.25rem; }
+.agenda-vacia-icono { display:inline-flex; align-items:center; justify-content:center; width:4rem; height:4rem; border-radius:1rem; background:#ede5ef; color:var(--morado); --tam-icono:2rem; }
+.agenda-dia .recordatorio { grid-template-columns:5rem minmax(0,1fr) auto; gap:.3rem 1rem; padding:1.25rem 0; }
+.agenda-dia .hora-nueva { grid-column:1; grid-row:1 / span 2; font-weight:650; color:var(--morado-fuerte); font-size:.95rem; }
+.agenda-dia .tipo-recordatorio { grid-column:2; grid-row:1; font-size:.72rem; color:var(--texto-secundario); }
+.agenda-dia .recordatorio > .nombre-nuevo, .agenda-dia .recordatorio > .texto-con-icono { grid-column:2; grid-row:2; }
+.agenda-dia .acciones-recordatorio { grid-column:3; grid-row:1 / span 2; }
+.agenda-dia .completado .nombre-nuevo { text-decoration:line-through; opacity:.65; }
+.agenda-proximos ol { padding:0; margin:0; list-style:none; }
+.agenda-proximos li { display:grid; gap:.35rem; padding:1rem 0; border-bottom:1px solid var(--borde); overflow-wrap:anywhere; }
+.agenda-proximos li:last-child { border:0; padding-bottom:0; }
+.agenda-proximos time { font-size:.8rem; color:var(--texto-secundario); }
+.agenda-proximos strong { font-weight:600; font-size:.95rem; }
+.agenda-pausa { padding:1.5rem; background:#ede5ef; border-radius:var(--radio); }
+.agenda-pausa h2 { margin:.8rem 0; line-height:1.4; }
+.agenda-pausa a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:600; }
+@media (min-width:75rem) { .agenda-layout { grid-template-columns:minmax(0,1fr) 17rem; } }
+@media (max-width:39.99rem) { .agenda-calendario, .agenda-proximos { padding:1rem; } .agenda-dia .recordatorio { grid-template-columns:4rem minmax(0,1fr); } .agenda-dia .acciones-recordatorio { grid-column:2; grid-row:3; justify-content:flex-end; } .agenda-dia .cabecera-recordatorios { align-items:start; } .agenda-titulo .boton { width:100%; } .agenda-calendario .dia { min-height:4.5rem; } }
+
+.agenda-calendario .dia { min-height:5.5rem; }
+.agenda-calendario .dia strong { line-height:1.15; }
+.agenda-calendario .dia-cantidad { top:auto; bottom:.35rem; right:50%; transform:translateX(50%); line-height:1; font-size:.65rem; }
+.agenda-calendario progress { width:100%; height:.35rem; appearance:none; border:0; border-radius:1rem; overflow:hidden; background:#eee8ef; }
+.agenda-calendario progress::-webkit-progress-bar { background:#eee8ef; }
+.agenda-calendario progress::-webkit-progress-value { background:#657c6c; border-radius:1rem; }
+.agenda-calendario progress::-moz-progress-bar { background:#657c6c; border-radius:1rem; }

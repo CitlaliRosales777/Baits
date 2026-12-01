@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     const pagina = location.pathname.split('/').pop();
-    const privada = ['dashboard.html', 'trackingmazz0o.html', 'perfil.html'].includes(pagina) || (pagina === 'bienestar.html' && Boolean(sesion.token()));
+    const privada = ['dashboard.html', 'agenda.html', 'trackingmazz0o.html', 'perfil.html'].includes(pagina) || (pagina === 'bienestar.html' && Boolean(sesion.token()));
     const header = document.querySelector('.encabezado');
     const movimientoReducido = localStorage.getItem('moodsitto_movimiento') === 'reducido';
     document.documentElement.classList.toggle('movimiento-reducido', movimientoReducido);
@@ -38,7 +38,7 @@
             }));
         }
         const agenda = document.createElement('a');
-        agenda.href = 'dashboard.html#agenda';
+        agenda.href = 'agenda.html';
         agenda.className = 'menu-enlace';
         agenda.dataset.icono = 'calendario';
         agenda.textContent = 'Mi agenda';
@@ -50,16 +50,15 @@
         bienestar.textContent = 'Cuidarme';
         if (pagina === 'bienestar.html') bienestar.setAttribute('aria-current', 'page');
         agenda.before(bienestar);
-        function marcarAgenda() {
-            if (pagina !== 'dashboard.html') return;
-            const enAgenda = location.hash === '#agenda';
-            menu.querySelector('[href="dashboard.html"]').toggleAttribute('aria-current', !enAgenda);
-            if (!enAgenda) menu.querySelector('[href="dashboard.html"]').setAttribute('aria-current', 'page');
-            agenda.toggleAttribute('aria-current', enAgenda);
-            if (enAgenda) agenda.setAttribute('aria-current', 'page');
-        }
-        marcarAgenda();
-        addEventListener('hashchange', marcarAgenda);
+        // Un único destino activo, con rutas distintas para inicio y agenda.
+        menu.querySelectorAll('a').forEach(enlace => {
+            const actual = enlace.getAttribute('href') === pagina;
+            enlace.classList.toggle('activo', actual);
+            if (actual) enlace.setAttribute('aria-current', 'page');
+            else enlace.removeAttribute('aria-current');
+        });
+        // Conserva enlaces antiguos sin volver a mezclar ambas pantallas.
+        if (pagina === 'dashboard.html' && location.hash === '#agenda') location.replace('agenda.html');
         const usuario = sesion.usuario();
         const identidad = document.createElement('a');
         identidad.className = 'sesion-identidad';

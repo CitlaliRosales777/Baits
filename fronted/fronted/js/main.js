@@ -28,10 +28,10 @@ function esInterrupcionDeRecordatorios(error) {
 
 // Una sola consulta a la vez. Los fallos transitorios se recuperan sin tocar el formulario.
 function cargarRecordatorios(reconectando = false) {
-    if (!listaRecordatorios || !sesion.token() || cargaRecordatorios) return;
+    if ((!listaRecordatorios && !pendienteHoy) || !sesion.token() || cargaRecordatorios) return;
     estadoRecordatorios.textContent = reconectando ? "Reconectando con APIcore…" : "Cargando recordatorios…";
     reintentarRecordatorios.hidden = true;
-    listaRecordatorios.setAttribute('aria-busy', 'true');
+    listaRecordatorios?.setAttribute('aria-busy', 'true');
     cargaRecordatorios = (async () => {
         // Reintentos acotados: el usuario conserva el control si el servicio sigue caído.
         for (let intento = 0; intento < 3 && sesion.token(); intento++) {
@@ -41,12 +41,15 @@ function cargarRecordatorios(reconectando = false) {
                 recordatorios = respuesta.data;
                 recordatoriosCargados = true;
                 mostrarRecordatorios();
+                mostrarPendienteDeHoy();
+                if(dias.length) actualizarSemana();
                 actualizarCitas();
                 estadoRecordatorios.textContent = "";
                 return;
             } catch (error) {
                 if (!esInterrupcionDeRecordatorios(error)) {
                     estadoRecordatorios.textContent = error.message;
+                    const proximos=document.getElementById('estado-proximos');if(proximos)proximos.textContent='No pudimos actualizar las próximas actividades. Vuelve a cargar la agenda.';
                     reintentarRecordatorios.hidden = false;
                     return;
                 }
@@ -58,7 +61,8 @@ function cargarRecordatorios(reconectando = false) {
         }
         estadoRecordatorios.textContent = 'No pudimos actualizar tu agenda. Revisa tu conexión y vuelve a intentar. Los datos visibles pueden estar desactualizados.';
         reintentarRecordatorios.hidden = false;
-    })().finally(() => { cargaRecordatorios = undefined; listaRecordatorios.removeAttribute('aria-busy'); });
+        const proximos=document.getElementById('estado-proximos');if(proximos)proximos.textContent='No pudimos actualizar las próximas actividades. Vuelve a cargar la agenda.';
+    })().finally(() => { cargaRecordatorios = undefined; listaRecordatorios?.removeAttribute('aria-busy'); });
 }
 
 // formato de fecha
@@ -139,6 +143,7 @@ function crearRecordatorio(r, fecha) {
 
     // asociar al dia seleccionado
     nuevo.dataset.fecha = fecha;
+    nuevo.dataset.tipo = r.tipo;
 
     // agregar icono si es cita
     const contenidoNombre = r.tipo === "cita"
@@ -166,6 +171,10 @@ function crearRecordatorio(r, fecha) {
         r.nombre + (r.dosis ? ` · ${r.dosis}` : "");
     nuevo.querySelector(".hora-nueva").textContent = mostrarHora(r.hora);
 
+    const tipo = document.createElement('small');
+    tipo.className = 'tipo-recordatorio';
+    tipo.textContent = {actividad:'Actividad', cita:'Cita médica', medicamento:'Medicamento', otro:'Personal'}[r.tipo] || 'Personal';
+    nuevo.prepend(tipo);
     const realizado = Array.isArray(r.completados) && r.completados.includes(fecha);
     nuevo.classList.toggle("completado", realizado);
     nuevo.querySelector(".completar").setAttribute("aria-pressed", String(realizado));
@@ -188,7 +197,16 @@ function mostrarRecordatorios() {
         fechaRecordatorios.dateTime = fecha;
         fechaRecordatorios.textContent = formatoDia.format(leerFecha(fecha));
     }
-    const delDia = recordatoriosCargados ? recordatoriosDelDia(fecha) : [];
+    const filtro = document.getElementById('agenda-filtro')?.value || 'todos';
+    const delDia = recordatoriosCargados ? recordatoriosDelDia(fecha).filter(r => {
+        const hecho = r.completados?.includes(fecha);
+        return filtro === 'todos' || (filtro === 'completados' ? hecho : !hecho);
+    }) : [];
+    const textoVacio = mensajeVacio?.querySelector('[data-vacio]');
+    if(textoVacio) {
+        mensajeVacio.querySelector('h3').textContent = filtro === 'todos' ? 'Un espacio libre en tu día' : filtro === 'pendientes' ? 'Todo al día' : 'Sin actividades completadas';
+        textoVacio.textContent = filtro === 'todos' ? 'No tienes recordatorios para este día.' : 'No hay actividades con este filtro. Puedes ver todo el día o añadir una nueva.';
+    }
 
     // mostrar en la lista
     delDia.forEach(r => listaRecordatorios.insertBefore(
@@ -198,6 +216,7 @@ function mostrarRecordatorios() {
     if (mensajeVacio) mensajeVacio.hidden = !recordatoriosCargados || delDia.length > 0;
     actualizarResumenSemana();
     mostrarPendienteDeHoy();
+    mostrarProximasActividades();
 }
 
 function recordatoriosDelDia(fecha) {
@@ -275,7 +294,11 @@ function actualizarSemana() {
         fecha.setDate(lunesActual.getDate() + i);
         dia.querySelector("strong").textContent = fecha.getDate();
         dia.dataset.fecha = obtenerFecha(fecha);
-        dia.setAttribute("aria-label", formatoDia.format(fecha));
+        let contador = dia.querySelector('.dia-cantidad');
+        if(!contador){contador=document.createElement('small');contador.className='dia-cantidad';dia.append(contador);}
+        const cantidad = recordatoriosCargados ? recordatoriosDelDia(dia.dataset.fecha).length : 0;
+        contador.textContent = cantidad ? String(cantidad) : '';
+        dia.setAttribute("aria-label", formatoDia.format(fecha) + (cantidad ? `, ${cantidad} ${cantidad === 1 ? "actividad" : "actividades"}` : ""));
 
         // seleccionar el dia actual
         const activo = dia.dataset.fecha === fechaSeleccionada;
@@ -579,3 +602,26 @@ async function cargarEmocionesRecientes() {
     }
 }
 cargarEmocionesRecientes();
+
+// Vista lateral de agenda: ocurrencias reales, no ejemplos ni tareas ya completadas.
+function mostrarProximasActividades() {
+    const lista = document.getElementById('lista-proximos');
+    if(!lista || !recordatoriosCargados) return;
+    lista.replaceChildren();
+    const proximas=[];
+    for(let i=0;i<7;i++){
+        const fecha=new Date();fecha.setDate(fecha.getDate()+i);
+        const clave=obtenerFecha(fecha);
+        for(const r of recordatoriosDelDia(clave).filter(r=>!r.completados?.includes(clave))) proximas.push({r,clave});
+    }
+    for(const {r,clave} of proximas.slice(0,5)){
+        const item=document.createElement('li');
+        const tiempo=document.createElement('time');tiempo.dateTime=clave+'T'+r.hora;
+        tiempo.textContent=new Intl.DateTimeFormat('es-MX',{weekday:'short',day:'numeric',month:'short'}).format(leerFecha(clave))+' · '+mostrarHora(r.hora);
+        const nombre=document.createElement('strong');nombre.textContent=r.nombre;
+        item.append(tiempo,nombre);lista.append(item);
+    }
+    document.getElementById('estado-proximos').textContent=proximas.length ? '' : 'No hay pendientes en los próximos siete días.';
+}
+document.getElementById('agenda-filtro')?.addEventListener('change',mostrarRecordatorios);
+document.getElementById('actividad-desde-vacio')?.addEventListener('click',()=>document.getElementById('nuevo-recordatorio').click());

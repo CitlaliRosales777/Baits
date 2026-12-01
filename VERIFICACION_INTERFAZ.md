@@ -29,10 +29,58 @@ identificados. Deben sustituirse por responsable y canal verificables, completar
 condiciones de conservación y habilitar un procedimiento real de recuperación de
 contraseña. No se presenta un correo ficticio como operativo.
 
-Groq permanece desactivado por falta de clave, según lo solicitado. Su comportamiento
-con proveedor real y la evaluación del apoyo emocional quedan pendientes de esa
-configuración. La integración no envía automáticamente el diario y requiere
+Groq quedó habilitado en la instancia local mediante un archivo privado ignorado
+por Git. Se confirmó una respuesta real desde backend y desde la burbuja con mensajes
+sintéticos; la evaluación clínica del apoyo emocional no forma parte de esta prueba.
+El contexto personal requiere aceptación explícita y permite desactivarlo; requiere
 consentimiento específico. El chat no ofrece diagnóstico ni atención de emergencia.
 
 La verificación local no acredita HTTPS, envío de correo ni disponibilidad del
 alojamiento público. La infraestructura tiene evidencia separada en db-manager.
+
+## Agenda, burbuja y audio — actualización del mismo día
+
+Mi inicio conserva saludo, resumen de pendientes de hoy y emociones recientes.
+Mi agenda tiene ruta propia (`agenda.html`), calendario y CRUD. Los enlaces antiguos
+`dashboard.html#agenda` redirigen a la agenda. La ruta es privada y admite retorno
+tras iniciar sesión.
+
+La burbuja está disponible en inicio, agenda, emociones, perfil y Cuidarme. Permite
+minimizar y Escape devuelve el foco al botón. Su encabezado permanece visible al
+desplazarse por una conversación larga. Se comprobó a 360/1440 px. La conversación
+continúa solo dentro de esa página, no persiste al navegar. El consentimiento sigue
+siendo obligatorio. `/.env` devuelve 404 y la clave no aparece en el HTML.
+
+Cuidarme ofrece música ambiental original y lluvia sintetizadas con WebAudio.
+No descarga pistas ni transmite datos de escucha. Se comprobaron ausencia de
+reproducción automática, inicio de ambos sonidos, parada, cierre del contexto y
+cambio de temporizador. Volumen inicial 20 %, máximo del control 60 %; duración
+5/10/20 minutos. Salir de la página detiene el audio. La envolvente de ganancia
+programada silencia al terminar aunque se retrasen los timers de una pestaña oculta.
+No se promete un efecto terapéutico.
+
+El fondo geométrico original usa SVG tenue; no sustituye el logo ni las cartas.
+
+## Revisión de chat y agenda solicitada por el usuario
+
+La burbuja muestra cabecera, mensajes y compositor; contexto y privacidad quedan
+en un desplegable. La aceptación inicial explica el envío a Groq de mensajes,
+emociones recientes y agenda. Después se oculta para dejar espacio al chat.
+El servidor usa exclusivamente el sujeto autenticado y no admite seleccionar otra
+cuenta desde el cliente. Límites explícitos: 20 registros emocionales y 50
+recordatorios vigentes. No se afirma acceso a todo el historial. La conversación
+mantiene todos sus turnos hasta 101 mensajes/60.000 caracteres y se borra al navegar.
+
+Se verificó con datos sintéticos que Groq reconoce una actividad y el proyecto
+mencionado en la nota emocional, también en un segundo turno de conversación.
+La aceptación antigua v1 se rechaza; las fuentes no disponibles se distinguen
+expresamente. La API pasó 88 pruebas con 821 aserciones.
+
+La agenda incorpora semana con contadores por día, vista diaria con filtros
+(todo/pendiente/completado), próximas actividades de siete días y acceso a Cuidarme.
+Se comprobó crear desde el modal, filtrar, recuperar foco y adaptar a 360/1440 px.
+Los próximos pendientes son ocurrencias reales según repetición y fechas.
+
+Durante el recorrido hubo una pérdida temporal de SQL y un nuevo arranque observado
+del HP a las 09:55 del 1 de diciembre (America/Tijuana). MariaDB conmutó automáticamente
+al HP y la API volvió a HTTP200. No se ejecutaron reinicios de hosts ni runners.

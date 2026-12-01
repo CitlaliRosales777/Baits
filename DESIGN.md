@@ -127,7 +127,7 @@ El titular principal de tareas usa `headline`; los encabezados de panel usan `ti
 
 ## Layout
 
-La composición parte de una columna y amplía los grupos al disponer de espacio. Los puntos observados son 40 rem y 64 rem. Desde 64 rem, la aplicación dispone de navegación lateral de 15.5 rem; por debajo mantiene cinco destinos inferiores y espacio reservado con área segura.
+La composición parte de una columna y amplía los grupos al disponer de espacio. Los puntos observados son 40 rem y 64 rem; la agenda incorpora su columna lateral desde 75 rem. Desde 64 rem, la aplicación dispone de navegación lateral de 15.5 rem; por debajo mantiene cinco destinos inferiores y espacio reservado con área segura.
 
 Los paneles usan separación de grupo y densidad moderada. El inicio organiza agenda y emociones recientes en dos columnas de distinta anchura en escritorio. Los documentos legales tienen medida máxima de 48 rem y margen lateral adaptable; los párrafos de apoyo se limitan habitualmente a 60–65 caracteres tipográficos.
 
@@ -165,7 +165,25 @@ Los diálogos permiten Escape y devuelven el foco al control de origen. Carga, e
 
 ### Optional conversation
 
-La conversación asistida exige consentimiento explícito. Su indisponibilidad no bloquea pausa, reflexión o recursos. Mensajes solo en memoria de la página y respuestas representadas como texto; las condiciones del proveedor se explican en privacidad.
+La conversación asistida exige consentimiento explícito para mensajes y contexto personal. Su indisponibilidad no bloquea pausa, reflexión o recursos. Los mensajes de la conversación permanecen solo en memoria de la página y las respuestas se representan como texto. Las condiciones del proveedor y el contexto compartido se explican en privacidad.
+
+### Agenda and day planning
+
+Inicio ofrece el resumen de hoy y abre la ruta independiente `agenda.html`. La agenda organiza semana, resumen de pendientes y detalle del día; desde 75 rem añade una columna lateral de próximas actividades y acceso a una pausa. Los contadores por fecha quedan bajo el número de día. Los filtros cambian la vista, no los datos guardados. En móvil las acciones de cada recordatorio pasan debajo del nombre.
+
+El conjunto conserva superficies claras, bordes discretos y radios de panel. La semana emplea selección ciruela y un indicador de progreso fino. Las filas distinguen hora, tipo, nombre y acciones mediante orden y tamaño, además del color.
+
+### Conversation widget
+
+La burbuja Hablemos permanece en la esquina inferior derecha sobre la navegación móvil. Su acción abre un panel de hasta 26 rem, con cabecera, historial desplazable y compositor. La cabecera ofrece nueva conversación y minimizar mediante iconos SVG con nombres accesibles. Escape minimiza y devuelve el foco. El panel no bloquea la interacción con el resto de la página.
+
+La aceptación inicial explica que Groq procesará mensajes y contexto personal; se oculta después de aceptarla. El desplegable de contexto y privacidad conserva el límite del asistente y la opción de incluir emociones recientes y agenda. El contexto procede de la cuenta autenticada, está acotado y puede desactivarse; no se presenta como evaluación clínica. El historial de conversación permanece solo en memoria de esta página.
+
+### Optional ambient audio
+
+El reproductor de Cuidarme agrupa ambiente, volumen, duración y una única acción Reproducir/Detener. Tiene una columna en móvil y dos columnas de contenido desde 64 rem. Audio original sintetizado en el navegador, sin reproducción automática; cambiar ajustes o salir detiene el sonido. Las etiquetas y el estado escrito permanecen visibles.
+
+La decoración usa el SVG geométrico original `img/fondo-calma.svg`, con trazos rosa de opacidad 0.17 y rellenos de 0.10. El fondo cubre la página sin animación; formularios y paneles mantienen superficies sólidas.
 
 ## Do's and Don'ts
 

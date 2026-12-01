@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T17:30:26.581792+00:00",
+  "generatedAt": "2026-12-01T18:03:32.951325+00:00",
   "title": "Design System: Moodsitto",
   "extensions": {
     "colorMeta": {
@@ -179,6 +179,16 @@
         "name": "dialog",
         "value": "0 24px 80px rgb(30 25 40 / 22%)",
         "purpose": "Diálogos sobre backdrop oscurecido."
+      },
+      {
+        "name": "chat-launcher",
+        "value": "0 6px 20px rgb(48 40 61 / 20%)",
+        "purpose": "Burbuja Hablemos sobre el contenido."
+      },
+      {
+        "name": "chat-window",
+        "value": "0 12px 40px rgb(48 40 61 / 22%)",
+        "purpose": "Panel de conversación no modal."
       }
     ],
     "motion": [
@@ -201,6 +211,10 @@
       {
         "name": "navegacion-lateral",
         "value": "64rem"
+      },
+      {
+        "name": "agenda-lateral",
+        "value": "75rem"
       }
     ]
   },
@@ -252,6 +266,34 @@
       "description": "Grupo de contenido con borde y sin elevación.",
       "html": "<section class=\"ds-panel\"><h2>Mis recordatorios</h2><p>No tienes recordatorios para este día.</p></section>",
       "css": ".ds-panel{padding:1.25rem;border:1px solid var(--borde,#e2dce1);border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-panel h2{margin:0 0 1rem;font-size:1.15rem;font-weight:600}.ds-panel p{margin:0;color:var(--texto-secundario,#6b626d)}"
+    },
+    {
+      "name": "Burbuja de conversación",
+      "kind": "button",
+      "description": "Abre el chat de apoyo, encima del contenido y de la navegación móvil.",
+      "html": "<button class=\"ds-chat-launcher\" aria-label=\"Abrir chat de apoyo\" aria-expanded=\"false\">Hablemos</button>",
+      "css": ".ds-chat-launcher{display:flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:.8rem 1.1rem;border:0;border-radius:2rem;background:var(--morado,#514660);color:var(--blanco,#fffefa);font-weight:600;box-shadow:0 6px 20px rgb(48 40 61 / 20%);cursor:pointer;font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-chat-launcher:hover{background:var(--morado-fuerte,#30283d)}.ds-chat-launcher:focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}"
+    },
+    {
+      "name": "Conversación simple",
+      "kind": "custom",
+      "description": "Cabecera, mensajes y compositor; los límites y contexto se consultan en un desplegable.",
+      "html": "<section class=\"ds-chat\" aria-label=\"Conversación con Moodsitto\"><header class=\"ds-chat-header\"><div><h2>Moodsitto</h2><p>Asistente de IA</p></div><div class=\"ds-chat-tools\"><button aria-label=\"Nueva conversación\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button><button aria-label=\"Minimizar chat\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button></div></header><div class=\"ds-chat-log\" role=\"log\" aria-label=\"Conversación\"><p>Puedes empezar por lo que tienes en mente.</p></div><form class=\"ds-chat-compose\"><textarea aria-label=\"Mensaje para Moodsitto\" placeholder=\"Escribe lo que tienes en mente…\" rows=\"2\"></textarea><button aria-label=\"Enviar mensaje\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7M12 5v14\"/></svg></button></form><details class=\"ds-chat-info\"><summary>IA · Contexto y privacidad</summary><p>Puede equivocarse; no ofrece terapia ni atención de emergencia.</p><label><input type=\"checkbox\" checked> Incluir mis emociones recientes y agenda</label></details></section>",
+      "css": ".ds-chat{display:flex;flex-direction:column;width:min(26rem,100%);height:38rem;max-height:70vh;border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);box-shadow:0 12px 40px rgb(48 40 61 / 22%);overflow:auto;font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-chat-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem;background:var(--morado,#514660);color:var(--blanco,#fffefa)}.ds-chat-header h2{font-size:1.1rem;line-height:1.35;margin:0;font-weight:600}.ds-chat-header p{font-size:.8rem;margin:.3rem 0 0}.ds-chat-tools{display:flex;gap:.3rem}.ds-chat-tools button{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:.5rem;border:1px solid currentColor;border-radius:.5rem;background:transparent;color:inherit;cursor:pointer}.ds-chat-log{flex:1;min-height:6rem;overflow:auto;padding:1rem}.ds-chat-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:end;padding:.85rem 1rem;border-top:1px solid var(--borde,#e2dce1)}.ds-chat-compose textarea{min-width:0;min-height:3.5rem;max-height:8rem;padding:.75rem;border:1px solid #9a8d9e;border-radius:.65rem;resize:vertical;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font:inherit;line-height:1.4}.ds-chat-compose button{display:grid;place-items:center;width:2.75rem;min-height:2.75rem;padding:.5rem;border:1px solid var(--morado,#514660);border-radius:.65rem;background:var(--morado,#514660);color:var(--blanco,#fffefa)}.ds-chat-compose button:hover{background:var(--morado-fuerte,#30283d)}.ds-chat-info{padding:0 1rem .5rem;font-size:.75rem;color:var(--texto-secundario,#6b626d)}.ds-chat-info summary{min-height:2rem;cursor:pointer}.ds-chat-info label{display:flex;align-items:center;gap:.5rem;min-height:2.75rem}.ds-chat-info input{accent-color:var(--morado,#514660)}.ds-chat button:focus-visible,.ds-chat textarea:focus-visible,.ds-chat summary:focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}"
+    },
+    {
+      "name": "Audio opcional",
+      "kind": "custom",
+      "description": "Controles de ambiente, volumen, tiempo y reproducción; sin autoplay.",
+      "html": "<section class=\"ds-audio\" aria-label=\"Audio ambiental\"><label>Qué quiero escuchar<select><option>Música ambiental suave</option><option>Lluvia continua</option></select></label><label>Volumen <output>20 %</output><input type=\"range\" min=\"0\" max=\"60\" value=\"20\"></label><small>Empieza bajo y ajusta según tu comodidad.</small><label>Detener después de<select><option>5 minutos</option><option>10 minutos</option><option>20 minutos</option></select></label><button type=\"button\" aria-pressed=\"false\">Reproducir</button><p role=\"status\">El audio está detenido.</p></section>",
+      "css": ".ds-audio{display:grid;gap:1rem;align-content:start;padding:1.5rem;border:1px solid var(--borde,#e2dce1);border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-audio label{display:grid;gap:.4rem;font-weight:600}.ds-audio select{min-height:2.75rem;padding:.5rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);border:1px solid #9a8d9e;border-radius:.5rem;font:inherit}.ds-audio input{width:100%;accent-color:var(--morado,#514660);min-height:2.75rem}.ds-audio button{min-height:44px;padding:11px 24px;border:1px solid var(--morado,#514660);border-radius:.65rem;background:var(--morado,#514660);color:var(--blanco,#fffefa);font:inherit;font-weight:600}.ds-audio button:hover{background:var(--morado-fuerte,#30283d)}.ds-audio p{color:var(--texto-secundario,#6b626d);font-size:.9rem}.ds-audio :is(button,select,input):focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}"
+    },
+    {
+      "name": "Semana de agenda",
+      "kind": "custom",
+      "description": "Fecha seleccionada y cantidad de actividades subordinada al día.",
+      "html": "<section class=\"ds-week\" aria-label=\"Mi semana\"><h2>Mi semana</h2><div class=\"ds-week-days\"><button type=\"button\" aria-pressed=\"false\"><span>Lun</span><strong>30</strong><small></small></button><button type=\"button\" aria-pressed=\"true\"><span>Mar</span><strong>1</strong><small>2</small></button><button type=\"button\" aria-pressed=\"false\"><span>Mié</span><strong>2</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Jue</span><strong>3</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Vie</span><strong>4</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Sáb</span><strong>5</strong><small></small></button><button type=\"button\" aria-pressed=\"false\"><span>Dom</span><strong>6</strong><small></small></button></div><progress value=\"0\" max=\"3\" aria-label=\"Recordatorios completados\"></progress></section>",
+      "css": ".ds-week{padding:1.5rem;border:1px solid var(--borde,#e2dce1);border-radius:.875rem;background:var(--blanco,#fffefa);color:var(--texto,#302d35);font-family:\"Segoe UI\",system-ui,sans-serif;font-size:1rem;line-height:1.6;}.ds-week h2{margin:0 0 1rem;font-size:1.15rem}.ds-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}.ds-week button{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-width:0;min-height:5.5rem;padding:.4rem .15rem;border:1px solid transparent;border-radius:.65rem;background:var(--fondo,#f7f5f2);color:var(--texto,#302d35);cursor:pointer}.ds-week button span{font-size:.75rem}.ds-week button strong{font-size:1.45rem;line-height:1.15}.ds-week button small{position:absolute;bottom:.35rem;font-size:.65rem;line-height:1}.ds-week button[aria-pressed=\"true\"]{background:var(--morado,#514660);color:white}.ds-week button:focus-visible{outline:3px solid var(--enfoque,#735587);outline-offset:3px;}.ds-week progress{display:block;width:100%;height:.35rem;margin-top:1rem;appearance:none;border:0;border-radius:1rem;overflow:hidden;background:#eee8ef}.ds-week progress::-webkit-progress-bar{background:#eee8ef}.ds-week progress::-webkit-progress-value{background:#657c6c}.ds-week progress::-moz-progress-bar{background:#657c6c}"
     }
   ],
   "narrative": {

@@ -9,7 +9,7 @@ OWN-WORLD: se amplía la identidad existente de papel cálido, ciruela y rosa, c
 
 STORY: entrar, reconocer la agenda y las emociones recientes, registrar una emoción y recuperar después su nota.
 
-FIRST VIEWPORT: en escritorio, navegación vertical compacta, título con fecha, acción Registrar emoción y agenda semanal; en móvil, navegación inferior con cinco destinos (inicio, emociones, cuidarme, agenda y perfil), encabezado compacto y contenido en una columna.
+FIRST VIEWPORT: en escritorio, navegación vertical compacta, título con fecha, acción Registrar emoción, resumen de hoy y emociones recientes; en móvil, navegación inferior con cinco destinos (inicio, emociones, cuidarme, agenda y perfil), encabezado compacto y contenido en una columna. Inicio resume el día; agenda.html concentra planificación y edición. La conversación se abre en una burbuja independiente del contenido.
 
 FORM: extensión del mundo existente; no se sustituye la identidad ni se crea una superficie conceptual independiente. seed: none (not applicable to an existing-surface extension). Interacción distintiva: elegir una carta conserva su color en el detalle y devuelve el registro al historial filtrable.
 

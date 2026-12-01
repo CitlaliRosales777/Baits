@@ -6,9 +6,9 @@
     <meta name="description" content="Herramientas sencillas para hacer una pausa, reconocer lo que necesitas y encontrar recursos de bienestar emocional.">
     <title>Cuidarme | Moodsitto</title>
     <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
-    <link rel="stylesheet" href="css/styles.css?v=20261201-profesional-2">
-    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-profesional-2">
-    <link rel="stylesheet" href="css/producto.css?v=20261201-profesional-2">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-burbuja-6">
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-burbuja-6">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-burbuja-6">
 </head>
 <body class="pagina-bienestar">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -24,6 +24,7 @@
             <a href="#pausa"><strong>Hacer una pausa</strong><span>Un momento para respirar a tu ritmo.</span></a>
             <a href="#reflexion"><strong>Entender lo que siento</strong><span>Preguntas para encontrar tus propias palabras.</span></a>
             <a href="#conectar"><strong>Buscar compañía</strong><span>Ideas para dar el primer paso y recursos para leer.</span></a>
+            <a href="#sonidos"><strong>Escuchar un momento</strong><span>Música ambiental y lluvia, a tu volumen.</span></a>
         </nav>
         <section class="herramienta-bienestar" id="pausa" aria-labelledby="titulo-pausa">
             <div><h2 id="titulo-pausa">Haz espacio para una pausa.</h2><p>Busca una postura cómoda. Puedes observar tu respiración natural sin retener el aire ni intentar alcanzar un ritmo concreto. Si te resulta incómodo, detente y vuelve a respirar normalmente.</p><p>El temporizador es opcional. El tiempo que elijas no mide qué tan bien lo haces.</p><p class="mensaje-producto">Lectura relacionada: <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" target="_blank" rel="noopener noreferrer">respiración y estrés, NHS (en inglés)</a>.</p></div>
@@ -44,30 +45,27 @@
             <div><h2 id="titulo-conectar">No tienes que hacerlo a solas.</h2><p>Si quieres compañía, puedes acudir a alguien de confianza. Una forma de empezar es: “Estoy pasando un momento difícil. ¿Tienes un rato para escucharme?”. Tú decides qué compartir.</p><p>Si el malestar persiste o interfiere con tu vida cotidiana, puedes buscar apoyo de un profesional de salud.</p></div>
             <div class="recursos-bienestar"><h3>Recursos para explorar</h3><a href="https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada-version-adaptada-para-america-latina" target="_blank" rel="noopener noreferrer">Guía de manejo del estrés, OPS/OMS <span>Lectura y audios en español; se abre en otra pestaña.</span></a><a href="https://howwefeel.org/resources" target="_blank" rel="noopener noreferrer">Recursos de How We Feel <span>Vocabulario emocional y estrategias; contenido en inglés.</span></a></div>
         </section>
-        <!-- El chat es optativo: el diario y los recursos no se comparten con el proveedor. -->
-        <section class="conversacion-bienestar" id="conversar" aria-labelledby="titulo-chat">
-            <div class="chat-contexto"><h2 id="titulo-chat">Ponlo en palabras.</h2><p>Un espacio de conversación asistida para ordenar tus ideas. Tú decides qué compartir y cuándo detenerte.</p><p class="mensaje-producto">Responde una inteligencia artificial y puede equivocarse. No sustituye a una persona de confianza ni a un profesional.</p><a href="#conectar">Prefiero buscar compañía</a></div>
-            <div class="chat-panel">
-                <div class="chat-cabecera"><h3>Conversar con Moodsitto</h3><button type="button" class="chat-reiniciar" id="chat-nuevo" hidden>Nueva conversación</button></div>
-                <p id="chat-estado" class="mensaje-producto" role="status">Comprobando disponibilidad del chat…</p>
-                <a id="chat-acceso" class="boton boton-secundario" href="login.html?volver=bienestar.html%23conversar" hidden>Iniciar sesión para conversar</a>
-                <div class="chat-mensajes" id="chat-mensajes" role="log" aria-label="Conversación" aria-relevant="additions" hidden></div>
-                <form id="chat-form" hidden>
-                    <label class="chat-consentimiento"><input id="chat-consentimiento" type="checkbox" required><span>Acepto enviar lo que escriba en este chat a Groq para generar una respuesta. Mi diario no se envía. <a href="privacidad.html#asistente">Ver privacidad del asistente</a>.</span></label>
-                    <label for="chat-texto">¿Qué te gustaría compartir?</label>
-                    <textarea id="chat-texto" rows="3" maxlength="1500" required aria-describedby="chat-contador chat-privacidad" placeholder="Puedes empezar por cómo ha sido tu día…"></textarea>
-                    <div class="chat-acciones"><small id="chat-contador">0 de 1500 caracteres</small><button class="boton" type="submit" id="chat-enviar">Enviar mensaje</button></div>
-                    <p id="chat-privacidad" class="mensaje-producto">La conversación no se guarda en Moodsitto y desaparece al cerrar esta página. Evita compartir datos que te identifiquen.</p>
-                </form>
+        <!-- Audio original generado en el navegador: opcional, sin reproducción automática. -->
+        <section class="audio-bienestar" id="sonidos" aria-labelledby="titulo-sonidos">
+            <div><h2 id="titulo-sonidos">Un sonido para este momento.</h2><p>Elige música ambiental o lluvia y escucha a un volumen cómodo. Puedes cambiar de sonido o detenerlo cuando quieras.</p><p class="mensaje-producto">Sonidos originales generados en tu navegador, sin anuncios ni envío de datos. Cada persona responde distinto: úsalo solo si te resulta agradable.</p></div>
+            <div class="audio-controles">
+                <label for="audio-ambiente">Qué quiero escuchar<select id="audio-ambiente"><option value="musica">Música ambiental suave</option><option value="lluvia">Lluvia continua</option></select></label>
+                <label for="audio-volumen">Volumen <output id="audio-volumen-valor">20 %</output><input id="audio-volumen" type="range" min="0" max="60" value="20" aria-describedby="audio-volumen-ayuda"></label>
+                <small id="audio-volumen-ayuda">Empieza bajo y ajusta según tu comodidad.</small>
+                <label for="audio-duracion">Detener después de<select id="audio-duracion"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option></select></label>
+                <button type="button" class="boton" id="audio-reproducir" aria-pressed="false">Reproducir</button>
+                <p id="audio-estado" class="mensaje-producto" role="status">El audio está detenido.</p>
             </div>
         </section>
+        <p><button type="button" class="boton boton-secundario" data-abrir-chat>Conversar con Moodsitto</button></p>
         <p class="mensaje-producto">Moodsitto ofrece herramientas de autocuidado y organización. No proporciona diagnóstico, terapia ni atención de emergencia. Si estás en peligro inmediato, busca los servicios de emergencia de tu localidad.</p>
     </main>
     <footer class="pie-sitio"><div class="pie-contenido"><span class="pie-marca"><img src="img/moodsitto-logo.svg" alt="" width="26" height="26">Moodsitto</span><small>© 2026</small><a href="#arriba" class="pie-arriba">Volver arriba</a></div><nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav></footer>
-    <script src="js/api.js?v=20261201-profesional-2"></script>
-    <script src="js/auth.js?v=20261201-profesional-2"></script>
-    <script src="js/producto.js?v=20261201-profesional-2"></script>
-    <script src="js/bienestar.js?v=20261201-profesional-2"></script>
-    <script src="js/chat.js?v=20261201-profesional-2"></script>
+    <script src="js/api.js?v=20261201-burbuja-6"></script>
+    <script src="js/auth.js?v=20261201-burbuja-6"></script>
+    <script src="js/producto.js?v=20261201-burbuja-6"></script>
+    <script src="js/bienestar.js?v=20261201-burbuja-6"></script>
+    <script src="js/chat-widget.js?v=20261201-burbuja-6"></script>
+    <script src="js/ambiente.js?v=20261201-burbuja-6"></script>
 </body>
 </html>
