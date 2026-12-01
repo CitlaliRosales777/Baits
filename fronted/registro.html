@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moodsitto | Registro</title>
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Estilos de controles de acceso y documentos públicos. -->
+    <link rel="stylesheet" href="css/acceso-legal.css">
 </head>
 <body>
 
@@ -84,7 +86,11 @@
     </main>
     <footer>
         Moodsitto · 2026
-    </footer>
+        <!-- Información legal accesible desde cualquier pantalla. -->
+    <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
+</footer>
+    <!-- Validar los campos antes de que el controlador envíe la solicitud. -->
+    <script src="js/acceso-legal.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
