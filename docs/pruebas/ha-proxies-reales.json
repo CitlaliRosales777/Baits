@@ -1,0 +1,89 @@
+{
+  "ObservedAtUtc": "2026-12-01T09:47:20.033021+00:00",
+  "Baseline": {
+    "Status": "APROBADO",
+    "Writer": {
+      "server_id": 3,
+      "read_only": 0
+    },
+    "WriteReadRollback": true,
+    "Milliseconds": 4363
+  },
+  "Results": [
+    {
+      "Stopped": "moodsitto-maxscale",
+      "Host": "root@100.94.145.63",
+      "Status": "APROBADO",
+      "Client": {
+        "Status": "APROBADO",
+        "Writer": {
+          "server_id": 3,
+          "read_only": 0
+        },
+        "WriteReadRollback": true,
+        "Milliseconds": 4592
+      },
+      "ApiCoreHttp": 200,
+      "Seconds": 16.532
+    },
+    {
+      "Stopped": "moodsitto-maxscale-ha",
+      "Host": "fredy@100.112.196.81",
+      "Status": "APROBADO",
+      "Client": {
+        "Status": "APROBADO",
+        "Writer": {
+          "server_id": 3,
+          "read_only": 0
+        },
+        "WriteReadRollback": true,
+        "Milliseconds": 3692
+      },
+      "ApiCoreHttp": 200,
+      "Seconds": 12.844
+    }
+  ],
+  "HpBefore": {
+    "Runners": [
+      "active",
+      "active"
+    ],
+    "AvailableKiB": 1238220,
+    "RunnerProcesses": [
+      {
+        "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3221",
+        "NRestarts": "0"
+      },
+      {
+        "Unit": "actions.runner.tec-2022-transportesjulian.ubuntu-hp-transportesjulian.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3227",
+        "NRestarts": "0"
+      }
+    ]
+  },
+  "HpAfter": {
+    "Runners": [
+      "active",
+      "active"
+    ],
+    "AvailableKiB": 1229532,
+    "RunnerProcesses": [
+      {
+        "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3221",
+        "NRestarts": "0"
+      },
+      {
+        "Unit": "actions.runner.tec-2022-transportesjulian.ubuntu-hp-transportesjulian.service",
+        "ActiveEnterTimestamp": "Tue 2026-12-01 06:23:51 UTC",
+        "MainPID": "3227",
+        "NRestarts": "0"
+      }
+    ]
+  },
+  "DataEnginesStopped": false
+}

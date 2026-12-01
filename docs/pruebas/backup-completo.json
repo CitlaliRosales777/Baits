@@ -1,0 +1,13 @@
+{
+  "Status": "APROBADO",
+  "Action": "Capture",
+  "ObservedAtUtc": "2026-12-01T08:26:12.040908+00:00",
+  "EncryptedBytes": 73120,
+  "CiphertextSha256": "eccd3de5716db6f15712a787452ce97afba53d9c512e066ce9cddc1ad98d3a57",
+  "Includes": [
+    "SQL schemas/data/triggers/routines",
+    "SQL application authentication/grants",
+    "MongoDB full archive/oplog/users/indexes/validators",
+    "MaxScale configuration"
+  ]
+}

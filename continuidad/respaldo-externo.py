@@ -19,8 +19,12 @@ MAGIC = b'MOODSITTO-GCM-v1\0'
 SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
        '-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=3', 'root@100.94.145.63']
 SQL_AUTH = 'export MYSQL_PWD="$(cat "$MARIADB_ROOT_PASSWORD_FILE")"; '
-MONGO_AUTH = 'source /root/.moodsitto-secrets.env; '
-MONGO_ARGS = '--host 127.0.0.1 -u "$MONGO_ADMIN_USER" -p "$MONGO_ADMIN_PASS" --authenticationDatabase admin'
+MONGO_AUTH = '''set -e; set -a; source /root/.moodsitto-secrets.env; set +a; umask 077;
+MOODSITTO_MONGO_CONFIG=$(mktemp /tmp/moodsitto-mongo.XXXXXX); export MOODSITTO_MONGO_CONFIG;
+trap 'rm -f -- "$MOODSITTO_MONGO_CONFIG"' EXIT;
+python3 -c 'import os,json; open(os.environ["MOODSITTO_MONGO_CONFIG"],"w").write("password: "+json.dumps(os.environ["MONGO_ADMIN_PASS"])+"\\n")';
+'''
+MONGO_ARGS = '--config "$MOODSITTO_MONGO_CONFIG" --host 127.0.0.1 -u "$MONGO_ADMIN_USER" --authenticationDatabase admin'
 
 
 def remote(command, data=None):
@@ -60,7 +64,9 @@ def sql_counts(database):
 
 
 def mongo_eval(code, database='moodsitto'):
-    command = MONGO_AUTH + 'mongosh --quiet ' + MONGO_ARGS + ' ' + shlex.quote(database) + ' --eval ' + shlex.quote(code)
+    # mongosh usa el entorno; Database Tools usa un archivo temporal 0600. Ninguno recibe -p.
+    prefix="const c=new Mongo('mongodb://'+encodeURIComponent(process.env.MONGO_ADMIN_USER)+':'+encodeURIComponent(process.env.MONGO_ADMIN_PASS)+'@127.0.0.1:27017/?authSource=admin&directConnection=true&readPreference=secondaryPreferred');const db=c.getDB("+json.dumps(database)+");"
+    command = 'set -a; source /root/.moodsitto-secrets.env; mongosh --quiet --nodb --eval ' + shlex.quote(prefix+code)
     return remote(command).decode().strip()
 
 
@@ -131,7 +137,7 @@ def run(request):
         else:
             counts = sql_counts(database) if engine == 'MariaDB' else mongo_counts()
             plain = sql(None, database, dump=True) if engine == 'MariaDB' else remote(
-                MONGO_AUTH + 'exec mongodump ' + MONGO_ARGS + ' --db moodsitto --archive --gzip')
+                MONGO_AUTH + 'mongodump ' + MONGO_ARGS + ' --readPreference=secondaryPreferred --db moodsitto --archive --gzip')
             if not plain:
                 raise RuntimeError('El motor devolvió un respaldo vacío')
             # El manifiesto queda autenticado junto a los datos, no en un archivo modificable aparte.
@@ -159,7 +165,7 @@ def run(request):
                 if mongo_eval('print(db.getCollectionNames().length)', temporary) != '0':
                     raise RuntimeError('El espacio temporal ya existe')
                 created = True
-                command = MONGO_AUTH + 'exec mongorestore ' + MONGO_ARGS + ' --archive --gzip --nsInclude=' + shlex.quote('moodsitto.*') + ' --nsFrom=' + shlex.quote('moodsitto.*') + ' --nsTo=' + shlex.quote(temporary + '.*')
+                command = MONGO_AUTH + 'mongorestore ' + MONGO_ARGS + ' --archive --gzip --nsInclude=' + shlex.quote('moodsitto.*') + ' --nsFrom=' + shlex.quote('moodsitto.*') + ' --nsTo=' + shlex.quote(temporary + '.*')
                 remote(command, restored)
                 recovered = mongo_counts(temporary)
             if counts != recovered:

@@ -2,6 +2,11 @@
 
 Esta tabla conserva el estado histórico de las primeras entregas. La [auditoría actual del 30 de noviembre](AUDITORIA_INFRAESTRUCTURA_2026-11-30.md) y la [matriz integral](MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md) contienen las verificaciones recientes, incluidos respaldos externos cifrados, replicación y laboratorios distribuidos.
 
+Actualización del 1 de diciembre: la [guía de producción](../../produccion/README.md)
+y la matriz registran dos proxies cooperativos, clientes HA, recuperación integral
+aislada y continuidad de los runners. Las filas siguientes conservan sus fechas;
+no deben interpretarse como un diagnóstico actual del frontend o de los motores.
+
 | Criterio | Estado | Evidencia o bloqueo |
 |---|---|---|
 | Comunicación Tailscale | APROBADO | `tailscale status/ping` desde `desktop-smecf2n` a los otros tres candidatos |

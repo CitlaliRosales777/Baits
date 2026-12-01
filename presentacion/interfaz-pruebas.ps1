@@ -39,6 +39,7 @@ $script:OperationHistory = [Collections.Generic.List[string]]::new()
 . (Join-Path $PSScriptRoot 'accesos-panel.ps1')
 . (Join-Path $PSScriptRoot 'datos-panel.ps1')
 . (Join-Path $PSScriptRoot 'distribuidos-panel.ps1')
+. (Join-Path $script:Repo 'produccion\panel.ps1')
 
 # Cada prueba devuelve el mismo formato para la tabla y el reporte.
 function New-Result {
@@ -164,7 +165,8 @@ function Invoke-MariaQuery {
         [string]$Database = $script:Config.MariaDatabase,
         [switch]$AllowFailure,
         [pscredential]$Credential,
-        [switch]$Vertical
+        [switch]$Vertical,
+        [int]$Port = $script:Config.MariaPort
     )
     if (-not $Credential) { Require-Credentials MariaDB }
     $client = Require-Tool 'mariadb' 'Instala únicamente el cliente de MariaDB.'
@@ -173,7 +175,7 @@ function Invoke-MariaQuery {
     try {
         $env:MYSQL_PWD = if ($Credential) { $Credential.GetNetworkCredential().Password } else { $script:Config.MariaPassword }
         $format = if ($Vertical) { @('--vertical') } else { @('--batch','--skip-column-names') }
-        $args = @('--connect-timeout=6', '--default-character-set=utf8mb4') + $format + @('-h', $HostName, '-P', "$($script:Config.MariaPort)", '-u', $user)
+        $args = @('--connect-timeout=6', '--default-character-set=utf8mb4') + $format + @('-h', $HostName, '-P', "$Port", '-u', $user)
         if ($Database) { $args += @('-D', $Database) }
         $args += @('-e', $Sql)
         Register-TestCommand $client $args 'MariaDB toma la contraseña de MYSQL_PWD.'
@@ -314,7 +316,22 @@ function Test-Inventory {
 }
 
 # Usa variables de lectura disponibles para la cuenta de la aplicación.
+function Resolve-MariaPrimary {
+    # El rol se observa por ambos proxies; no se deduce de una dirección fija histórica.
+    foreach ($proxy in @('100.94.145.63','100.112.196.81')) {
+        $result = Invoke-MariaQuery $proxy 'SELECT CONCAT(@@server_id,CHAR(124),@@read_only+0);' -Port 4006 -AllowFailure
+        if ($result.Code -eq 0 -and $result.Rows -match '^([123])\|0$') {
+            $nodes = @{'1'='100.89.172.17';'2'='100.112.196.81';'3'='100.94.145.63'}
+            $script:Config.MariaHost = $nodes[$matches[1]]
+            $script:Config.MariaReplicaHost = if ($matches[1] -eq '2') {'100.89.172.17'} else {'100.112.196.81'}
+            return
+        }
+    }
+    throw '[BLOQUEADO] Ningún proxy confirmó un escritor SQL.'
+}
+
 function Test-MariaPrimary {
+    Resolve-MariaPrimary
     # login_intentos es una tabla adicional del backend y no cuenta en las 23 del modelo base.
     $sql = "SELECT CONCAT(@@hostname,'|',@@version,'|server_id=',@@server_id,'|read_only=',@@read_only+0,'|log_bin=',@@log_bin+0); SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='moodsitto' AND table_name<>'login_intentos';"
     $result = Invoke-MariaQuery $script:Config.MariaHost $sql
@@ -369,6 +386,7 @@ function Test-MariaReplica {
 
 # Inserta un evento temporal y verifica que llegue al HP.
 function Test-MariaReplication {
+    Resolve-MariaPrimary
     $id = [Guid]::NewGuid().ToString()
     $inserted = $false
     try {
@@ -674,13 +692,13 @@ foreach ($actionName in $distributedActions.Keys) {
 
 # Respaldo externo real; conserva el informe sin claves para su exportación en el panel.
 $script:Tests += [pscustomobject]@{
-    Id='maria-vps'; Name='MariaDB · réplica VPS'; Objective='Tercer nodo SQL: hilos, errores, GTID y retraso'
+    Id='maria-vps'; Name='MariaDB · nodo VPS'; Objective='Rol actual, hilos, errores, GTID y retraso'
     Safe=$true; Confirm=$false
     Action={
         $json = & python (Join-Path $script:Repo 'continuidad\estado-vps.py')
         if ($LASTEXITCODE -ne 0) { throw 'No se pudo ejecutar el diagnóstico SQL del VPS.' }
         $state = ($json -join "`n") | ConvertFrom-Json
-        New-Result $state.Status 'Estado actual de la réplica SQL del VPS.' ($state | ConvertTo-Json -Depth 5)
+        New-Result $state.Status 'Estado y rol actual del nodo SQL del VPS.' ($state | ConvertTo-Json -Depth 5)
     }
 }
 $script:Tests += [pscustomobject]@{
@@ -694,6 +712,23 @@ $script:Tests += [pscustomobject]@{
             return New-Result BLOQUEADO 'No se confirmaron las tres copias externas.'
         }
         New-Result APROBADO 'SQL Moodsitto, APIcore y MongoDB: copias cifradas fuera del VPS y restauradas en espacios temporales.' ($report | ConvertTo-Json -Depth 6)
+    }
+}
+
+$productionActions=[ordered]@{
+    Estado='Producción · topología, proxies y runners'
+    Proxies='Producción · caída individual de proxies'
+    Capture='Producción · respaldo completo cifrado con oplog'
+    Recover='Producción · reconstrucción desde nodos vacíos'
+    Coordinador='Laboratorio · coordinador alterno en otra máquina'
+}
+foreach($productionAction in $productionActions.Keys){
+    $selectedProduction=$productionAction
+    $script:Tests += [pscustomobject]@{
+        Id="production-$productionAction";Name=$productionActions[$productionAction]
+        Objective='Evidencia real y límites por dominio de fallo';Safe=($productionAction -eq 'Estado');Confirm=($productionAction -ne 'Estado')
+        Confirmation='Estado es de solo lectura. Proxies detiene temporalmente cada proxy con arranque programado, sin parar motores ni runners. Capture lee los originales y guarda una copia cifrada. Recover crea y elimina solo contenedores nuevos en la laptop y prueba pérdida de sus nodos. Coordinador modifica solo el laboratorio sintético. ¿Ejecutar la acción seleccionada?'
+        Action={Invoke-ProductionTest $selectedProduction}.GetNewClosure()
     }
 }
 

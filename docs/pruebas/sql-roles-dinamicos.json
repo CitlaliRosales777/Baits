@@ -1,0 +1,27 @@
+{
+    "ObservedAtUtc":  "2026-12-01T08:31:00.3933502+00:00",
+    "Computer":  "DESKTOP-0DDRLDI",
+    "Results":  [
+                    {
+                        "Id":  "maria-primary",
+                        "Status":  "APROBADO",
+                        "Summary":  "MariaDB principal acepta escritura, tiene server_id y conserva las 23 tablas del esquema híbrido.",
+                        "Details":  "WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\r\nLvltechmx|11.8.6-MariaDB-ubu2404-log|server_id=3|read_only=0|log_bin=1\r\n23",
+                        "Milliseconds":  1429
+                    },
+                    {
+                        "Id":  "maria-sync",
+                        "Status":  "APROBADO",
+                        "Summary":  "El registro sintético llegó del principal a la HP.",
+                        "Details":  "correlacion_id=656a4b35-a267-4689-84ac-d62269bac5c9; réplica=1",
+                        "Milliseconds":  2644
+                    },
+                    {
+                        "Id":  "maria-vps",
+                        "Status":  "APROBADO",
+                        "Summary":  "Estado actual de la réplica SQL del VPS.",
+                        "Details":  "{\r\n    \"ObservedAtUtc\":  \"2026-12-01T08:31:00.348770+00:00\",\r\n    \"Status\":  \"APROBADO\",\r\n    \"Target\":  \"VPS / 100.94.145.63\",\r\n    \"ServerId\":  \"3\",\r\n    \"ReadOnly\":  \"0\",\r\n    \"Role\":  \"Primario\",\r\n    \"Version\":  \"11.8.6-MariaDB-ubu2404-log\",\r\n    \"Replication\":  {\r\n\r\n                    }\r\n}",
+                        "Milliseconds":  3374
+                    }
+                ]
+}

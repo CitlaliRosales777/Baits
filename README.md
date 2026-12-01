@@ -2,7 +2,18 @@
 
 Infraestructura híbrida de Moodsitto con MariaDB y MongoDB Community. Parte de la infraestructura está desplegada y comprobada; cada afirmación se limita a las pruebas registradas.
 
-## Verificación actual del 30 de noviembre de 2026
+## Verificación actual del 1 de diciembre de 2026
+
+MariaDB dispone de tres nodos GTID y dos proxies MaxScale cooperativos (VPS y HP).
+PHP/Python admiten ambos proxies. La caída alternada real de cada proxy mantuvo
+escritura sintética con rollback y APIcore HTTP 200; los runners conservaron sus
+PID y cero reinicios. La recuperación desde el paquete cifrado reconstruyó tres
+MariaDB, tres MongoDB, usuarios y dos proxies aislados, comparó datos y verificó
+conmutación y reintegración. El panel registra 40 pruebas. Consultar la
+[guía de producción y límites](produccion/README.md) y la
+[matriz actual](docs/pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md).
+
+## Verificación anterior del 30 de noviembre de 2026
 
 La [auditoría de infraestructura](docs/pruebas/AUDITORIA_INFRAESTRUCTURA_2026-11-30.md) registra 20 comprobaciones operativas aprobadas (19 del panel seguro y la nueva réplica SQL VPS), tres restauraciones de respaldos y nueve comprobaciones distribuidas reales. Se añadieron copias externas AES-256-GCM, recuperación desde archivos guardados, custodia de clave en HP y una tarea diaria ejecutada correctamente. El panel contiene 35 pruebas. Consultar la [matriz completa](docs/pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md) para distinguir pruebas actuales, conmutaciones históricas y límites de redundancia/DR.
 

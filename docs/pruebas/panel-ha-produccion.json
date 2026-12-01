@@ -1,0 +1,13 @@
+{
+    "ObservedAtUtc":  "2026-12-01T08:49:23.2290139+00:00",
+    "Computer":  "DESKTOP-0DDRLDI",
+    "Results":  [
+                    {
+                        "Id":  "production-Estado",
+                        "Status":  "APROBADO",
+                        "Summary":  "Estado Â· verificaciÃ³n real de infraestructura y recuperaciÃ³n.",
+                        "Details":  "{\r\n  \"ObservedAtUtc\": \"2026-12-01T08:49:22.775684+00:00\",\r\n  \"Status\": \"APROBADO\",\r\n  \"SqlNodes\": [\r\n    {\r\n      \"Status\": \"APROBADO\",\r\n      \"Node\": {\r\n        \"server_id\": 1,\r\n        \"read_only\": 1\r\n      },\r\n      \"Milliseconds\": 35,\r\n      \"Endpoint\": \"100.89.172.17:3306\"\r\n    },\r\n    {\r\n      \"Status\": \"APROBADO\",\r\n      \"Node\": {\r\n        \"server_id\": 2,\r\n        \"read_only\": 1\r\n      },\r\n      \"Milliseconds\": 26,\r\n      \"Endpoint\": \"100.112.196.81:3306\"\r\n    },\r\n    {\r\n      \"Status\": \"APROBADO\",\r\n      \"Node\": {\r\n        \"server_id\": 3,\r\n        \"read_only\": 0\r\n      },\r\n      \"Milliseconds\": 452,\r\n      \"Endpoint\": \"100.94.145.63:3306\"\r\n    }\r\n  ],\r\n  \"Proxies\": [\r\n    {\r\n      \"Status\": \"APROBADO\",\r\n      \"Node\": {\r\n        \"server_id\": 3,\r\n        \"read_only\": 0\r\n      },\r\n      \"Milliseconds\": 585,\r\n      \"Endpoint\": \"100.94.145.63:4006\"\r\n    },\r\n    {\r\n      \"Status\": \"APROBADO\",\r\n      \"Node\": {\r\n        \"server_id\": 3,\r\n        \"read_only\": 0\r\n      },\r\n      \"Milliseconds\": 632,\r\n      \"Endpoint\": \"100.112.196.81:4006\"\r\n    }\r\n  ],\r\n  \"CooperativeLocks\": {\r\n    \"root@100.94.145.63\": \"majority_of_all\",\r\n    \"fredy@100.112.196.81\": \"majority_of_all\"\r\n  },\r\n  \"HpHealth\": {\r\n    \"Runners\": [\r\n      \"active\",\r\n      \"active\"\r\n    ],\r\n    \"AvailableKiB\": 1278536\r\n  },\r\n  \"ExactlyOneWriter\": true\r\n}\r\n",
+                        "Milliseconds":  6783
+                    }
+                ]
+}

@@ -24,3 +24,5 @@ Thumbs.db
 .privado/
 __pycache__/
 *.aesgcm
+*.vhdx
+*.iso

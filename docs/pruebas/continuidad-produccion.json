@@ -1,0 +1,57 @@
+{
+    "ObservedAtUtc":  "2026-12-01T09:57:43.488122+00:00",
+    "Source":  "VPS / 100.94.145.63",
+    "Destination":  "DESKTOP-0DDRLDI",
+    "Encryption":  "AES-256-GCM",
+    "Mode":  "BackupAndRestore",
+    "KeyProtection":  "Windows DPAPI / CurrentUser",
+    "PlaintextOnDisk":  false,
+    "KeyEscrow":  "HP: archivo privado 0600, directorio 0700; no se modifican runners",
+    "KeyEscrowStatus":  "APROBADO",
+    "Scope":  "Copias lógicas por motor; sin snapshot atómico entre motores ni recuperación puntual por oplog",
+    "Results":  [
+                    {
+                        "Engine":  "MariaDB",
+                        "Database":  "moodsitto",
+                        "Status":  "APROBADO",
+                        "Objects":  24,
+                        "Records":  3,
+                        "EncryptedFile":  "20261201T095652Z-MariaDB-moodsitto.aesgcm",
+                        "CiphertextSha256":  "0b4f95aedcb4f5535cdcf557e8166bd7375167dc7224f60a2ce7a06ca08615e7",
+                        "EncryptedBytes":  40611,
+                        "RestoredCountsMatch":  true
+                    },
+                    {
+                        "Engine":  "MariaDB",
+                        "Database":  "apicore",
+                        "Status":  "APROBADO",
+                        "Objects":  5,
+                        "Records":  33,
+                        "EncryptedFile":  "20261201T095652Z-MariaDB-apicore.aesgcm",
+                        "CiphertextSha256":  "689ae3575ffb29856831326971991f92c57b9521bd2f736b52eabb4867c3a079",
+                        "EncryptedBytes":  20044,
+                        "RestoredCountsMatch":  true
+                    },
+                    {
+                        "Engine":  "MongoDB",
+                        "Database":  "moodsitto",
+                        "Status":  "APROBADO",
+                        "Objects":  5,
+                        "Records":  27,
+                        "EncryptedFile":  "20261201T095652Z-MongoDB-moodsitto.aesgcm",
+                        "CiphertextSha256":  "e5532cc3df5fb3cf8043f4a3cc69ab7795a34ec69afe8d9ba0ca4136d3342a4d",
+                        "EncryptedBytes":  7382,
+                        "RestoredCountsMatch":  true
+                    }
+                ],
+    "FullBackupCapture":  "APROBADO",
+    "FullPackageSecondCustody":  {
+                                     "ObservedAtUtc":  "2026-12-01T09:58:05.193164+00:00",
+                                     "Status":  "APROBADO",
+                                     "Destination":  "Windows fijo / directorio privado de administradores",
+                                     "CiphertextSha256":  "0bdb7976fc714e5ea728dc49995a015d04b53e1eb30482cf0eb0176ce02bf21b",
+                                     "EncryptedBytes":  73004,
+                                     "DecryptionKeyTransferred":  false,
+                                     "PreviousVersionRetained":  true
+                                 }
+}

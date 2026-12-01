@@ -1,0 +1,50 @@
+{
+  "ObservedAtUtc": "2026-12-01T08:44:06.271979+00:00",
+  "Status": "APROBADO",
+  "OriginalSourcesUsedDuringRecovery": false,
+  "FreshSqlNodes": 3,
+  "FreshMongoNodes": 3,
+  "InternalDockerNetwork": true,
+  "Seconds": 228.875,
+  "Results": [
+    {
+      "Test": "Recovery network cannot reach operational database endpoints",
+      "Status": "APROBADO",
+      "BlockedEndpoints": [
+        "100.89.172.17:3306",
+        "100.112.196.81:3306",
+        "100.94.145.63:3306",
+        "100.94.145.63:27017",
+        "100.89.172.17:27017",
+        "100.86.5.50:27017"
+      ]
+    },
+    {
+      "Test": "SQL fresh nodes / content and grants",
+      "Status": "APROBADO",
+      "Nodes": 3,
+      "ExactDataHashes": true
+    },
+    {
+      "Test": "MongoDB full archive / oplog / BSON / indexes / validators / auth",
+      "Status": "APROBADO",
+      "ExactBsonHashes": true
+    },
+    {
+      "Test": "MongoDB authentication enforced / keyfile / three members",
+      "Status": "APROBADO",
+      "UnauthenticatedReadRejected": true
+    },
+    {
+      "Test": "Recovered host failure / SQL promotion / MongoDB election / authenticated synthetic writes",
+      "Status": "APROBADO",
+      "SqlWriter": 112,
+      "MongoWriter": "mongo-b",
+      "Seconds": 23.266
+    },
+    {
+      "Test": "Recovered nodes rejoined SQL GTID and MongoDB replica set",
+      "Status": "APROBADO"
+    }
+  ]
+}

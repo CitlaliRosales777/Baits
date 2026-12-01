@@ -1,6 +1,6 @@
 # Matriz integral de tecnologías distribuidas
 
-Fecha de revisión: 30 de noviembre de 2026, America/Tijuana. Las marcas históricas se identifican expresamente; no equivalen a una nueva ejecución. APROBADO exige evidencia de ejecución del alcance escrito en la fila. PARCIAL indica cobertura incompleta; PENDIENTE, falta de ejecución o definición académica; BLOQUEADO, impedimento observado.
+Fecha de revisión: 1 de diciembre de 2026, America/Tijuana. Las marcas históricas se identifican expresamente; no equivalen a una nueva ejecución. APROBADO exige evidencia de ejecución del alcance escrito en la fila. PARCIAL indica cobertura incompleta; PENDIENTE, falta de ejecución o definición académica; BLOQUEADO, impedimento observado.
 
 | Tecnología / alcance | Disponibilidad y compatibilidad | Implementación / equipos | Pruebas y evidencias | Limitaciones | Estado |
 |---|---|---|---|---|---|
@@ -21,17 +21,19 @@ Fecha de revisión: 30 de noviembre de 2026, America/Tijuana. Las marcas histór
 | Replicación MariaDB GTID | 11.8.6, tres nodos | Windows fijo / HP / VPS, MaxScale | `auditoria-operativa.json`: inserción sintética observada en HP; `replica-sql-vps.json`: IO/SQL Yes, errores 0, GTID y retraso 0 | Réplica asíncrona; no garantiza RPO cero | APROBADO |
 | Conmutación SQL y reintegración | MaxScale con auto_failover/auto_rejoin | Windows fijo, HP y VPS | Ensayo histórico exportado `historico-recuperacion-MariaDB-WindowsFijo.json`; APIcore y topología actuales comprobados por el panel | No es espejado síncrono; el ensayo conserva su fecha de 27/11, no se repitió la caída | APROBADO |
 | MongoDB replica set y mayoría | Tres miembros accesibles | VPS / Windows fijo / laptop | `auditoria-operativa.json`: PRIMARY + dos SECONDARY, escritura por mayoría y lectura directa desde ambos secundarios; ensayo histórico de elección exportado | La conmutación es histórica, la salud y replicación son lecturas actuales | APROBADO |
-| Redundancia completa de coordinadores y proxy | Un coordinador académico y un proxy MaxScale | Laptop y VPS | Se comprobó caída/retorno de fragmento; no un reemplazo del coordinador o proxy | Conservan puntos únicos de fallo; mecanismo de conmutación de bases no equivale a HA de todos los componentes | PARCIAL |
+| Proxies SQL redundantes | Dos MaxScale con monitores cooperativos por mayoría | VPS / HP | `estado-ha-produccion.json`, `ha-proxies-reales.json`: caída alternada, escritura/lectura/rollback por el alterno y APIcore HTTP 200 | Requiere conectividad y mayoría; replicación SQL asíncrona, sin fencing físico | APROBADO |
+| Clientes SQL HA | PHP y Python, dos endpoints | Aplicaciones locales y rama `codex/ha-sql-client` | `cliente-python-ha.json`, `ha-proxies-reales.json`: conexión con primer endpoint inaccesible | No reproduce transacciones inciertas; procesos Python previos requieren reinicio de aplicación | APROBADO |
+| Coordinador académico alterno | Spider y FederatedX | VPS / laptop | `coordinador-ha.json`: caída del coordinador VPS, reconstrucción exacta de cuatro filas y CRUD alterno | Fragmentos compartidos sin réplica; túneles activos durante el ensayo | APROBADO EN LABORATORIO |
 | HP y runners al cierre | Reconectado; MariaDB y ambos runners activos | HP Ubuntu | `hp-reconectado.json`: SSH correcto, réplica IO/SQL Yes, retraso 0 segundos | Lectura puntual; no acredita failover ni continuidad futura | APROBADO |
 | Respaldos programados y restauración lógica | Timers activos y tarea externa | HP / VPS / laptop | `restauraciones-operativas.json`, `continuidad-panel.json`, `continuidad-copia-existente.json`, `tarea-continuidad.json`: restauraciones temporales y copias AES-256-GCM fuera del VPS | Objetos/conteos coincidentes; no acredita snapshot entre motores ni recuperación puntual | APROBADO |
 | Custodia y recuperación de clave | DPAPI Windows + archivo privado en HP | Laptop / HP | `custodia-clave.json`: recuperación por SSH, coincidencia y nueva protección DPAPI comprobadas | Requiere conservar el acceso al HP o al perfil Windows; no es una custodia inmutable externa | APROBADO |
-| DR integral tras pérdida de hosts | Copias externas cifradas y clave recuperable | HP / VPS / laptop | Recuperación de copias guardadas comprobada en espacios temporales | No se ensayó reconstruir hosts completos ni la pérdida conjunta de todos los accesos; no se presenta como resuelto | PARCIAL |
+| Recuperación integral de servicios desde archivo | Paquete AES-256-GCM, originales bloqueados | Contenedores nuevos en red interna | `recuperacion-completa.json` y `recuperacion-completa-panel.json`: tres SQL, tres MongoDB, dos proxies, cuentas, contenido, elecciones, escrituras y reintegración | Capturas independientes por motor; no acredita recuperación de toda la red ni snapshot atómico SQL/MongoDB | APROBADO |
 | Bases heterogéneas MariaDB/MongoDB | Ambos motores reales autenticados | MariaDB aislado y catálogo MongoDB del replica set | E6: lectura del catálogo y reconstrucción de 2 referencias SQL por aplicación | No es un JOIN SQL remoto ni una transacción atómica entre motores; MongoDB solo lectura | APROBADO |
 | CONNECT Engine | ACTIVE en MariaDB Linux 11.8.6 de laboratorio | Coordinador aislado VPS y tabla InnoDB remota | E5: CRUD MYSQL remoto y verificación del archivo CSV físico de 2 filas | La biblioteca de Windows sigue NOT INSTALLED; no se toca producción | APROBADO |
 | Comparación funcional distribuida | Spider/FederatedX y reconstrucción en los mismos hosts | Laptop / VPS | `20261201T074705Z-Comparacion.json`: cuatro resultados aprobados con duraciones | Duraciones de recorridos funcionales; no benchmark de rendimiento ni prueba GTID | APROBADO |
-| Centro Integral PowerShell | 35 pruebas registradas | Laptop | SelfTest PS 5.1, UiSmokeTest, despacho real a Python, JSON sin ventana y exportación Markdown; nuevas filas de réplica VPS y copia externa | Las categorías con restauración y CRUD requieren confirmación explícita | APROBADO |
+| Centro Integral PowerShell | 40 pruebas registradas | Laptop | SelfTest PS 5.1, UiSmokeTest, despacho real a Python, JSON sin ventana y exportación Markdown; nuevas filas de réplica VPS y copia externa | Las categorías con restauración y CRUD requieren confirmación explícita | APROBADO |
 
-La ampliación académica tiene evidencia funcional en todos sus motores seleccionados y recorridos solicitados. La resiliencia integral para producción sigue PARCIAL por los límites explícitos de redundancia y DR; no se confunde con aprobar un laboratorio. Ver [auditoría de cierre y requisitos contrastados](AUDITORIA_INFRAESTRUCTURA_2026-11-30.md). Los documentos legales y la mejora del frontend no son criterios de este laboratorio.
+La ampliación académica tiene evidencia funcional en todos sus motores seleccionados y recorridos solicitados. La recuperación de servicios y redundancia de proxies tienen evidencia nueva. La disponibilidad ante la pérdida del router o energía compartidos sigue fuera de cobertura: los cuatro equipos no equivalen a cuatro ubicaciones independientes. No se afirma disponibilidad ilimitada ni RPO cero. Ver [auditoría de cierre y requisitos contrastados](AUDITORIA_INFRAESTRUCTURA_2026-11-30.md). Los documentos legales y la mejora del frontend no son criterios de este laboratorio.
 
 ## Decisión de alcance confirmada
 
@@ -52,3 +54,13 @@ El equipo confirmó el 30 de noviembre de 2026 que los motores elegidos son Mari
 - [Cierre tras reconectar el HP](hp-reconectado.json) e [inventario renovado de los tres nodos](inventario-motores-hp-recuperado.json).
 
 La evidencia usa UTC en JSON. Por ejemplo, `2026-12-01T06:41Z` corresponde al 30 de noviembre a las 22:41 en Tijuana.
+
+## Evidencias operativas del 1 de diciembre
+
+- [Topología y runners con PID/reinicios](estado-ha-produccion.json).
+- [Caídas alternadas reales de MaxScale](ha-proxies-reales.json).
+- [Driver Python y endpoint inaccesible](cliente-python-ha.json).
+- [Recuperación integral aislada](recuperacion-completa.json) y [ejecución desde el panel](recuperacion-completa-panel.json).
+- [Copias cifradas y restauración](continuidad-produccion.json).
+- [Coordinador alterno académico](coordinador-ha.json).
+- [Procedimientos y límites actuales](../../produccion/README.md).

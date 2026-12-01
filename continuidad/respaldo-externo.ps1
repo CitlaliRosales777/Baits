@@ -35,4 +35,25 @@ $report = $json | ConvertFrom-Json
 if (-not $ReportPath) { $ReportPath = Join-Path $folder 'ultimo-resultado.json' }
 [IO.File]::WriteAllText($ReportPath, $json, [Text.UTF8Encoding]::new($false))
 if ($code -ne 0) { throw 'La copia externa no completó sus verificaciones. Consulta el informe sin secretos.' }
+# La tarea diaria conserva también el paquete completo con cuentas, configuración y oplog.
+$fullScript=Join-Path $PSScriptRoot '..\produccion\recuperacion-completa.ps1'
+if(-not $VerifyExisting -and (Test-Path -LiteralPath $fullScript)){
+    try {
+        & $fullScript -Action Capture -ReportPath (Join-Path $folder 'ultimo-backup-completo.json') | Out-Null
+        $report | Add-Member -NotePropertyName FullBackupCapture -NotePropertyValue 'APROBADO' -Force
+    } catch {
+        $report | Add-Member -NotePropertyName FullBackupCapture -NotePropertyValue 'BLOQUEADO' -Force
+        [IO.File]::WriteAllText($ReportPath,($report | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+        throw 'Las copias lógicas terminaron, pero el paquete completo no se capturó.'
+    }
+    # La copia integral deja de depender de que sobreviva únicamente esta laptop.
+    $second = & python (Join-Path $PSScriptRoot '..\produccion\duplicar-paquete.py')
+    if($LASTEXITCODE -ne 0){
+        $report | Add-Member -NotePropertyName FullPackageSecondCustody -NotePropertyValue 'BLOQUEADO' -Force
+        [IO.File]::WriteAllText($ReportPath,($report | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+        throw 'El paquete fue capturado en laptop, pero no se verificó su segunda custodia en Windows fijo.'
+    }
+    $report | Add-Member -NotePropertyName FullPackageSecondCustody -NotePropertyValue (($second -join "`n") | ConvertFrom-Json) -Force
+    [IO.File]::WriteAllText($ReportPath,($report | ConvertTo-Json -Depth 8),[Text.UTF8Encoding]::new($false))
+}
 $report

@@ -1,0 +1,13 @@
+{
+    "ObservedAtUtc":  "2026-12-01T09:03:41.5855369+00:00",
+    "Computer":  "DESKTOP-0DDRLDI",
+    "Results":  [
+                    {
+                        "Id":  "production-Recover",
+                        "Status":  "APROBADO",
+                        "Summary":  "Recover · verificación real de infraestructura y recuperación.",
+                        "Details":  "{\r\n  \"ObservedAtUtc\": \"2026-12-01T09:03:36.345915+00:00\",\r\n  \"Status\": \"APROBADO\",\r\n  \"OriginalSourcesUsedDuringRecovery\": false,\r\n  \"FreshSqlNodes\": 3,\r\n  \"FreshMongoNodes\": 3,\r\n  \"InternalDockerNetwork\": true,\r\n  \"Seconds\": 166.563,\r\n  \"Results\": [\r\n    {\r\n      \"Test\": \"Recovery network cannot reach operational database endpoints\",\r\n      \"Status\": \"APROBADO\",\r\n      \"BlockedEndpoints\": [\r\n        \"100.89.172.17:3306\",\r\n        \"100.112.196.81:3306\",\r\n        \"100.94.145.63:3306\",\r\n        \"100.94.145.63:27017\",\r\n        \"100.89.172.17:27017\",\r\n        \"100.86.5.50:27017\"\r\n      ]\r\n    },\r\n    {\r\n      \"Test\": \"SQL fresh nodes / content and grants\",\r\n      \"Status\": \"APROBADO\",\r\n      \"Nodes\": 3,\r\n      \"ExactDataHashes\": true\r\n    },\r\n    {\r\n      \"Test\": \"MongoDB full archive / oplog / BSON / indexes / validators / auth\",\r\n      \"Status\": \"APROBADO\",\r\n      \"CanonicalBsonHashesMatch\": true\r\n    },\r\n    {\r\n      \"Test\": \"MongoDB authentication enforced / keyfile / three members\",\r\n      \"Status\": \"APROBADO\",\r\n      \"UnauthenticatedReadRejected\": true\r\n    },\r\n    {\r\n      \"Test\": \"Recovered host failure / SQL promotion / MongoDB election / authenticated synthetic writes\",\r\n      \"Status\": \"APROBADO\",\r\n      \"SqlWriter\": 112,\r\n      \"MongoWriter\": \"mongo-b\",\r\n      \"Seconds\": 17.859\r\n    },\r\n    {\r\n      \"Test\": \"Recovered nodes rejoined SQL GTID and MongoDB replica set\",\r\n      \"Status\": \"APROBADO\"\r\n    }\r\n  ]\r\n}\r\n",
+                        "Milliseconds":  172914
+                    }
+                ]
+}

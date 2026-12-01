@@ -22,7 +22,10 @@ $required=@(
  'laboratorio\distribuido\diagnostico-red-hp.py',
  'laboratorio\distribuido\verificar-hp.ps1',
  'continuidad\respaldo-externo.py','continuidad\respaldo-externo.ps1','continuidad\programar.ps1',
- 'docs\pruebas\MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md'
+ 'docs\pruebas\MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md',
+ 'produccion\ha-proxy.py','produccion\panel.ps1','produccion\PdoFailover.php',
+ 'produccion\database.py','produccion\recuperacion-completa.py',
+ 'produccion\vm-dr.py','produccion\vm-host.ps1','produccion\requirements.txt'
 )
 foreach($f in $required){if(-not(Test-Path (Join-Path $Repo $f))){throw "Falta $f"}}
 $tables=(Select-String -LiteralPath (Join-Path $Repo 'mariadb\estructura\01-esquema-hibrido.sql') -Pattern '^CREATE TABLE').Count
