@@ -77,4 +77,4 @@ La evidencia usa UTC en JSON. Por ejemplo, `2026-12-01T06:41Z` corresponde al 30
 
 | Criterio de producción | Estado | Condición |
 |---|---|---|
-| Licencia de MaxScale 24.02 con tres servidores | PENDIENTE | Confirmar suscripción o completar sustitución libre; ver cierre de resiliencia. Las comprobaciones funcionales aprobadas no acreditan derecho de uso productivo. |
+| Proxies GPL operativos | APROBADO | MaxScale 23.08.13 en HP/VPS, migración secuencial, caída alterna y recuperación en Ubuntu nuevo aprobadas; ver cierre y seguimiento de parches. |

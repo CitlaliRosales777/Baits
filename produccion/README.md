@@ -4,11 +4,16 @@ Equipos autorizados: Windows fijo, laptop, HP Ubuntu y VPS. Solo MariaDB y Mongo
 El laboratorio distribuido tiene datos sintéticos y no forma parte de las consultas
 operativas de Moodsitto.
 
-Antes de declarar producción debe resolverse la [condición de licencia del proxy
-activo](../docs/pruebas/CIERRE_RESILIENCIA_2026-12-01.md). MaxScale 24.02 con tres
-servidores requiere revisar su permiso de uso; las pruebas de desarrollo no
-acreditan una suscripción. El candidato GPL se ensaya aparte y no se despliega
-automáticamente por haber pasado una prueba funcional.
+Los dos proxies activos ya usan MaxScale 23.08.13 bajo GPL v2 o posterior,
+fijado por digest. Se comprobó la caída alterna de ambos y se repitió la recuperación
+integral desde Ubuntu nuevo con esa misma imagen. [Cierre y evidencias](../docs/pruebas/CIERRE_RESILIENCIA_2026-12-01.md)
+detalla mantenimiento pendiente y límites de red/energía compartida. No se adquirió
+una licencia comercial.
+
+La migración repetible está en `migrar-proxies-gpl.ps1`: conserva el contenedor
+anterior detenido, valida primero sin red y habilita reversión automática de dos
+minutos hasta confirmar escritura y lectura. Los contenedores anteriores son
+respaldo de transición; no deben iniciarse junto al proxy actual en el mismo puerto.
 
 ## Estado y conmutación
 

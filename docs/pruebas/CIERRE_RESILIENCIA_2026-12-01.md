@@ -7,17 +7,17 @@ permanecen fuera del alcance por decisión del equipo.
 | Recorrido real | Resultado y evidencia |
 |---|---|
 | Topología SQL y monitores | Tres nodos, un escritor, dos MaxScale cooperativos por mayoría; [estado](estado-ha-produccion.json) |
-| Cada proxy detenido | Escritura/lectura/rollback por la ruta alterna y APIcore HTTP 200; [caídas](ha-proxies-reales.json) |
+| Cada proxy detenido | Escritura/lectura/rollback por la ruta alterna y APIcore HTTP 200; [caídas](ha-proxies-gpl.json) |
 | SQL/MongoDB/proxy VPS detenidos juntos | Windows fijo asumió escrituras SQL y MongoDB; confirmación en 18,125 s; [servicios VPS](perdida-servicios-vps.json) |
 | Replicación desde el nuevo escritor | INSERT confirmado en los tres nodos con GTID `0-1-232`; DELETE confirmado con `0-1-233`; [reintegración](reintegracion-escritor-nuevo.json) |
 | Recuperación desde copias guardadas | Tres SQL, tres MongoDB y dos proxies nuevos, originales inaccesibles; [recuperación aislada](recuperacion-completa-panel.json) |
-| Sistema operativo nuevo | VM Ubuntu en Hyper-V, red sin gateway, imágenes locales verificadas, recuperación completa y nueva elección; [SO nuevo](recuperacion-so-nuevo.json) |
+| Sistema operativo nuevo | VM Ubuntu en Hyper-V, red sin gateway, imágenes locales verificadas, recuperación completa y nueva elección; [SO nuevo](recuperacion-so-gpl.json) |
 | Copias y custodia | AES-256-GCM, copia integral en laptop y Windows fijo, clave separada y custodia HP; [tarea completa](continuidad-produccion.json) |
-| Runners HP | Mismos PID 3221/3227, inicio 06:23:51 UTC y cero reinicios antes/después de las pruebas; [SO nuevo](recuperacion-so-nuevo.json) y [VPS](perdida-servicios-vps.json) |
+| Runners HP | Mismos PID 3221/3227, inicio 06:23:51 UTC y cero reinicios antes/después de las pruebas; [SO nuevo](recuperacion-so-gpl.json) y [VPS](perdida-servicios-vps.json) |
 | Integración y CI | 22 regresiones, 40 pruebas registradas en panel, sintaxis y validación de repositorio; [CI](https://github.com/CitlaliRosales777/Baits/actions/workflows/infra-ha.yml) |
 
-El ensayo de SO nuevo tardó 532,297 s desde artefactos ya almacenados; la fase de
-recuperación dentro de Ubuntu duró 109,741 s. El tiempo inicial de descarga y
+El ensayo de SO nuevo tardó 645,579 s desde artefactos ya almacenados; la fase de
+recuperación dentro de Ubuntu duró 110,956 s. El tiempo inicial de descarga y
 preparación de imágenes no está incluido. Son mediciones de este recorrido, no
 objetivos de recuperación garantizados. La VM usó tres GiB y dos CPU limitadas
 al 50%; se eliminaron su disco y switch propios al terminar.
@@ -39,31 +39,33 @@ ejecutó CRUD durante la caída de su coordinador VPS. Los fragmentos del labora
 siguen sin réplica y sus túneles se habilitan durante el recorrido; no es una
 dependencia del plano de datos operativo.
 
-## Condición de licencia antes de producción
+## Proxies GPL desplegados y recuperación repetida
 
-Los proxies activos conservan MaxScale 24.02.9. Su permiso adicional gratuito
-limita la aplicación a menos de tres instancias de servidor en producción; esta
-infraestructura tiene tres. Debe confirmarse una suscripción adecuada o completarse
-una sustitución por componentes libres antes de afirmar preparación comercial.
-Esto no invalida las pruebas técnicas realizadas en desarrollo.
+Ambos proxies operativos usan MaxScale 23.08.13 por digest
+`sha256:166f6e0b95f318cdc82eeddf516557a96b2ed06768f2ff2d49a0874503503020`.
+La licencia de esta rama cambió a GPL v2 o posterior el 21 de septiembre de 2026.
+No se requiere la suscripción de MaxScale 24.02 para esta versión. La sustitución
+se hizo primero en HP y después en VPS, con escritura/lectura/rollback antes de
+aceptar cada proxy. Se conservaron los anteriores detenidos con reinicio desactivado;
+no se modificaron los motores ni los runners del HP.
 
-La rama 23.08 tiene fecha de cambio a GPL el 21 de septiembre de 2026. Se preparó
-un candidato aislado con la imagen pública observada 23.08.13, fijada por digest.
-No se sustituyeron automáticamente los proxies activos: las notas oficiales
-anuncian 23.08.15, mientras el tag Docker exacto y el repositorio público exacto
-consultados no lo ofrecen. Una prueba funcional de 23.08.13 no acredita contener
-las correcciones publicadas para revisiones posteriores.
+Evidencia: [migración](migracion-gpl.json), [caída alterna de los nuevos proxies](ha-proxies-gpl.json),
+[captura cifrada de su configuración real](backup-completo-gpl.json) y
+[recuperación desde Ubuntu nuevo con los proxies GPL](recuperacion-so-gpl.json).
+Los dos procesos corren sin root, con límites de recursos y API administrativa
+apagada. El estado consulta la ruta de configuración realmente montada, también
+después de migrar; la recuperación usa la misma imagen GPL.
 
-Fuentes: [licencia 24.02](https://github.com/mariadb-corporation/MaxScale/blob/24.02/licenses/LICENSE2402.TXT),
-[licencia 23.08](https://github.com/mariadb-corporation/MaxScale/blob/23.08/licenses/LICENSE2308.TXT),
-[notas 23.08.15](https://github.com/mariadb-corporation/mariadb-docs/blob/main/release-notes/maxscale/23.08/23.08.15.md).
-El [inventario del candidato](candidato-gpl-inventario.json) distingue preparación
-de despliegue. Su [recuperación integral aislada](candidato-gpl-recuperacion.json)
-pasó en 197,094 s, incluyendo cuentas, datos, elecciones y reintegración. Ese
-resultado acredita compatibilidad funcional del candidato, no revisión de todas
-las correcciones de seguridad de revisiones posteriores.
-La confirmación de suscripción se solicitó al responsable; no se
-compró ninguna licencia ni se configuró una clave comercial.
+Mantenimiento: el artefacto público comprobado es 23.08.13. Las notas oficiales
+anuncian 23.08.15, cuyo tag y repositorio públicos exactos consultados no lo ofrecen.
+Estas pruebas funcionales no certifican incluir las correcciones de revisiones
+posteriores. Revisar disponibilidad y parches antes de exponer el producto al público
+y planificar sustitución o actualización antes del fin de soporte de 23.08
+(1 de agosto de 2027).
+
+Fuentes: [licencia 23.08](https://github.com/mariadb-corporation/MaxScale/blob/23.08/licenses/LICENSE2308.TXT),
+[notas 23.08.15](https://github.com/mariadb-corporation/mariadb-docs/blob/main/release-notes/maxscale/23.08/23.08.15.md),
+[política de mantenimiento](https://mariadb.com/wp-content/uploads/2025/11/mariadb-engineering-policies-v4-31_policy_1210.pdf).
 
 ## Límites que permanecen
 

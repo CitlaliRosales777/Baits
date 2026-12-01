@@ -25,6 +25,7 @@ class ProductionSafetyTests(unittest.TestCase):
             calls.append(script)
             return b'cooperative_monitoring_locks=majority_of_all\n'
         with patch.object(ha,'hp_health',return_value={'Runners':['active','active'],'AvailableKiB':1000000}), \
+             patch.object(ha,'active_config',return_value='cooperative_monitoring_locks=majority_of_all\n'), \
              patch.object(ha,'remote',side_effect=remote), \
              patch.object(ha.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout=b'v1\n')):
             result=ha.prepare()

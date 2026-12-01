@@ -25,7 +25,7 @@ SQL_IMAGE='mariadb@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a58
 MONGO_IMAGE='mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01'
 PREFIX='moodsitto-dr-full'
 LABEL='moodsitto.dr=full-v1'
-PROXY_IMAGE='mariadb/maxscale@sha256:8db6aefe5dc4fa6eb90578efc76be868d133a59cae28e95f09aae00244221b2a'
+PROXY_IMAGE='mariadb/maxscale@sha256:166f6e0b95f318cdc82eeddf516557a96b2ed06768f2ff2d49a0874503503020'
 
 
 def command(args,data=None,env=None,timeout=90):
@@ -57,7 +57,9 @@ def capture(request):
     mongo_fingerprint=json.loads(backup.mongo_eval(fingerprint_js()))
     archive=backup.remote(backup.MONGO_AUTH+'mongodump '+backup.MONGO_ARGS+' --readPreference=secondaryPreferred --oplog --archive --gzip')
     auth=json.loads(backup.remote("set -a; source /root/.moodsitto-secrets.env; python3 -c 'import os,json; print(json.dumps({\"user\":os.environ[\"MONGO_ADMIN_USER\"],\"password\":os.environ[\"MONGO_ADMIN_PASS\"]}))'").decode())
-    config=backup.remote('cat /etc/moodsitto-maxscale/observe.cnf').decode()
+    mounts=json.loads(backup.remote("docker inspect --format '{{json .Mounts}}' moodsitto-maxscale"))
+    config_path=next(m['Source'] for m in mounts if m['Destination']=='/etc/maxscale.cnf' and m['Type']=='bind')
+    config=backup.remote('cat '+shlex.quote(config_path)).decode()
     # Los permisos se reconstruyen para los nuevos orígenes, sin reutilizar direcciones operativas.
     users=[]
     for user,origin in [('apicore_app','100.94.145.63'),('moodsitto_app','100.86.5.50')]:

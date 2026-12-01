@@ -20,14 +20,17 @@ def run(request):
         (nodes if payload['directProbe'] else proxies).append(value)
     before=ha.hp_health()
     locks={}
-    for host,path in [(ha.VPS,'/etc/moodsitto-maxscale/observe.cnf'),(ha.HP,'~/.local/share/moodsitto-ha/maxscale.cnf')]:
+    images={}
+    for host,name in [(ha.VPS,'moodsitto-maxscale'),(ha.HP,ha.NAME)]:
         # Solo devuelve el valor público del modo de consenso, no las credenciales de la configuración.
-        locks[host]=ha.remote(host,"grep '^cooperative_monitoring_locks=' "+path).decode().strip().split('=',1)[-1]
+        values=[s for s in ha.active_config(host,name).splitlines() if s.startswith('cooperative_monitoring_locks=')]
+        locks[host]=values[0].split('=',1)[1] if values else None
+        images[host]=ha.remote(host,"docker inspect --format '{{.Config.Image}}' "+name).decode().strip()
     writers=[n['Node']['server_id'] for n in nodes if n.get('Node',{}).get('read_only')==0]
     good=len(writers)==1 and all(x.get('Node',{}).get('server_id')==writers[0] for x in proxies)
     good=good and all(n['Status']=='APROBADO' for n in nodes+proxies) and all(v=='majority_of_all' for v in locks.values())
     return {'ObservedAtUtc':datetime.now(timezone.utc).isoformat(),'Status':'APROBADO' if good else 'PENDIENTE',
-            'SqlNodes':nodes,'Proxies':proxies,'CooperativeLocks':locks,'HpHealth':before,'ExactlyOneWriter':len(writers)==1}
+            'SqlNodes':nodes,'Proxies':proxies,'CooperativeLocks':locks,'ProxyImages':images,'AllProxiesGpl':all(v==ha.IMAGE for v in images.values()),'HpHealth':before,'ExactlyOneWriter':len(writers)==1}
 
 
 if __name__=='__main__':print(json.dumps(run(json.load(sys.stdin)),indent=2))

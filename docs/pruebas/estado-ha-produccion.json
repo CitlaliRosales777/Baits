@@ -1,5 +1,5 @@
 {
-  "ObservedAtUtc": "2026-12-01T10:52:20.561885+00:00",
+  "ObservedAtUtc": "2026-12-01T17:25:23.686141+00:00",
   "Status": "APROBADO",
   "SqlNodes": [
     {
@@ -8,7 +8,7 @@
         "server_id": 1,
         "read_only": 0
       },
-      "Milliseconds": 28,
+      "Milliseconds": 33,
       "Endpoint": "100.89.172.17:3306"
     },
     {
@@ -17,7 +17,7 @@
         "server_id": 2,
         "read_only": 1
       },
-      "Milliseconds": 27,
+      "Milliseconds": 29,
       "Endpoint": "100.112.196.81:3306"
     },
     {
@@ -26,7 +26,7 @@
         "server_id": 3,
         "read_only": 1
       },
-      "Milliseconds": 413,
+      "Milliseconds": 402,
       "Endpoint": "100.94.145.63:3306"
     }
   ],
@@ -37,7 +37,7 @@
         "server_id": 1,
         "read_only": 0
       },
-      "Milliseconds": 1009,
+      "Milliseconds": 1013,
       "Endpoint": "100.94.145.63:4006"
     },
     {
@@ -46,7 +46,7 @@
         "server_id": 1,
         "read_only": 0
       },
-      "Milliseconds": 164,
+      "Milliseconds": 203,
       "Endpoint": "100.112.196.81:4006"
     }
   ],
@@ -54,12 +54,17 @@
     "root@100.94.145.63": "majority_of_all",
     "fredy@100.112.196.81": "majority_of_all"
   },
+  "ProxyImages": {
+    "root@100.94.145.63": "mariadb/maxscale@sha256:166f6e0b95f318cdc82eeddf516557a96b2ed06768f2ff2d49a0874503503020",
+    "fredy@100.112.196.81": "mariadb/maxscale@sha256:166f6e0b95f318cdc82eeddf516557a96b2ed06768f2ff2d49a0874503503020"
+  },
+  "AllProxiesGpl": true,
   "HpHealth": {
     "Runners": [
       "active",
       "active"
     ],
-    "AvailableKiB": 1152868,
+    "AvailableKiB": 1209508,
     "RunnerProcesses": [
       {
         "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
