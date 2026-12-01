@@ -2117,7 +2117,7 @@ if ($UiSmokeTest) {
         $additionalIndex = @($script:Tests.Id).IndexOf('distributed-Adicionales')
         Invoke-TestRow $additionalIndex
         if ($script:Grid.Rows[$additionalIndex].Cells['Estado'].Value -ne 'PENDIENTE' -or
-            $script:Grid.Rows[$additionalIndex].Tag.Details -notmatch 'SQL Server, Durus') {
+            $script:Grid.Rows[$additionalIndex].Tag.Details -notmatch 'Durus y CONNECT') {
             $script:UiSmokeFailed = $true
         }
         Export-Report -Quiet

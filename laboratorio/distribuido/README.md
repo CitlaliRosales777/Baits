@@ -44,7 +44,7 @@ Categorías disponibles: `Spider`, `FederatedX`, `Fragmentacion`, `Particionamie
 
 No ejecutar dos recorridos simultáneamente: comparten el esquema sintético y un puerto SSH reservado. El panel bloquea acciones superpuestas; una segunda sesión SSH no puede apropiarse del mismo puerto. La suite puede restablecer sus tablas sintéticas para repetir pruebas. No uses estos esquemas para información real.
 
-SQL Server, Durus y CONNECT aparecen en la matriz y en el panel. Su presencia en el listado no acredita instalación: los materiales originales del repositorio no establecen su necesidad funcional. Deben contar con un laboratorio y evidencia propios antes de pasar a APROBADO. La coexistencia SQL/MongoDB no es por sí misma una transacción distribuida ni un JOIN heterogéneo.
+Durus y CONNECT aparecen en la matriz y en el panel como pendientes de un laboratorio específico y definición de su necesidad funcional. Su presencia en el listado no acredita instalación. SQL Server quedó excluido por decisión explícita del equipo: no se instalará ni se tratará como pendiente. La coexistencia MariaDB/MongoDB no es por sí misma una transacción distribuida ni un JOIN heterogéneo.
 
 | Mecanismo | Dónde residen las filas | Función de la instancia consultada | Efecto de perder un nodo |
 |---|---|---|---|

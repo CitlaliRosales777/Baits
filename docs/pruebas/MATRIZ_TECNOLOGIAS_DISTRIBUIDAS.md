@@ -26,11 +26,14 @@ Fecha de revisión: 30 de noviembre de 2026, America/Tijuana. Las marcas histór
 | Respaldos y DR operativos | Scripts/timers históricos | HP y VPS | Evidencias previas; nueva restauración solo laboratorio | Copia cifrada externa y simulacro integral requieren validación adicional | PARCIAL |
 | Bases heterogéneas SQL/MongoDB | Arquitectura híbrida existente | MariaDB + MongoDB | APIcore y modelo híbrido documentados | Sin JOIN heterogéneo ni transacción distribuida entre ambos | PARCIAL |
 | CONNECT Engine | ha_connect.dll disponible, NOT INSTALLED, en Windows 11.8.6 | Ninguna instalación operativa | Compatibilidad de bibliotecas; materiales previos sin caso funcional CONNECT | Presencia de DLL sin laboratorio no acredita funcionamiento; definir necesidad antes de instalar | PENDIENTE |
-| SQL Server | No requerido por la arquitectura vigente | Sin instalación nueva | Búsqueda de materiales originales sin caso funcional | Confirmar objetivo académico y recursos antes de instalar | PENDIENTE |
 | Durus | No requerido por la arquitectura vigente | Sin instalación nueva | Búsqueda de materiales originales sin caso funcional | Confirmar objetivo académico y laboratorio específico | PENDIENTE |
 | Centro Integral PowerShell | 31 pruebas registradas, 11 categorías nuevas | Laptop | E4: SelfTest PS 5.1, UiSmokeTest, despacho real a Python y exportación Markdown | Las categorías nuevas con CRUD requieren confirmación explícita | APROBADO |
 
 El estado general permanece PARCIAL mientras existan tecnologías sin demostración o criterios operativos sin nueva evidencia. Los documentos legales y la mejora del frontend no son criterios de este laboratorio.
+
+## Decisión de alcance confirmada
+
+SQL Server fue descartado expresamente por el equipo el 30 de noviembre de 2026. La arquitectura elegida usa MariaDB y MongoDB. SQL Server no es un pendiente, no bloquea la aceptación y no se instalará. Se conserva esta nota únicamente como trazabilidad del requisito anterior.
 
 ## Evidencias de esta ampliación
 

@@ -297,7 +297,7 @@ def main():
     elif action == 'Inventario':
         lab.check('Inventario','Versiones, SHOW ENGINES y SHOW PLUGINS',lab.inventory)
     elif action == 'Adicionales':
-        lab.results.append({'category':'Adicionales','test':'SQL Server, Durus y CONNECT','status':'PENDIENTE','milliseconds':0,'details':'La arquitectura actual no los requiere. No se instalaron motores en hosts compartidos. CONNECT no figura activo en el inventario operativo; evaluar plugin en imagen aislada. SQL Server y Durus requieren confirmar alcance académico antes de instalar.'})
+        lab.results.append({'category':'Adicionales','test':'Durus y CONNECT','status':'PENDIENTE','milliseconds':0,'details':'No se instalaron motores adicionales en hosts compartidos. CONNECT tiene biblioteca disponible en Windows, pero no laboratorio funcional. Durus requiere confirmar un caso académico. SQL Server fue excluido por decisión explícita del equipo; no es un pendiente ni un bloqueo. Arquitectura operativa: MariaDB y MongoDB.'})
     else:
         try:
             with lab.tunnel():
