@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-01T07:37:09.630189+00:00",
+  "endedAt": "2026-12-01T07:37:13.132955+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Adicionales",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Adicionales",
+      "test": "Plugins de la arquitectura elegida",
+      "status": "APROBADO",
+      "milliseconds": 2391,
+      "details": "Arquitectura MariaDB y MongoDB. Plugins activos comprobados: CONNECT,FEDERATED,SPIDER. SQL Server y Durus quedan fuera del alcance de motores elegido; no son pendientes ni bloqueos."
+    }
+  ]
+}

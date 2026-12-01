@@ -1,0 +1,39 @@
+{
+  "Historical": true,
+  "StartedAt": "2026-11-27 10:30:46",
+  "Engine": "MariaDB",
+  "Status": "APROBADO",
+  "Topology": "Windows fijo primario; HP réplica",
+  "Events": [
+    {
+      "Name": "Primario inicial",
+      "Node": "Windows fijo",
+      "Seconds": null
+    },
+    {
+      "Name": "Motor detenido",
+      "Node": "Windows fijo",
+      "Seconds": 0
+    },
+    {
+      "Name": "Nuevo primario detectado",
+      "Node": "HP",
+      "Seconds": 63.69
+    },
+    {
+      "Name": "Escritura confirmada por APIcore",
+      "Node": "HP",
+      "Seconds": 65.94
+    },
+    {
+      "Name": "Reintegración verificada",
+      "Node": "Windows fijo",
+      "Seconds": 93.36
+    },
+    {
+      "Name": "Retorno planificado completado",
+      "Node": "Windows fijo",
+      "Seconds": 99.54
+    }
+  ]
+}

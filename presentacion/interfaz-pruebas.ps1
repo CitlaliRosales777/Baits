@@ -1,7 +1,10 @@
 ﻿param(
     [switch]$SelfTest,
     [switch]$UiSmokeTest,
-    [switch]$CheckApiCore
+    [switch]$CheckApiCore,
+    [string[]]$RunTests,
+    [string]$ReportPath,
+    [switch]$IncludeIsolatedRestores
 )
 
 # Destinos privados de Moodsitto y estado de la ventana durante la sesión.
@@ -669,6 +672,31 @@ foreach ($actionName in $distributedActions.Keys) {
     }
 }
 
+# Respaldo externo real; conserva el informe sin claves para su exportación en el panel.
+$script:Tests += [pscustomobject]@{
+    Id='maria-vps'; Name='MariaDB · réplica VPS'; Objective='Tercer nodo SQL: hilos, errores, GTID y retraso'
+    Safe=$true; Confirm=$false
+    Action={
+        $json = & python (Join-Path $script:Repo 'continuidad\estado-vps.py')
+        if ($LASTEXITCODE -ne 0) { throw 'No se pudo ejecutar el diagnóstico SQL del VPS.' }
+        $state = ($json -join "`n") | ConvertFrom-Json
+        New-Result $state.Status 'Estado actual de la réplica SQL del VPS.' ($state | ConvertTo-Json -Depth 5)
+    }
+}
+$script:Tests += [pscustomobject]@{
+    Id='continuity-encrypted'; Name='Continuidad · copia externa cifrada y restauración'
+    Objective='SQL y MongoDB hacia laptop; AES-256-GCM y espacios temporales'
+    Safe=$false; Confirm=$true
+    Confirmation='Crea copias cifradas en esta laptop y las restaura en bases temporales del VPS. No reemplaza datos operativos. ¿Continuar?'
+    Action={
+        $report = & (Join-Path $script:Repo 'continuidad\respaldo-externo.ps1')
+        if (@($report.Results).Count -ne 3 -or @($report.Results | Where-Object Status -ne 'APROBADO').Count) {
+            return New-Result BLOQUEADO 'No se confirmaron las tres copias externas.'
+        }
+        New-Result APROBADO 'SQL Moodsitto, APIcore y MongoDB: copias cifradas fuera del VPS y restauradas en espacios temporales.' ($report | ConvertTo-Json -Depth 6)
+    }
+}
+
 if ($SelfTest) {
     $ids = $script:Tests.Id
     if (($ids | Select-Object -Unique).Count -ne $ids.Count) { throw 'Hay identificadores de prueba duplicados.' }
@@ -751,6 +779,40 @@ function Initialize-SecureConfig {
         return 'Credenciales seguras cargadas automáticamente'
     }
     return 'No se encontraron todas las credenciales; las pruebas autenticadas aparecerán BLOQUEADAS'
+}
+
+# La ejecución sin ventana usa exactamente las mismas comprobaciones del panel.
+# Las restauraciones siguen siendo optativas y solo actúan sobre bases temporales.
+if ($RunTests) {
+    Initialize-SecureConfig | Out-Null
+    $requested = @($RunTests | ForEach-Object { $_ -split ',' })
+    $selected = @($script:Tests | Where-Object { ($_.Safe -and $requested -contains 'safe') -or $requested -contains $_.Id })
+    foreach ($id in $requested) {
+        if ($id -ne 'safe' -and $script:Tests.Id -notcontains $id) { throw "Prueba desconocida: $id" }
+    }
+    if (@($selected | Where-Object Confirm).Count -and -not $IncludeIsolatedRestores) {
+        throw 'Usa -IncludeIsolatedRestores para autorizar las pruebas aisladas seleccionadas.'
+    }
+    $records = @()
+    foreach ($test in $selected) {
+        $clock = [Diagnostics.Stopwatch]::StartNew()
+        try { $result = & $test.Action }
+        catch { $result = New-Result BLOQUEADO 'La comprobación no terminó.' (Protect-LogText $_.Exception.Message) }
+        $records += [pscustomobject]@{
+            Id=$test.Id; Status=$result.Status; Summary=(Protect-LogText $result.Summary)
+            Details=(Protect-LogText $result.Details); Milliseconds=$clock.ElapsedMilliseconds
+        }
+        Write-Host "$($test.Id): $($result.Status) - $($result.Summary)"
+    }
+    $report = [pscustomobject]@{
+        ObservedAtUtc=[DateTimeOffset]::UtcNow.ToString('o'); Computer=$env:COMPUTERNAME
+        Results=$records
+    }
+    $json = $report | ConvertTo-Json -Depth 8
+    if ($ReportPath) { [IO.File]::WriteAllText($ReportPath, $json, [Text.UTF8Encoding]::new($false)) }
+    else { $json }
+    if (@($records | Where-Object Status -ne 'APROBADO').Count) { exit 1 }
+    exit 0
 }
 
 function Sync-FormConfig {

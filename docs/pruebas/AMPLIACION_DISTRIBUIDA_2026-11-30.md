@@ -2,6 +2,8 @@
 
 Fecha local: 30 de noviembre de 2026, America/Tijuana.
 
+El cierre posterior se registra en la [auditoría de infraestructura](AUDITORIA_INFRAESTRUCTURA_2026-11-30.md): panel de 35 pruebas, suite distribuida de nueve comprobaciones, copia externa cifrada y custodia recuperable de clave. Este documento conserva las ejecuciones intermedias con su alcance original.
+
 ## Implementaciones comprobadas
 
 Spider y FederatedX quedaron cargados en un coordinador Linux aislado MariaDB 11.8.6. Los nodos de datos son dos equipos físicos: laptop DESKTOP-0DDRLDI y VPS Lvltechmx. Las instancias operativas no recibieron plugins ni cambios de esquema. Los motores de laboratorio no están en GTID y no sustituyen a MaxScale ni al replica set MongoDB.

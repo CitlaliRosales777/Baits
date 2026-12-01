@@ -385,7 +385,9 @@ def main():
                 for name, method in methods:
                     lab.check(name,name,method)
                 if action == 'Comparacion':
-                    lab.results.append({'category':'Comparacion','test':'Spider / FederatedX / GTID','status':'PARCIAL','milliseconds':0,'details':'Spider: enruta fragmentos de una tabla particionada. FederatedX: referencia tablas remotas, sin duplicarlas. GTID: identifica transacciones replicadas y mantiene copias; esta acción no provoca failover operativo ni repite la prueba GTID histórica.'})
+                    passed = all(item['status'] == 'APROBADO' for item in lab.results)
+                    timings = '; '.join(f"{item['category']}: {item['milliseconds']} ms" for item in lab.results)
+                    lab.results.append({'category':'Comparacion','test':'Comparación funcional de acceso remoto y fragmentación','status':'APROBADO' if passed else 'BLOQUEADO','milliseconds':0,'details':'CRUD Spider y FederatedX y reconstrucción se comparan en los mismos hosts. Duraciones del recorrido, no un benchmark de rendimiento: ' + timings + '. Spider enruta fragmentos; FederatedX referencia tablas remotas sin duplicarlas. GTID mantiene copias de transacciones: se verifica por separado en la categoría de replicación SQL del panel; esta acción no prueba GTID ni failover.'})
                 if action in ('Todo','Spider','FederatedX'):
                     # Spider debe existir antes de probar la pérdida de un fragmento.
                     if lab.value('coord', "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='moodsitto_dist_lab' AND TABLE_NAME='horizontal_spider';") == '1':

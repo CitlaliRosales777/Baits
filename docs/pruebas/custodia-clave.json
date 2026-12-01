@@ -1,0 +1,8 @@
+{
+    "ObservedAtUtc":  "2026-12-01T07:50:25.1242338+00:00",
+    "Status":  "APROBADO",
+    "KeyRecoveredOverSsh":  true,
+    "DpapiRoundtrip":  true,
+    "MatchesOriginal":  true,
+    "SecretExportedInReport":  false
+}

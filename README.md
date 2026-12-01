@@ -2,7 +2,11 @@
 
 Infraestructura híbrida de Moodsitto con MariaDB y MongoDB Community. Parte de la infraestructura está desplegada y comprobada; cada afirmación se limita a las pruebas registradas.
 
-## Estado real al 19 de noviembre de 2026
+## Verificación actual del 30 de noviembre de 2026
+
+La [auditoría de infraestructura](docs/pruebas/AUDITORIA_INFRAESTRUCTURA_2026-11-30.md) registra 20 comprobaciones operativas aprobadas (19 del panel seguro y la nueva réplica SQL VPS), tres restauraciones de respaldos y nueve comprobaciones distribuidas reales. Se añadieron copias externas AES-256-GCM, recuperación desde archivos guardados, custodia de clave en HP y una tarea diaria ejecutada correctamente. El panel contiene 35 pruebas. Consultar la [matriz completa](docs/pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md) para distinguir pruebas actuales, conmutaciones históricas y límites de redundancia/DR.
+
+## Estado histórico al 19 de noviembre de 2026
 
 - **APROBADO:** MariaDB 11.4.3 principal en `desktop-smecf2n`; esquema híbrido de 23 tablas; usuarios mínimos y laboratorio validado.
 - **APROBADO:** MariaDB 11.8.6 ligera en HP; respaldo/restauración de 23 tablas y runners protegidos activos.
