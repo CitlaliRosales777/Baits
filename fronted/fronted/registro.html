@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear cuenta | Moodsitto</title>
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Estilos de controles de acceso y documentos públicos. -->
+    <link rel="stylesheet" href="css/acceso-legal.css">
 </head>
 <body class="pagina-acceso pagina-registro">
 
@@ -157,9 +159,13 @@
     </main>
 
     <!-- pie de pagina -->
-    <footer>Moodsitto · 2026</footer>
+    <footer>Moodsitto · 2026    <!-- Información legal accesible desde cualquier pantalla. -->
+    <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
+</footer>
 
     <!-- conexion con la api -->
+    <!-- Validar los campos antes de que el controlador envíe la solicitud. -->
+    <script src="js/acceso-legal.js"></script>
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
 </body>
