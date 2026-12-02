@@ -15,5 +15,14 @@
 
 .youtube-panel h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 .9rem/1.4 "Segoe UI",sans-serif}.youtube-panel header>div{min-width:0}.youtube-controles{justify-content:space-between;margin-top:4px}.youtube-controles a{font-size:.7rem;color:#62436e}#youtube-estado:empty{display:none}.chat-cancion strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* Chat y video comparten esquina; el chat queda por encima y el motor pausa el video tapado. */
-.espacio-persistente .chat-flotante{z-index:50}.mini-ampliado .youtube-panel{bottom:calc(14.25rem + env(safe-area-inset-bottom,0px))}@media(min-width:64rem){.mini-ampliado .youtube-panel{bottom:5rem}}
+/* Al conversar, el video queda sobre el chat y conserva el mínimo visible de 200 px. */
+.espacio-persistente .chat-flotante{z-index:50}
+.youtube-con-chat .youtube-panel{bottom:var(--video-musica-bottom)!important;padding:8px;max-height:none;overflow:visible}
+.youtube-con-chat .youtube-panel header{margin-bottom:4px;height:44px}.youtube-con-chat .youtube-panel h2{display:none}.youtube-con-chat .youtube-controles{display:none}
+.youtube-con-chat.espacio-persistente .chat-ventana{position:fixed;right:8px;bottom:var(--chat-musica-bottom);height:var(--chat-musica-height)!important;max-height:var(--chat-musica-height)!important;min-height:0;overflow:hidden}
+.youtube-con-chat .chat-simple .chat-ventana-cabecera{padding:8px}.youtube-con-chat .chat-ventana-cabecera p{display:none}.youtube-con-chat .chat-simple .chat-mensajes{min-height:0}
+.youtube-con-chat .chat-compositor{padding:8px;flex-shrink:0}.youtube-con-chat .chat-simple .chat-compositor textarea{min-height:44px;max-height:80px;padding:8px}
+.youtube-con-chat .chat-info{max-height:30%;overflow:auto}.youtube-con-chat #youtube-estado{margin:4px 0 0;font-size:.7rem}
+@media(min-width:64rem){.youtube-con-chat.espacio-persistente .chat-ventana{right:1rem}}
+
+#chat-cerrar-musica{display:none}.youtube-espacio-corto .youtube-panel{padding:4px}.youtube-espacio-corto .youtube-panel header{display:none}.youtube-con-chat.youtube-espacio-corto #chat-cerrar-musica{display:block;font-size:.7rem;padding:4px}

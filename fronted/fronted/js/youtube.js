@@ -11,13 +11,28 @@
     <p id="youtube-estado" role="status"></p>`;
     document.body.append(panel);
     const status=panel.querySelector('#youtube-estado'),video=panel.querySelector('#youtube-video'),repeat=panel.querySelector('#youtube-repeat');
-    let player,ready,selected='',playing=false,videoVisible=false,covered=false,version=0,apiScript;
+    let player,ready,selected='',playing=false,videoVisible=false,version=0,apiScript;
     let suggestionsGeneration=0;const suggestionRequests=new Set();
     function inform(text){status.textContent=text;}
-    function open(){if(!selected)return;covered=false;panel.inert=false;panel.hidden=false;trigger.hidden=false;trigger.setAttribute('aria-expanded','true');window.MoodsittoChat?.minimize();panel.querySelector('#youtube-cerrar').focus();}
+    // Dos superficies visibles: el video conserva su iframe y el chat aprovecha el espacio restante.
+    function layout(){
+        const chat=document.getElementById('chat-ventana'),active=!panel.hidden&&chat&&!chat.hidden;
+        document.body.classList.toggle('youtube-con-chat',Boolean(active));
+        if(!active){document.body.classList.remove('youtube-espacio-corto');return;}
+        let closeMusic=document.getElementById('chat-cerrar-musica');if(!closeMusic){closeMusic=document.createElement('button');closeMusic.id='chat-cerrar-musica';closeMusic.type='button';closeMusic.textContent='Música ×';closeMusic.setAttribute('aria-label','Cerrar música');closeMusic.addEventListener('click',()=>close(false));chat.querySelector('.chat-ventana-botones').append(closeMusic);}
+        const viewport=window.visualViewport,top=(viewport?.offsetTop||0)+8,bottom=(viewport?.offsetTop||0)+(viewport?.height||innerHeight)-8;
+        document.body.classList.toggle('youtube-espacio-corto',(viewport?.height||innerHeight)<600);
+        const bubble=document.getElementById('chat-abrir').getBoundingClientRect();
+        const bottomY=Math.min(bottom,(viewport?.height||innerHeight)<700?bottom:bubble.top-12),playerHeight=panel.getBoundingClientRect().height;
+        const height=Math.max(170,Math.min(490,bottomY-top-playerHeight-8));
+        document.body.style.setProperty('--chat-musica-bottom',Math.max(8,innerHeight-bottomY)+'px');
+        document.body.style.setProperty('--chat-musica-height',height+'px');
+        document.body.style.setProperty('--video-musica-bottom',(innerHeight-bottomY+height+8)+'px');
+    }
+    function open(){if(!selected)return;panel.hidden=false;trigger.hidden=false;trigger.setAttribute('aria-expanded','true');layout();if(document.getElementById('chat-ventana')?.hidden)panel.querySelector('#youtube-cerrar').focus();}
     function pause(){player?.pauseVideo?.();playing=false;if(player&&selected)inform('En pausa');}
     function stop(){player?.stopVideo();playing=false;inform('Reproducción detenida');}
-    function close(focus=true){version++;pause();covered=false;panel.inert=false;panel.hidden=true;trigger.setAttribute('aria-expanded','false');if(focus)trigger.focus();}
+    function close(focus=true){version++;pause();panel.hidden=true;trigger.setAttribute('aria-expanded','false');layout();if(focus)trigger.focus();}
     trigger.addEventListener('click',()=>panel.hidden?open():close());panel.querySelector('#youtube-cerrar').addEventListener('click',()=>close());
     panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();}});
     // Solo dominios oficiales e identificadores cerrados; nunca HTML ni URLs aportados por el modelo.
@@ -43,10 +58,10 @@
             video.hidden=false;const original=panel.querySelector('#youtube-original');original.href='https://www.youtube.com/watch?v='+id;original.hidden=false;repeat.checked=false;window.MoodsittoAudio.stop();
             if(player){player.loadVideoById(id);inform('');return;}
             player=new YT.Player('youtube-montaje',{width:'100%',height:'200',videoId:id,playerVars:{playsinline:1,controls:1,autoplay:0,origin:location.origin},events:{
-                onReady:()=>{const iframe=player.getIframe();iframe.title='Reproductor de YouTube';iframe.referrerPolicy='strict-origin-when-cross-origin';inform('');if(autoplay&&turn===version&&!panel.hidden&&!document.hidden&&!covered)player.playVideo();},
+                onReady:()=>{const iframe=player.getIframe();iframe.title='Reproductor de YouTube';iframe.referrerPolicy='strict-origin-when-cross-origin';inform('');if(autoplay&&turn===version&&!panel.hidden&&!document.hidden)player.playVideo();},
                 onStateChange:event=>{
                     playing=event.data===YT.PlayerState.PLAYING;
-                    if(playing){if(panel.hidden||document.hidden||!videoVisible||covered){pause();return;}window.MoodsittoAudio.stop();inform('');}
+                    if(playing){if(panel.hidden||document.hidden||!videoVisible){pause();return;}window.MoodsittoAudio.stop();inform('');}
                     if(event.data===2)inform('En pausa');
                     if(event.data===YT.PlayerState.ENDED){if(repeat.checked&&!panel.hidden&&!document.hidden){player.seekTo(0,true);player.playVideo();}else{inform('Terminó');}}
                 },
@@ -97,10 +112,12 @@
         }catch(error){if(!controller.signal.aborted&&card.isConnected)note.textContent=error.status===429?'Espera un momento antes de buscar más canciones.':'No pudimos cargar las canciones. Inténtalo de nuevo en un momento.';}
         finally{suggestionRequests.delete(controller);}})();
     }
-    window.MoodsittoYoutube={open,close,command,videoId,recommend,recommendQuery:(query,container)=>recommend(null,container,query),cancelSuggestions,state:()=>({selected,playing,visible:!panel.hidden,covered,repeat:repeat.checked})};
+    window.MoodsittoYoutube={open,close,command,videoId,recommend,recommendQuery:(query,container)=>recommend(null,container,query),cancelSuggestions,state:()=>({selected,playing,visible:!panel.hidden,withChat:document.body.classList.contains('youtube-con-chat'),repeat:repeat.checked})};
     window.MoodsittoAudio.subscribe(state=>{if(state.playing&&playing)pause();});
-    document.addEventListener('moodsitto:abrir-chat',()=>{if(!panel.hidden){covered=true;panel.inert=true;pause();}});
-    document.addEventListener('moodsitto:cerrar-chat',()=>{covered=false;panel.inert=false;});
+    document.addEventListener('moodsitto:abrir-chat',layout);
+    document.addEventListener('moodsitto:cerrar-chat',layout);
+    new ResizeObserver(layout).observe(panel);
+    addEventListener('resize',layout);window.visualViewport?.addEventListener('resize',layout);window.visualViewport?.addEventListener('scroll',layout);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
     addEventListener('moodsitto:sesion-vencida',()=>{cancelSuggestions();close(false);player?.destroy();player=undefined;selected='';trigger.hidden=true;});
     addEventListener('pagehide',()=>pause());
