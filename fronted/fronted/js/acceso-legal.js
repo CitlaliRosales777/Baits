@@ -1,7 +1,7 @@
 /* Mejoras compartidas: se cargan antes de auth.js/main.js para validar antes de enviar. */
 (() => {
     "use strict";
-    const form = document.querySelector('#login-form, #registro-form');
+    const form = document.querySelector('#login-form, #registro-form, #recuperar-form, #restablecer-form');
     if (!form) return;
     const registro = form.id === 'registro-form';
     const password = form.querySelector('input[type="password"]');
@@ -64,11 +64,11 @@
     }
     form.querySelectorAll('input[type="password"]').forEach(agregarVisibilidad);
 
-    if (!registro) {
-        /* No se muestra una recuperación ficticia: la API aún no ofrece ese flujo. */
-        const ayuda = document.createElement('details');
+    if (form.id === 'login-form') {
+        /* El mismo enlace funciona en la raíz local y en el despliegue público. */
+        const ayuda = document.createElement('p');
         ayuda.className = 'ayuda-acceso';
-        ayuda.innerHTML = '<summary>¿Olvidaste tu contraseña?</summary><p>La recuperación automática aún no está disponible en esta demostración. No envíes tu contraseña por correo. Consulta <a href="contacto.html">contacto y soporte</a>.</p>';
+        ayuda.innerHTML = '<a href="recuperar.html">¿Olvidaste tu contraseña?</a>';
         form.after(ayuda);
     }
 
