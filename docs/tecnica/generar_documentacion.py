@@ -112,7 +112,7 @@ def page(title, intro, source=''):
     PAGE += 1
     C.setFillColor(colors.white); C.rect(0, 0, W, H, fill=1, stroke=0)
     p('MOODSITTO  /  DOCUMENTACIÓN TÉCNICA', M, 22, 560, 8.5, PLUM, True)
-    p('1 de diciembre de 2026', W - 180, 22, 145, 8.5, MUTED)
+    p('2 de diciembre de 2026', W - 180, 22, 145, 8.5, MUTED)
     p(title, M, 48, CW, 23, colors.black, True, 36)
     p(intro, M, 88, CW, 10.5, MUTED, limit=34)
     C.setStrokeColor(BORDER); C.setLineWidth(.5); C.line(M, 37, W-M, 37)
@@ -179,7 +179,7 @@ p('Cómo leer este documento', M, 320, CW, 14, bold=True)
 table(['Producto y experiencia', 'Ingeniería y datos', 'Operación y evidencia'], [
     ['Páginas 2 a 4<br/>Navegación, emociones y perfil.', 'Páginas 5 a 10<br/>Arquitectura, modelo, flujos y API.', 'Páginas 11 a 16<br/>Disponibilidad, recuperación, laboratorio y límites.'],
 ], [CW/3]*3, top=350, size=10.1, rowpad=12)
-note('Estado de entrega', 'Demo académica publicada por HTTPS temporal en el VPS, con recuperación de contraseña por correo y chat Groq. Incluye control del túnel desde el panel. La URL no es permanente; los límites físicos de red y energía siguen documentados. Las páginas 17 a 19 describen la operación actual.', top=459, height=67)
+note('Estado de entrega', 'Demo académica en https://moodsito.lvltechmx.com con HTTPS de Let’s Encrypt, recuperación por correo y chat Groq. El panel activa o pausa el dominio fijo. Los límites físicos de red y energía siguen documentados. Las páginas 17 a 19 describen la operación actual.', top=459, height=67)
 end()
 
 # 02 Mapa de rutas y capacidades observables.
@@ -230,7 +230,7 @@ arrow(M+155,235,M+217,235,'JSON y Bearer')
 arrow(M+424,205,M+489,187,'PDO y proxies')
 arrow(M+424,265,M+489,296,'Driver MongoDB')
 arrow(M+424,297,M+489,411,'Consentimiento',True)
-note('Entorno local y demo pública', 'Localhost:5500 y :8000 conservan el ensayo local. La publicación usa HTTPS temporal, Nginx exclusivo y PHP-FPM 8.3 en el VPS; las credenciales permanecen fuera de la raíz web. El PHP integrado se reserva al desarrollo local.', top=478, height=54)
+note('Entorno local y demo pública', 'Localhost:5500 y :8000 conservan el ensayo local. La publicación usa dominio fijo, HTTPS, Nginx exclusivo y PHP-FPM 8.3 en el VPS; las credenciales permanecen fuera de la raíz web. El PHP integrado se reserva al desarrollo local.', top=478, height=54)
 end()
 
 # 06 Inventario configurado; los roles se consultan, no se codifican como permanentes.
@@ -369,7 +369,7 @@ table(['Área','Implementado','Pendiente o límite'],[
     ['Secretos','Configuración privada; clave Groq fuera del frontend y de Git.','Rotar claves expuestas y mantener custodia administrativa.'],
     ['Datos de emociones','Mayoría MongoDB; visualización con textContent; consentimiento de contexto.','Definir retención y procedimientos de eliminación, incluidas copias.'],
     ['Legal y contacto','Privacidad, términos y contacto visibles en el footer.','Equipo y correo .example son provisionales y no operativos.'],
-    ['Acceso y alojamiento','HTTPS temporal, mostrar contraseña y recuperación por correo comprobada.','Hostname variable; sin dominio propio ni garantía de disponibilidad.'],
+    ['Acceso y alojamiento','HTTPS con dominio fijo, mostrar contraseña y recuperación por correo comprobada.','Dominio moodsito.lvltechmx.com; sin garantía de disponibilidad de toda la aplicación.'],
     ['Disponibilidad','Tres miembros por motor, dos proxies y recuperación ensayada.','Separar red y energía; no garantiza RPO cero ni disponibilidad de toda la web.'],
     ['Licencia y mantenimiento','MaxScale 23.08.13 fijado por digest; GPL tras fecha de cambio.','Revisar parches disponibles y planificar antes del fin de soporte de la rama.'],
 ],[135,320,CW-455],top=137,size=9.5,rowpad=8)
@@ -390,7 +390,7 @@ note('Comprobaciones de esta interfaz', '360 y 1440 px; catálogo real; registro
 end()
 
 # 16 Rastreabilidad con vínculos legibles, sin archivos privados.
-page('Fuentes y trazabilidad', 'Los enlaces apuntan al repositorio y a evidencia pública del proyecto. Los paquetes cifrados, las claves y las configuraciones privadas no se adjuntan a este documento.', 'Exportación del 1 de diciembre de 2026 en America/Tijuana. Las evidencias JSON conservan sus marcas UTC originales.')
+page('Fuentes y trazabilidad', 'Los enlaces apuntan al repositorio y a evidencia pública del proyecto. Los paquetes cifrados, las claves y las configuraciones privadas no se adjuntan a este documento.', 'Actualización del 2 de diciembre de 2026 en America/Tijuana. Las evidencias JSON conservan sus marcas UTC originales.')
 links=[
     ('Interfaz y validación', 'https://github.com/CitlaliRosales777/Baits/pull/5', 'Cambios de navegación, agenda, emociones, perfil, chat, audio y páginas legales.'),
     ('API y contexto del chat', 'https://github.com/CitlaliRosales777/Baits/pull/4', 'Contratos de autenticación, conmutación SQL, Groq y contexto de cuenta.'),
@@ -413,24 +413,24 @@ page('Panel de pruebas: Publicación', 'El panel Windows tiene cinco secciones: 
 dh=image('panel-publicacion.png', M, 137, 525, 351)
 p('Estado, hora local, nodo y enlace confirmados por SSH.', M, 137+dh+7, 525, 8.4, MUTED)
 x=M+548
-node(x,141,222,98,'Acceso público','Activar y desactivar túnel. Abrir web, copiar enlace y sincronizar URL.',LILAC)
+node(x,141,222,98,'Acceso público','Activar o pausar publicación. Dominio fijo, abrir web y copiar enlace vigente.',LILAC)
 node(x,251,222,103,'Servicios propios','Reiniciar API, web o correo sin afectar Nginx general, bases ni runners HP.',PAPER)
 node(x,366,222,108,'Estado verificable','Disponible exige respuesta de /api/health. Un error SSH limpia la URL anterior.',PAPER)
 end()
 
 # 18 Secuencia de operación y alcance de cada control.
-page('Operación del túnel y del correo', 'La activación es idempotente: si el túnel ya está encendido conserva proceso y hostname. Después de una nueva activación puede asignarse una URL distinta.', 'Fuentes: demo-vps/control-publicacion.py, sincronizar-url.py y presentacion/PUBLICACION.md.')
-for x,title,text in [(M,'1. Consultar','SSH al VPS; hora y estados actuales.'),(M+265,'2. Activar','Inicia API, web y túnel propios.'),(M+530,'3. Sincronizar','CORS y nuevos enlaces de correo.')]:
+page('Operación del dominio y del correo', 'https://moodsito.lvltechmx.com usa HTTPS directo al VPS. El dominio fijo responde con el túnel temporal deshabilitado; activar no cambia la dirección.', 'Fuentes: demo-vps/control-publicacion.py, sincronizar-url.py y presentacion/PUBLICACION.md.')
+for x,title,text in [(M,'1. Consultar','SSH al VPS; hora y estados actuales.'),(M+265,'2. Activar','Abre el sitio e inicia API y web propios.'),(M+530,'3. Sincronizar','CORS y nuevos enlaces de correo.')]:
     node(x,142,240,94,title,text,LILAC)
 arrow(M+240,187,M+265,187)
 arrow(M+505,187,M+530,187)
 table(['Control','Alcance y resultado'],[
-    ['Desactivar túnel','Cierra solo el acceso público actual. Conserva API, correo, MariaDB, MongoDB y runners. No cambia el arranque del VPS.'],
+    ['Pausar publicación','Marca solo el virtual host propio y cierra cualquier túnel alternativo. Conserva API, correo, motores y runners.'],
     ['Reiniciar API / web','Solo PHP-FPM o Nginx exclusivos de Moodsitto. No reinicia el túnel ni los otros sitios.'],
     ['Reiniciar correo','Reinicia el trabajador SMTP; no equivale a confirmar entrega en la bandeja.'],
     ['Enlace cambiado','Solicitar otra recuperación desde la URL vigente; un correo antiguo puede apuntar al hostname anterior.'],
 ],[180,CW-180],top=261,size=10,rowpad=9)
-note('Comprobación de los controles', 'Seis pruebas Python y la prueba gráfica simulan desactivación, reinicios y fallo SSH. La lectura y la activación idempotente se probaron en el VPS real conservando el túnel. No se ejecutó una interrupción pública real en esta revisión.',top=469,height=62)
+note('Comprobación de los controles', 'Once pruebas Python cubren control, sincronización y despliegue. La prueba gráfica simula pausa y fallo SSH; lectura y activación se comprobaron en el VPS real. La web respondió 200 con el túnel detenido. No se pausó el dominio durante la revisión.',top=469,height=62)
 end()
 
 # 19 Vista actual del inicio y el contrato de las cartas.

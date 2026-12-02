@@ -23,3 +23,5 @@ y su procedencia en figuras/origen.json. La evidencia de infraestructura procede
 de los JSON públicos del repositorio; se distingue de pruebas nuevas de interfaz.
 
 La edición actual incluye las cinco secciones del panel, controles del túnel y servicios del VPS, correo de recuperación, cartas 6/6/6 con matices múltiples y la interfaz publicada. Las páginas 17 a 19 explican los controles y su alcance. La captura del panel es una lectura real; las pruebas de desactivación y reinicio son simuladas para conservar la publicación.
+
+Actualización del 2 de diciembre de 2026: dominio fijo https://moodsito.lvltechmx.com, HTTPS directo y botones Activar/Pausar publicación. El túnel temporal está deshabilitado; el dominio se mantiene al reactivar.
