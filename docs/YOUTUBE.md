@@ -14,7 +14,7 @@ Las órdenes explícitas también funcionan: «pon la canción River Flows in Yo
 
 ## Reproductor visible
 
-Mínimo 200 × 200 px, con controles y marca oficiales. La página establece meta Referrer-Policy strict-origin-when-cross-origin para identificar el origen. Cerrar el recuadro, ocultar la pestaña o desplazar el video fuera de la zona visible pausa la reproducción. En móvil abrir el chat pausa y cierra el recuadro para no cubrir el video. El botón Tu canción permite reabrir una selección previa; no aparece antes de elegir música.
+Mínimo 200 × 200 px, con controles y marca oficiales. La página establece meta Referrer-Policy strict-origin-when-cross-origin para identificar el origen. Cerrar el recuadro, ocultar la pestaña o desplazar el video fuera de la zona visible pausa la reproducción. El recuadro está en la misma esquina derecha que el chat. Abrir el chat lo superpone al video, pausa la reproducción y vuelve inertes sus controles. Al minimizar el chat reaparece la selección en pausa, sin perder la canción ni reiniciar automáticamente. El botón Tu canción permite reabrir una selección previa; no aparece antes de elegir música.
 
 El marco conserva el reproductor al cambiar de sección. Sonidos ambientales y YouTube se pausan entre sí. Al terminar se detiene por defecto; con Repetir activado vuelve al inicio. Cerrar sesión destruye el reproductor. Los videos eliminados, restringidos o sin permiso de inserción muestran un error y un enlace al original.
 
