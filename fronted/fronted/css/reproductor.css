@@ -28,6 +28,7 @@ body.espacio-persistente { display:block; }
 :focus-visible { outline:3px solid var(--enfoque); outline-offset:3px; }
 /* El chat vive fuera de la vista y respeta la navegación móvil y el reproductor. */
 .espacio-persistente .chat-flotante { bottom:calc(var(--alto-reproductor) + 5.75rem); }
+.espacio-persistente .chat-compositor textarea::placeholder { color:var(--texto-secundario); opacity:1; }
 .espacio-persistente .chat-ventana { height:min(38rem,calc(100dvh - var(--alto-reproductor) - 11rem)); max-height:calc(100dvh - var(--alto-reproductor) - 11rem); }
 @media(min-width:64rem) {
     .espacio-persistente .chat-flotante { bottom:calc(var(--alto-reproductor) + 1rem); }
