@@ -14,3 +14,7 @@ result=backup.mongo_eval(prefix+script)
 if 'FAVORITOS_COLLECTION_AND_MINIMAL_PERMISSIONS_READY' not in result:
     raise RuntimeError('No se confirmó la migración de favoritos')
 print('Colección, índice y permisos de favoritos confirmados sin reinicios.')
+preferencias=Path(__file__).with_name('09-preferencia-tratamiento.js').read_text(encoding='utf-8').replace("db.getSiblingDB('moodsitto')","conn.getDB('moodsitto')")
+result=backup.mongo_eval(prefix+preferencias)
+if 'TRATAMIENTO_COLLECTION_AND_PERMISSIONS_READY' not in result:raise RuntimeError('No se confirmó la preferencia de trato')
+print('Preferencia de trato preparada sin reinicios.')

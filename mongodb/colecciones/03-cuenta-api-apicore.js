@@ -16,6 +16,9 @@ const privilegios = [{
 }, {
   resource: {db: "moodsitto", collection: "bienestar_favoritos"},
   actions: ["find", "insert", "update", "remove"]
+}, {
+  resource: {db: "moodsitto", collection: "bienestar_preferencias"},
+  actions: ["find", "insert", "update"]
 }];
 if (!base.getRole(role)) base.createRole({role, roles: [], privileges: privilegios});
 else base.updateRole(role, {roles: [], privileges: privilegios});

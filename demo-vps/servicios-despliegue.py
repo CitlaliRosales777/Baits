@@ -20,6 +20,8 @@ def main():
         run('enable', 'moodsitto-demo-tunnel.service')
     run('restart', 'moodsitto-demo.service')
     run('start', 'moodsitto-demo-web.service')
+    # Recarga únicamente el Nginx aislado; conserva el maestro y los sitios del Nginx general.
+    run('reload', 'moodsitto-demo-web.service')
     if not domain:
         run('start', 'moodsitto-demo-tunnel.service')
     run('start', 'moodsitto-demo-url-sync.service', 'moodsitto-demo-url-sync.timer')

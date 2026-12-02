@@ -27,7 +27,8 @@ def main(cfg):
     release = '/opt/moodsitto-demo/releases/' + digest[:16]
     remote('id moodsitto-demo >/dev/null 2>&1 || useradd --system --home-dir /nonexistent --no-create-home --shell /usr/sbin/nologin moodsitto-demo')
     remote('install -d -m 0755 /opt/moodsitto-demo/releases; install -d -m 0700 /etc/moodsitto-demo')
-    remote('umask 077; cat > /opt/moodsitto-demo/package.tar.gz', package.read_bytes())
+    # Las pistas largas aumentan el paquete; conserva margen de transferencia sin cambiar servicios ajenos.
+    remote('umask 077; cat > /opt/moodsitto-demo/package.tar.gz', package.read_bytes(), timeout=180)
     unpack = '''import hashlib,tarfile,sys
 from pathlib import Path
 cfg=__import__('json').load(sys.stdin)

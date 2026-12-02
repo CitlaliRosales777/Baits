@@ -58,7 +58,7 @@ def create():
     request(base, 'PUT', '/tablero/emociones/' + fixture['emotionId'], {'group': [
         {'core': catalog[0]['nombre'], 'subs': [], 'fine': [], 'note': 'QA exposición pública; eliminar al terminar.', 'intensity': 4}]}, token)
     assert request(base, 'GET', '/tablero/emociones', token=token)['data']
-    chat = request(base, 'POST', '/chat', {'consent': 'moodsitto-groq-contexto-v2', 'context': True,
+    chat = request(base, 'POST', '/chat', {'consent': 'moodsitto-groq-contexto-v3', 'context': True,
                    'messages': [{'role': 'user', 'content': 'Estoy organizando una presentación. Sugiere una pausa breve para respirar con calma.'}]}, token)
     assert chat['data']['reply'] and chat['data']['contextIncluded']
     print(json.dumps({'Status': 'APROBADO', 'RegistrationLoginProfile': True, 'OwnershipIsolation': True,

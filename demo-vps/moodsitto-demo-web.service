@@ -8,6 +8,7 @@ Type=simple
 User=moodsitto-demo
 Group=moodsitto-demo
 ExecStart=/usr/sbin/nginx -c /opt/moodsitto-demo/nginx-isolado.conf -g 'daemon off;'
+ExecReload=/bin/kill -s HUP $MAINPID
 Restart=on-failure
 RestartSec=3
 UMask=0077
