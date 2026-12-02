@@ -1,0 +1,90 @@
+{
+  "ObservedAtUtc": "2026-12-02T00:22:16.470124+00:00",
+  "Implementation": "IMPLEMENTADO_Y_PROBADO_EN_ENTORNO_AISLADO",
+  "ProductionDelivery": "DESHABILITADO",
+  "Provider": "SMTP2GO Free",
+  "ProviderAccountVerified": false,
+  "ProductionSchemaApplied": false,
+  "PublicHttpsResetUrlConfigured": false,
+  "RealInboxDeliveryTested": false,
+  "NoInventedRecipients": true,
+  "ApiUnitTests": {
+    "Tests": 91,
+    "Assertions": 856,
+    "Status": "APROBADO"
+  },
+  "IntegrationCases": [
+    "cuenta inexistente",
+    "hash de token",
+    "contraseña actualizada",
+    "sesiones revocadas",
+    "payload eliminado",
+    "reuso rechazado",
+    "vencimiento",
+    "rollback por validación",
+    "límite por correo",
+    "fallo SQL inyectado",
+    "contraseña conservada tras fallo",
+    "sesión conservada tras fallo",
+    "correo cambiado invalida enlace",
+    "contraseña cambiada invalida enlace"
+  ],
+  "WorkerTests": [
+    "AES-GCM PHP/Python",
+    "cuenta SQL restringida",
+    "reintento tras SMTP simulado",
+    "payload descartado",
+    "logs sin token ni destinatario",
+    "STARTTLS obligatorio antes de login",
+    "consumo concurrente único"
+  ],
+  "Browser": {
+    "Widths": [
+      360,
+      1440
+    ],
+    "HorizontalOverflow": false,
+    "Flow": "solicitud y restablecimiento con API real y DB desechable",
+    "TokenRemovedFromAddressBar": true,
+    "OldPasswordRejected": true,
+    "OldSessionRejected": true,
+    "InvalidAndDisabledStatesTested": true
+  },
+  "VpsWorker": {
+    "Service": "moodsitto-mailer",
+    "Active": true,
+    "EnabledDelivery": false,
+    "MemoryLimitMiB": 96,
+    "CpuQuotaPercent": 10,
+    "IncomingPortsAdded": []
+  },
+  "SqlObserved": {
+    "Writer": "HP",
+    "WriterServerId": 2,
+    "ReadOnly": false,
+    "Gtid": "0-2-284",
+    "VpsReplicaLagSeconds": 0,
+    "WindowsSshAvailable": false,
+    "StartupReadOnlyFixPersisted": false
+  },
+  "HpRunners": {
+    "MainPidsBeforeAndAfter": [
+      4489,
+      4490
+    ],
+    "RestartsBeforeAndAfter": [
+      0,
+      0
+    ],
+    "Active": true,
+    "StoppedByThisWork": false
+  },
+  "Pending": [
+    "Acceso administrativo al escritor y migración replicada",
+    "Correo real verificado y credenciales SMTP privadas",
+    "Página y API publicadas con HTTPS",
+    "Prueba real de recepción",
+    "Corrección persistente del rol de arranque del escritor HP"
+  ],
+  "SecretsPrintedInReport": false
+}

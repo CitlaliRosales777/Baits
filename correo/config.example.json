@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "db_endpoints": [["100.94.145.63", 4006], ["100.112.196.81", 4006]],
+  "db_user": "moodsitto_mailer",
+  "db_password": "",
+  "queue_key": "",
+  "smtp_host": "mail.smtp2go.com",
+  "smtp_port": 587,
+  "smtp_from": "",
+  "smtp_user": "",
+  "smtp_password": ""
+}
