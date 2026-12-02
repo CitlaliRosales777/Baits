@@ -31,3 +31,5 @@ Página 20: Cuidarme por pestañas y reproductor compartido que conserva el cont
 Revisión de audio y chat: minirreproductor siempre visible, ocho MP3 nativos con rangos HTTP, conversación y borrador conservados entre secciones. Pruebas Chromium y WebKit móvil; el altavoz del teléfono físico queda por confirmar.
 
 Página 21: mezclas y favoritos en la cuenta, respiración ajustable, resumen semanal completo y recorridos. El minirreproductor ahora flota sin reservar una franja; la autenticación muestra su indicador de carga real.
+
+Revisión actual: ocultar y recuperar el mini en móvil conservando audio; ocho pistas de diez minutos con salida gradual; forma de trato de IA elegida en el perfil y consentimiento v3. Evidencia: mini-sonidos-trato-validacion.json en la rama de interfaz.

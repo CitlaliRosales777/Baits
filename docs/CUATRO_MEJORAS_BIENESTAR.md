@@ -13,9 +13,19 @@ Implementación del 2 de diciembre de 2026. Todo pertenece al espacio autenticad
 
 El control flotante está contraído al abrir y puede ampliarse. La vista ocupa todo el alto del navegador: no se reserva una franja inferior. La navegación y el chat conservan su estado. El contenido deja margen de desplazamiento para acceder al footer y a los controles que queden detrás del reproductor.
 
+En móvil, Ampliar → Ajustes → Ocultar en móvil retira únicamente el control visual y conserva la escucha. Cuidarme → Sonidos → Mostrar minirreproductor lo recupera. La preferencia dura en esta pestaña, incluso tras recargar, y no oculta los controles de escritorio.
+
 Cada pista usa un HTMLAudioElement. Cuando existe Web Audio, sus fuentes pasan por ganancias individuales y una ganancia maestra; se normaliza la suma de niveles para que añadir pistas no multiplique bruscamente el volumen. La llamada a resume y los play se ejecutan dentro del gesto de reproducción. Se conserva el respaldo nativo en navegadores sin AudioContext. Los MP3 se normalizaron con objetivo -18 LUFS y pico verdadero máximo -2 dBTP; los hashes de originales y derivados están en audio/creditos.json. Los archivos conservan la licencia de origen.
 
 Los controles de prueba directa de Sonidos permiten usar la reproducción nativa del dispositivo. La prueba se detiene al salir y al iniciar otra escucha. En iPhone también intervienen el volumen físico, la salida seleccionada y las políticas del navegador; las pruebas automatizadas no certifican el altavoz del teléfono.
+
+Las ocho pistas tienen ahora diez minutos. Se extienden con cruces entre cola y cabecera de 1,5 segundos, se normalizan y se aplica un fundido de salida después de normalizar para que el ajuste automático no lo deshaga. Se verificó la reducción de energía en el final decodificado de cada MP3. El temporizador también programa una caída gradual de tres segundos en la ganancia maestra; el respaldo nativo reduce el volumen antes de detenerse. El Nginx aislado entrega estas pistas con rangos de bytes sin ocupar procesos PHP.
+
+## Forma de trato de la IA
+
+Mi perfil permite elegir femenino, masculino, neutro o sin especificar. Se guarda exclusivamente ese enum en bienestar_preferencias, por cuenta autenticada. No se deduce ni se registra sexo biológico. La elección se comparte con Groq solo con contexto personal activo y consentimiento moodsitto-groq-contexto-v3. La instrucción de sistema adapta la gramática, permite correcciones de la propia persona y prohíbe deducir capacidades, necesidades o consejos mediante estereotipos. Sin preferencia o sin contexto utiliza formas sin marcas de género.
+
+GET/PUT /tablero/bienestar/tratamiento lee o guarda esa elección. La migración 09-preferencia-tratamiento.js crea validador y permisos mínimos, incorporada en 08-aplicar-bienestar.py. El perfil y el aviso de privacidad explican su uso; no se envían los demás datos del perfil.
 
 El indicador de carga aparece durante la autenticación real y hasta abrir la vista interior. Un error de acceso retira el indicador y devuelve el mensaje al formulario.
 

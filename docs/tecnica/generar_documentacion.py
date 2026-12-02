@@ -282,7 +282,7 @@ note('Detalles implementados', 'Contraseña: PBKDF2 SHA256 con sal y 100.000 ite
 end()
 
 # 09 Flujo de IA y su mínimo de información.
-page('Chat con contexto personal consentido', 'El chat conserva mensajes y borrador al cambiar de sección. Se borra al recargar o cerrar sesión. Puede utilizar emociones y agenda de la propia cuenta; ese contexto es desactivable.', 'Fuentes: espacio.html, chat-widget.js, chat.js, ChatController, ContextoChat y GroqChat. Consentimiento moodsitto-groq-contexto-v2.')
+page('Chat con contexto personal consentido', 'Conserva mensajes y borrador al navegar. Puede utilizar emociones, agenda y forma de trato elegida en el perfil. El contexto personal es desactivable; no deduce el sexo por el nombre.', 'Fuentes: espacio.html, chat-widget.js, chat.js, ChatController, ContextoChat y GroqChat. Consentimiento moodsitto-groq-contexto-v3.')
 node(M,143,181,111,'Aceptar y escribir','El chat explica qué se comparte antes del primer mensaje.',PAPER)
 node(M+231,143,233,111,'Validar y consultar','Token → cuenta propia.<br/>Lee las fuentes disponibles, sin aceptar otro UserId del cliente.',LILAC)
 node(M+514,143,256,111,'Consultar Groq','Clave en backend.<br/>Prompt fijo + contexto citado + conversación alternada.',ROSE)
@@ -291,6 +291,7 @@ table(['Contenido', 'Límite o comportamiento', 'Se excluye'],[
     ['Conversación','Hasta 101 mensajes y 60.000 caracteres; se conserva al navegar entre secciones.','Almacenamiento permanente o recuperación tras recargar.'],
     ['Emociones','Hasta 20 registros, notas acotadas y límite de tamaño del contexto.','Datos de otra cuenta y acceso ilimitado al historial.'],
     ['Agenda','Hasta 50 recordatorios vigentes y sus reglas de repetición.','Perfil, contactos, contraseñas e identificadores internos.'],
+    ['Forma de trato','Enum elegido en Mi perfil: femenino, masculino, neutro o sin especificar.','Inferencias sobre sexo, identidad o capacidades.'],
     ['Proveedor','12 solicitudes por minuto y cuenta por host; HTTPS y tiempo acotado.','Claves en el navegador y cuerpos privados de error.'],
 ],[125,365,CW-490],top=280,size=9.5,rowpad=7)
 note('Evidencia funcional y límites', 'Con datos ficticios, Groq reconoció una actividad y una nota emocional, y conservó el hilo en el segundo turno. No ofrece diagnóstico, terapia ni atención de emergencia; no se garantiza la interpretación de cada respuesta.', top=481,height=49)
@@ -447,11 +448,11 @@ end()
 # 20 El motor conserva su contexto mientras la vista interna cambia de página.
 page('Chat y minirreproductor persistentes', 'Cuidarme permanece privado y organizado por pestañas. El chat y el minirreproductor acompañan la navegación sin perder conversación, borrador ni reproducción.', 'Fuentes: espacio.html, espacio.js, audio-global.js, chat-widget.js, audio/creditos.json y chat-audio-validacion.json.')
 dh=image('cuidarme-reproductor.png', M, 139, 525, 330)
-p('Vista autenticada con chat único y minirreproductor siempre visible.',M,139+dh+8,525,8.4,MUTED)
+p('Vista autenticada con chat único y minirreproductor flotante recuperable.',M,139+dh+8,525,8.4,MUTED)
 x=M+548
 node(x,142,222,102,'Chat que permanece','Mensajes, borrador, apertura y respuesta pendiente sobreviven a los cambios de sección.',LILAC)
-node(x,257,222,103,'Mezcla de hasta tres MP3','Elementos nativos, ganancias individuales y volumen maestro. Respaldo nativo y rangos HTTP 206 para móvil.',PAPER)
-node(x,374,222,108,'Control flotante y carga','Vista completa sin franja inferior. Mini ampliable; indicador durante acceso. Recargar o salir limpia chat y audio.',PAPER)
+node(x,257,222,103,'Ocho pistas de diez minutos','Mezcla de hasta tres MP3, uniones cruzadas y salida suave. Ganancias individuales, volumen maestro y rangos HTTP 206.',PAPER)
+node(x,374,222,108,'Ocultar solo en móvil','Desde Ajustes del mini: Ocultar en móvil. Recuperar en Cuidarme → Sonidos. Ocultarlo conserva la reproducción.',PAPER)
 note('Comprobación real', 'Chromium: señal posterior a ganancia y silencio a volumen cero. WebKit: reproducción nativa y mezcla. 360 y 1440 px; pruebas directas de carga, pausa y navegación. La salida física del teléfono queda por confirmar.',top=493,height=43)
 end()
 
