@@ -38,6 +38,7 @@ final class ChatController extends BaseController
             fwrite($file, (string) json_encode($times));
         } finally { flock($file, LOCK_UN); fclose($file); }
         $contexto = ($data['context'] ?? false) ? ContextoChat::cargar((int) ($this->authUser['sub'] ?? 0)) : null;
-        return ['reply' => GroqChat::reply($messages, $contexto), 'provider' => 'Groq', 'contextIncluded' => $contexto !== null];
+        $answer = GroqChat::reply($messages, $contexto);
+        return ['reply' => $answer['reply'], 'music' => $answer['music'], 'provider' => 'Groq', 'contextIncluded' => $contexto !== null];
     }
 }

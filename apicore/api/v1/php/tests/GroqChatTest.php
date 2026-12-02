@@ -43,4 +43,15 @@ final class GroqChatTest extends TestCase
         $body=json_encode(['choices'=>[['message'=>['content'=>str_repeat('a',3001)]]]]);
         $this->assertThrows(ServiceUnavailableError::class,fn()=>GroqChat::decode(200,$body));
     }
+    public function testStructuredMusicCannotInjectQueriesOrUrls(): void
+    {
+        $body = static fn (array $value): string => json_encode(['choices'=>[['message'=>['content'=>json_encode($value)]]]]);
+        $answer = GroqChat::decodeAnswer(200, $body(['reply'=>'Te acompaño en esta pausa.', 'music'=>['mood'=>'calma', 'query'=>'NOTA_PRIVADA', 'url'=>'https://malicioso.invalid']]));
+        $this->assertSame(['reply'=>'Te acompaño en esta pausa.', 'music'=>['mood'=>'calma']], $answer);
+        $this->assertSame('Te dejo algunas canciones para acompañarte en este momento.', GroqChat::decodeAnswer(200, $body(['reply'=>'¿Quieres intentarlo?', 'music'=>['mood'=>'calma']]))['reply']);
+        $this->assertSame(null, GroqChat::decodeAnswer(200, $body(['reply'=>'Aquí estoy.', 'music'=>['mood'=>'NOTA_PRIVADA']]))['music']);
+        $this->assertSame(null, GroqChat::decodeAnswer(200, $body(['reply'=>'Aquí estoy.', 'music'=>null]))['music']);
+        $this->assertThrows(ServiceUnavailableError::class, fn () => GroqChat::decodeAnswer(200, $body(['reply'=>'', 'music'=>null])));
+        $this->assertThrows(ServiceUnavailableError::class, fn () => GroqChat::decodeAnswer(200, '{"choices":[{"message":{"content":"texto sin JSON"}}]}'));
+    }
 }
