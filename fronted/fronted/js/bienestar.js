@@ -56,6 +56,7 @@
     document.getElementById('reiniciar-pausa').addEventListener('click', reiniciar);
     // Evita que una pestaña oculta complete el ejercicio sin presencia del usuario.
     document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
+    document.addEventListener('moodsitto:cuidarme-cambio', evento => { if (evento.detail !== 'pausa') pausar(); });
     addEventListener('pagehide', () => clearInterval(intervalo));
     dibujar();
 })();

@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Herramientas sencillas para hacer una pausa, reconocer lo que necesitas y encontrar recursos de bienestar emocional.">
     <title>Cuidarme | Moodsitto</title>
+    <!-- El marco mantiene el reproductor al navegar por el espacio personal. -->
+    <script src="js/espacio-entrada.js?v=20261202-1"></script>
     <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
     <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
     <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
-    <link rel="stylesheet" href="css/producto.css?v=20261201-chatlogo-19">
+    <link rel="stylesheet" href="css/producto.css?v=20261202-cuidarme-20">
 </head>
 <body class="pagina-bienestar">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -16,57 +18,46 @@
         <a href="index.html" class="marca" aria-label="Moodsitto, inicio"><img src="img/moodsitto-logo.svg" alt="" width="44" height="44" class="marca-simbolo"><span class="marca-nombre"><img src="img/moodsitto-nombre.webp" alt="" width="320" height="74" class="logo"></span></a>
         <nav class="menu-principal" aria-label="Menú principal"><a class="menu-enlace" href="dashboard.html" data-icono="inicio">Mi inicio</a><a class="menu-enlace" href="trackingmazz0o.html" data-icono="emociones">Mis emociones</a><a class="menu-enlace" href="perfil.html" data-icono="perfil">Mi perfil</a></nav>
     </header>
-    <main class="contenido-tracking" id="contenido" tabindex="-1">
-        <header class="cabecera-diario"><h1>¿Qué necesitas en este momento?</h1></header>
-        <p class="intro-bienestar">No tienes que resolverlo todo ahora. Puedes explorar una opción, detenerte o volver cuando quieras.</p>
-        <!-- Elección del usuario: ninguna emoción determina automáticamente un tratamiento. -->
-        <nav class="opciones-bienestar" aria-label="Qué necesito ahora">
-            <a href="#pausa"><strong>Hacer una pausa</strong><span>Un momento para respirar a tu ritmo.</span></a>
-            <a href="#reflexion"><strong>Entender lo que siento</strong><span>Preguntas para encontrar tus propias palabras.</span></a>
-            <a href="#conectar"><strong>Buscar compañía</strong><span>Ideas para dar el primer paso y recursos para leer.</span></a>
-            <a href="#sonidos"><strong>Escuchar un momento</strong><span>Música ambiental y lluvia, a tu volumen.</span></a>
-        </nav>
-        <section class="herramienta-bienestar" id="pausa" aria-labelledby="titulo-pausa">
-            <div><h2 id="titulo-pausa">Haz espacio para una pausa.</h2><p>Busca una postura cómoda. Puedes observar tu respiración natural sin retener el aire ni intentar alcanzar un ritmo concreto. Si te resulta incómodo, detente y vuelve a respirar normalmente.</p><p>El temporizador es opcional. El tiempo que elijas no mide qué tan bien lo haces.</p><p class="mensaje-producto">Lectura relacionada: <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" target="_blank" rel="noopener noreferrer">respiración y estrés, NHS (en inglés)</a>.</p></div>
+    <main class="contenido-tracking bienestar-espacio" id="contenido" tabindex="-1">
+        <header class="bienestar-cabecera"><h1>Cuidarme</h1><p>Elige lo que necesitas. Un momento a la vez.</p></header>
+        <!-- Cada herramienta tiene su espacio; las pestañas conservan acceso por teclado y URL. -->
+        <div class="bienestar-tabs" role="tablist" aria-label="Herramientas de Cuidarme">
+            <button type="button" role="tab" id="tab-pausa" aria-controls="pausa" aria-selected="true">Respirar</button>
+            <button type="button" role="tab" id="tab-reflexion" aria-controls="reflexion" aria-selected="false" tabindex="-1">Reflexionar</button>
+            <button type="button" role="tab" id="tab-sonidos" aria-controls="sonidos" aria-selected="false" tabindex="-1">Sonidos</button>
+            <button type="button" role="tab" id="tab-conectar" aria-controls="conectar" aria-selected="false" tabindex="-1">Conectar</button>
+        </div>
+        <section class="bienestar-panel" id="pausa" role="tabpanel" aria-labelledby="tab-pausa" tabindex="0">
+            <div class="bienestar-copy"><h2>Una pausa,<br> a tu ritmo.</h2><p>Busca una postura cómoda y observa cómo respiras. No tienes que seguir un ritmo ni retener el aire.</p><p class="bienestar-pista">Puedes detenerte cuando quieras.</p><details><summary>Cómo aprovechar este momento</summary><p>El temporizador es opcional. Si te resulta incómodo, detente y vuelve a respirar normalmente. El tiempo que elijas no mide qué tan bien lo haces.</p><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" target="_blank" rel="noopener noreferrer">Leer sobre respiración y estrés · NHS, en inglés</a></details></div>
             <div class="temporizador-pausa">
-                <label for="duracion-pausa">Tiempo para mí</label>
-                <select id="duracion-pausa"><option value="60">1 minuto</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select>
-                <output id="tiempo-pausa" aria-label="Tiempo restante">1:00</output>
-                <progress id="avance-pausa" value="0" max="60" aria-label="Tiempo de la pausa transcurrido"></progress>
-                <div class="inicio-acciones"><button class="boton" id="iniciar-pausa" type="button">Comenzar pausa</button><button class="boton boton-secundario" id="reiniciar-pausa" type="button">Reiniciar</button></div>
-                <p id="estado-pausa" role="status" class="mensaje-producto">Puedes detenerte en cualquier momento.</p>
+                <label for="duracion-pausa">Tiempo para mí</label><select id="duracion-pausa"><option value="60">1 minuto</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select>
+                <output id="tiempo-pausa" aria-label="Tiempo restante">1:00</output><progress id="avance-pausa" value="0" max="60" aria-label="Tiempo de la pausa transcurrido"></progress>
+                <div class="inicio-acciones"><button class="boton" id="iniciar-pausa" type="button">Comenzar pausa</button><button class="boton boton-secundario" id="reiniciar-pausa" type="button">Reiniciar</button></div><p id="estado-pausa" role="status" class="mensaje-producto">Puedes detenerte en cualquier momento.</p>
             </div>
         </section>
-        <section class="herramienta-bienestar reflexion-bienestar" id="reflexion" aria-labelledby="titulo-reflexion">
-            <div><h2 id="titulo-reflexion">Escucha lo que necesitas.</h2><p>Estas preguntas son una invitación. Puedes quedarte con la que te sirva y dejar las demás.</p></div>
-            <div class="preguntas-reflexion"><details><summary>¿Qué está pasando dentro de mí?</summary><p>Busca palabras para la emoción y observa si hay más de una. No necesitas justificar lo que sientes.</p></details><details><summary>¿Qué necesito en este momento?</summary><p>Puede ser descansar, tener espacio, pedir compañía o expresar algo. Puedes reconocer una necesidad sin tener una solución inmediata.</p></details><details><summary>¿Qué pequeño paso puedo elegir?</summary><p>Elige una acción que esté a tu alcance y que tenga sentido para ti. También puedes decidir descansar y volver después.</p></details><a href="trackingmazz0o.html" class="boton boton-secundario">Escribir en mis emociones</a></div>
+        <section class="bienestar-panel" id="reflexion" role="tabpanel" aria-labelledby="tab-reflexion" tabindex="0" hidden>
+            <div class="bienestar-copy"><h2>Escúchate<br> sin prisa.</h2><p>Una pregunta puede ayudarte a encontrar tus propias palabras. No necesitas resolverlo todo ahora.</p><label for="reflexion-tema">Quiero explorar</label><select id="reflexion-tema"><option value="sentir">Lo que siento</option><option value="necesitar">Lo que necesito</option><option value="paso">Mi siguiente paso</option></select></div>
+            <div class="reflexion-pregunta"><h3 id="reflexion-pregunta" aria-live="polite">¿Qué está más presente en mí ahora?</h3><p id="reflexion-ayuda">Puede haber más de una emoción. No necesitas justificarla.</p><div class="inicio-acciones"><button type="button" class="boton boton-secundario" id="reflexion-otra">Otra pregunta</button><a class="boton" href="trackingmazz0o.html#registrar">Escribir en mis emociones</a></div></div>
         </section>
-        <section class="herramienta-bienestar" id="conectar" aria-labelledby="titulo-conectar">
-            <div><h2 id="titulo-conectar">No tienes que hacerlo a solas.</h2><p>Si quieres compañía, puedes acudir a alguien de confianza. Una forma de empezar es: “Estoy pasando un momento difícil. ¿Tienes un rato para escucharme?”. Tú decides qué compartir.</p><p>Si el malestar persiste o interfiere con tu vida cotidiana, puedes buscar apoyo de un profesional de salud.</p></div>
-            <div class="recursos-bienestar"><h3>Recursos para explorar</h3><a href="https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada-version-adaptada-para-america-latina" target="_blank" rel="noopener noreferrer">Guía de manejo del estrés, OPS/OMS <span>Lectura y audios en español; se abre en otra pestaña.</span></a><a href="https://howwefeel.org/resources" target="_blank" rel="noopener noreferrer">Recursos de How We Feel <span>Vocabulario emocional y estrategias; contenido en inglés.</span></a></div>
+        <section class="bienestar-panel" id="sonidos" role="tabpanel" aria-labelledby="tab-sonidos" tabindex="0" hidden>
+            <div class="bienestar-copy"><h2>Un ambiente<br> para acompañarte.</h2><p>Música suave o lluvia, al volumen que te resulte cómodo.</p><p class="bienestar-pista">El reproductor te acompaña al cambiar de página. Puedes pausarlo desde cualquier sección.</p><details><summary>Sobre estos sonidos</summary><p>Sonidos originales generados en tu navegador, sin anuncios ni pistas externas. Cada persona responde distinto: úsalos solo si te resultan agradables.</p></details></div>
+            <div class="audio-controles"><label for="audio-ambiente">Qué quiero escuchar<select id="audio-ambiente"><option value="musica">Música ambiental suave</option><option value="lluvia">Lluvia continua</option></select></label><label for="audio-volumen">Volumen <output id="audio-volumen-valor">20 %</output><input id="audio-volumen" type="range" min="0" max="60" value="20" aria-describedby="audio-volumen-ayuda"></label><small id="audio-volumen-ayuda">Empieza bajo y ajusta según tu comodidad.</small><label for="audio-duracion">Detener después de<select id="audio-duracion"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option></select></label><div class="inicio-acciones"><button type="button" class="boton" id="audio-reproducir" aria-pressed="false">Reproducir</button><button type="button" class="boton boton-secundario" id="audio-detener">Detener</button></div><p id="audio-estado" class="mensaje-producto" role="status">El audio está detenido.</p></div>
         </section>
-        <!-- Audio original generado en el navegador: opcional, sin reproducción automática. -->
-        <section class="audio-bienestar" id="sonidos" aria-labelledby="titulo-sonidos">
-            <div><h2 id="titulo-sonidos">Un sonido para este momento.</h2><p>Elige música ambiental o lluvia y escucha a un volumen cómodo. Puedes cambiar de sonido o detenerlo cuando quieras.</p><p class="mensaje-producto">Sonidos originales generados en tu navegador, sin anuncios ni envío de datos. Cada persona responde distinto: úsalo solo si te resulta agradable.</p></div>
-            <div class="audio-controles">
-                <label for="audio-ambiente">Qué quiero escuchar<select id="audio-ambiente"><option value="musica">Música ambiental suave</option><option value="lluvia">Lluvia continua</option></select></label>
-                <label for="audio-volumen">Volumen <output id="audio-volumen-valor">20 %</output><input id="audio-volumen" type="range" min="0" max="60" value="20" aria-describedby="audio-volumen-ayuda"></label>
-                <small id="audio-volumen-ayuda">Empieza bajo y ajusta según tu comodidad.</small>
-                <label for="audio-duracion">Detener después de<select id="audio-duracion"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option></select></label>
-                <button type="button" class="boton" id="audio-reproducir" aria-pressed="false">Reproducir</button>
-                <p id="audio-estado" class="mensaje-producto" role="status">El audio está detenido.</p>
-            </div>
+        <section class="bienestar-panel" id="conectar" role="tabpanel" aria-labelledby="tab-conectar" tabindex="0" hidden>
+            <div class="bienestar-copy"><h2>No tienes que<br> hacerlo a solas.</h2><p>Puedes hablar con alguien de confianza. Tú decides qué compartir.</p><blockquote>“Estoy pasando un momento difícil. ¿Tienes un rato para escucharme?”</blockquote><button type="button" class="boton" data-abrir-chat>Abrir chat de apoyo</button></div>
+            <div class="recursos-bienestar"><h3>Lecturas para acompañarte</h3><a href="https://www.paho.org/es/documentos/tiempos-estres-haz-lo-que-importa-guia-ilustrada-version-adaptada-para-america-latina" target="_blank" rel="noopener noreferrer">Guía de manejo del estrés · OPS/OMS<span>Lectura y audios en español. Se abre en otra pestaña.</span></a><a href="https://howwefeel.org/resources" target="_blank" rel="noopener noreferrer">Recursos de How We Feel<span>Vocabulario emocional y estrategias en inglés.</span></a><p class="mensaje-producto">Si el malestar persiste o interfiere con tu vida cotidiana, puedes buscar apoyo de un profesional de salud.</p></div>
         </section>
-        <p><button type="button" class="boton boton-secundario" data-abrir-chat>Conversar con Moodsitto</button></p>
-        <p class="mensaje-producto">Moodsitto ofrece herramientas de autocuidado y organización. No proporciona diagnóstico, terapia ni atención de emergencia. Si estás en peligro inmediato, busca los servicios de emergencia de tu localidad.</p>
+        <details class="bienestar-alcance"><summary>Sobre estas herramientas</summary><p>Moodsitto ofrece autocuidado y organización. No proporciona diagnóstico, terapia ni atención de emergencia. Si estás en peligro inmediato, busca los servicios de emergencia de tu localidad.</p></details>
     </main>
     <footer class="pie-sitio"><div class="pie-contenido"><span class="pie-marca"><img src="img/moodsitto-logo.svg" alt="" width="26" height="26">Moodsitto</span><small>© Moodsito 2026</small><a href="#arriba" class="pie-arriba">Volver arriba</a></div><nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav></footer>
     <script src="js/api.js?v=20261201-producto-11"></script>
     <script src="js/auth.js?v=20261201-acceso-12"></script>
     <script src="js/producto.js?v=20261201-acceso-12"></script>
-    <script src="js/bienestar.js?v=20261201-producto-11"></script>
+    <script src="js/bienestar.js?v=20261202-tabs-2"></script>
     <script src="js/chat-widget.js?v=20261201-logo-9"></script>
-    <script src="js/ambiente.js?v=20261201-producto-11"></script>
+    <script src="js/cuidarme-tabs.js?v=20261202-1"></script>
+    <script src="js/audio-global.js?v=20261202-1"></script>
+    <script src="js/ambiente.js?v=20261202-global-2"></script>
     <script src="js/decoracion.js?v=20261201-producto-11"></script>
 </body>
 </html>
