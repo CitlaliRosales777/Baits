@@ -15,7 +15,7 @@
     <p class="youtube-privacidad">Al abrir un video o buscar, conectas con YouTube/Google. El video permanece visible mientras suena. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacidad de Google</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">Condiciones de YouTube</a></p>`;
     document.body.append(panel);
     const input=panel.querySelector('#youtube-entrada'),status=panel.querySelector('#youtube-estado'),results=panel.querySelector('#youtube-resultados'),video=panel.querySelector('#youtube-video'),repeat=panel.querySelector('#youtube-repeat'),play=panel.querySelector('#youtube-play'),stop=panel.querySelector('#youtube-stop');
-    let player,ready,selected='',playing=false,version=0,searchController,apiScript;
+    let player,ready,selected='',playing=false,videoVisible=false,version=0,searchController,apiScript;
     function inform(text){status.textContent=text;}
     function open(){panel.hidden=false;trigger.setAttribute('aria-expanded','true');window.MoodsittoChat?.minimize();input.focus();}
     function pause(){player?.pauseVideo?.();playing=false;play.textContent='Reproducir';if(player&&selected)inform('En pausa en YouTube.');}
@@ -48,7 +48,7 @@
                 onReady:()=>{const iframe=player.getIframe();iframe.title='Reproductor de YouTube';iframe.referrerPolicy='strict-origin-when-cross-origin';play.disabled=false;stop.disabled=false;inform('Pulsa Reproducir para escuchar.');},
                 onStateChange:event=>{
                     playing=event.data===YT.PlayerState.PLAYING;play.textContent=playing?'Pausar':'Reproducir';
-                    if(playing){if(panel.hidden||document.hidden){pause();return;}window.MoodsittoAudio.stop();inform('Reproduciendo en YouTube.');}
+                    if(playing){if(panel.hidden||document.hidden||!videoVisible){pause();return;}window.MoodsittoAudio.stop();inform('Reproduciendo en YouTube.');}
                     if(event.data===2)inform('En pausa en YouTube.');
                     if(event.data===YT.PlayerState.ENDED){if(repeat.checked&&!panel.hidden&&!document.hidden){player.seekTo(0,true);player.playVideo();}else{inform('El video terminó. Puedes repetirlo cuando quieras.');}}
                 },
@@ -58,7 +58,7 @@
         }catch(error){if(turn===version)inform(error.message);}
     }
     // Si el panel se desplaza y el video deja de verse, la reproducción se pausa.
-    new IntersectionObserver(entries=>{if(entries.some(entry=>entry.intersectionRatio<0.98)&&playing)pause();},{threshold:[0,0.98,1]}).observe(video);
+    new IntersectionObserver(entries=>{videoVisible=entries[entries.length-1].intersectionRatio>=0.98;if(!videoVisible&&playing)pause();},{threshold:[0,0.98,1]}).observe(video);
     play.addEventListener('click',()=>{if(playing)pause();else{window.MoodsittoAudio.stop();player?.playVideo();}});
     stop.addEventListener('click',()=>{player?.stopVideo();playing=false;play.textContent='Reproducir';inform('Reproducción detenida.');});
     async function search(query){
