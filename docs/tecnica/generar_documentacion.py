@@ -189,12 +189,12 @@ gap=12; width=(CW-gap*4)/5
 for i,(title,path) in enumerate(labels):
     node(M+i*(width+gap), 145, width, 100, title, path, LILAC if i%2==0 else PAPER)
 rect(M, 269, CW, 37, LILAC)
-p('Burbuja compartida  →  conversación de la página  +  contexto personal consentido', M+18, 279, CW-36, 10.7, PLUM, True)
+p('Chat persistente  →  conversación de la sesión  +  contexto personal consentido', M+18, 279, CW-36, 10.7, PLUM, True)
 table(['Área', 'Tarea principal', 'Persistencia'], [
     ['Emociones', 'Elegir carta, matices, intensidad y nota; filtrar o descargar el historial.', 'MongoDB; selección temporal en memoria.'],
     ['Agenda', 'Ver semana, crear, editar, completar y eliminar recordatorios.', 'MariaDB; clave compuesta por cuenta y UUID.'],
     ['Perfil', 'Consultar y editar campos personales; reducir movimiento; cerrar sesión.', 'APIcore y preferencia local del navegador.'],
-    ['Cuidarme y documentos', 'Pausa, reflexión, audio, recursos, privacidad, términos y contacto.', 'Audio generado localmente; documentos estáticos.'],
+    ['Cuidarme y documentos', 'Pausa, reflexión, audio, recursos, privacidad, términos y contacto.', 'Ocho MP3 locales; documentos estáticos.'],
 ], [135, 375, CW-510], top=326, size=9.6)
 end()
 
@@ -282,13 +282,13 @@ note('Detalles implementados', 'Contraseña: PBKDF2 SHA256 con sal y 100.000 ite
 end()
 
 # 09 Flujo de IA y su mínimo de información.
-page('Chat con contexto personal consentido', 'La conversación permanece en memoria de la página. El asistente puede utilizar emociones recientes y agenda de la propia cuenta; el contexto personal es desactivable.', 'Fuentes: chat-widget.js, chat.js, ChatController, ContextoChat y GroqChat. Consentimiento moodsitto-groq-contexto-v2.')
+page('Chat con contexto personal consentido', 'El chat conserva mensajes y borrador al cambiar de sección. Se borra al recargar o cerrar sesión. Puede utilizar emociones y agenda de la propia cuenta; ese contexto es desactivable.', 'Fuentes: espacio.html, chat-widget.js, chat.js, ChatController, ContextoChat y GroqChat. Consentimiento moodsitto-groq-contexto-v2.')
 node(M,143,181,111,'Aceptar y escribir','El chat explica qué se comparte antes del primer mensaje.',PAPER)
 node(M+231,143,233,111,'Validar y consultar','Token → cuenta propia.<br/>Lee las fuentes disponibles, sin aceptar otro UserId del cliente.',LILAC)
 node(M+514,143,256,111,'Consultar Groq','Clave en backend.<br/>Prompt fijo + contexto citado + conversación alternada.',ROSE)
 arrow(M+181,199,M+231,199);arrow(M+464,199,M+514,199)
 table(['Contenido', 'Límite o comportamiento', 'Se excluye'],[
-    ['Conversación','Hasta 101 mensajes y 60.000 caracteres; sin descartar turnos silenciosamente.','Persistencia entre páginas o recuerdos permanentes.'],
+    ['Conversación','Hasta 101 mensajes y 60.000 caracteres; se conserva al navegar entre secciones.','Almacenamiento permanente o recuperación tras recargar.'],
     ['Emociones','Hasta 20 registros, notas acotadas y límite de tamaño del contexto.','Datos de otra cuenta y acceso ilimitado al historial.'],
     ['Agenda','Hasta 50 recordatorios vigentes y sus reglas de repetición.','Perfil, contactos, contraseñas e identificadores internos.'],
     ['Proveedor','12 solicitudes por minuto y cuenta por host; HTTPS y tiempo acotado.','Claves en el navegador y cuerpos privados de error.'],
@@ -445,14 +445,14 @@ note('Secretos y evidencia', 'El documento y el panel no incluyen claves Groq, c
 end()
 
 # 20 El motor conserva su contexto mientras la vista interna cambia de página.
-page('Cuidarme y reproductor compartido', 'Cuidarme aparece dentro de la sesión. Respirar, Reflexionar, Sonidos y Conectar tienen pestañas accesibles; solo una herramienta permanece visible.', 'Fuentes: espacio.html, espacio.js, audio-global.js, cuidarme-tabs.js y cuidarme-reproductor-validacion.json.')
+page('Chat y minirreproductor persistentes', 'Cuidarme permanece privado y organizado por pestañas. El chat y el minirreproductor acompañan la navegación sin perder conversación, borrador ni reproducción.', 'Fuentes: espacio.html, espacio.js, audio-global.js, chat-widget.js, audio/creditos.json y chat-audio-validacion.json.')
 dh=image('cuidarme-reproductor.png', M, 139, 525, 345)
-p('Vista autenticada con reproductor inferior compartido.',M,139+dh+8,525,8.4,MUTED)
+p('Vista autenticada con chat único y minirreproductor siempre visible.',M,139+dh+8,525,8.4,MUTED)
 x=M+548
-node(x,142,222,102,'Navegación persistente','espacio.html conserva AudioContext; cambia la vista del mismo origen sin reiniciar sus pistas.',LILAC)
-node(x,257,222,103,'Controles sincronizados','Pista, volumen, pausa y detener comparten estado entre Cuidarme y la barra inferior.',PAPER)
-node(x,374,222,108,'Ciclo de vida','Cambiar de sección conserva el sonido. Recargar, cerrar la pestaña o cerrar sesión lo detiene.',PAPER)
-note('Comprobación real', '360 y 1440 px, cinco secciones, mismo contexto y tiempo de audio creciente, Atrás, pausa, volumen, pista, detener y cierre de sesión. La música empieza únicamente por una acción del usuario.',top=493,height=43)
+node(x,142,222,102,'Chat que permanece','Mensajes, borrador, apertura y respuesta pendiente sobreviven a los cambios de sección.',LILAC)
+node(x,257,222,103,'Ocho sonidos MP3','Un elemento nativo compartido. Rangos HTTP 206 para móvil; controles y temporizador sincronizados.',PAPER)
+node(x,374,222,108,'Privacidad y ciclo de vida','Chat en memoria, sin almacenamiento persistente. Recargar, cerrar pestaña o sesión elimina chat y audio.',PAPER)
+note('Comprobación real', 'Chromium y WebKit móvil; 360 y 1440 px, cinco secciones, conversación real con Groq, ocho MP3 decodificados, repetición, Atrás, pausa y salida de sesión. Falta comprobar el altavoz de un teléfono físico.',top=493,height=43)
 end()
 
 assert PAGE == 20

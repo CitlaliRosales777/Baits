@@ -27,3 +27,5 @@ La edición actual incluye las cinco secciones del panel, controles del túnel y
 Actualización del 2 de diciembre de 2026: dominio fijo https://moodsito.lvltechmx.com, HTTPS directo y botones Activar/Pausar publicación. El túnel temporal está deshabilitado; el dominio se mantiene al reactivar.
 
 Página 20: Cuidarme por pestañas y reproductor compartido que conserva el contexto de audio al navegar; pruebas reales en local y HTTPS.
+
+Revisión de audio y chat: minirreproductor siempre visible, ocho MP3 nativos con rangos HTTP, conversación y borrador conservados entre secciones. Pruebas Chromium y WebKit móvil; el altavoz del teléfono físico queda por confirmar.

@@ -1,0 +1,35 @@
+{
+  "observedAtUtc": "2026-12-02T10:34:20.261400+00:00",
+  "status": "APROBADO",
+  "frontend": "d61a6e1",
+  "infra": "6810599",
+  "origins": [
+    "http://localhost:5500",
+    "https://moodsito.lvltechmx.com"
+  ],
+  "browsers": [
+    "Chromium",
+    "WebKit con emulación móvil"
+  ],
+  "widths": [
+    360,
+    1440
+  ],
+  "chatOpenMessagesDraftAndContextChoicePersist": true,
+  "pendingGroqReplySurvivesNavigation": true,
+  "fullConversationRetainedInSecondRequest": true,
+  "oneChatInParent": true,
+  "miniVisibleBeforePlayingAndAfterStop": true,
+  "eightMp3DecodedAndPlayed": true,
+  "sameNativeElementAcrossFivePages": true,
+  "repeatBeyondClipEnd": true,
+  "playFromCuidarmeTouch": true,
+  "backPauseVolumeStopAndSynchronizedControls": true,
+  "byteRangesAndMimeVerified": true,
+  "real401ClearsChatAndSound": true,
+  "reloadClearsMemory": true,
+  "mediaFailureAndRetry": true,
+  "logoutClearsChatAndSound": true,
+  "ownQaAccountRemoved": true,
+  "physicalPhoneSpeakerTested": false
+}

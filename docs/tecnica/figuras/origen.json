@@ -10,5 +10,6 @@
     "panel-publicacion.png",
     "cuidarme-reproductor.png"
   ],
-  "revisionCuidarme": "70c35ea"
+  "revisionCuidarme": "d61a6e1",
+  "cuidarme": "Captura HTTPS propia, chat con conversación sintética y minirreproductor nativo; cuenta retirada después de validar."
 }
