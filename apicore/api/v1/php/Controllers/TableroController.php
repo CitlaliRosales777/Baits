@@ -5,6 +5,7 @@ namespace Apicore\Controllers;
 
 use Apicore\Core\UnauthorizedError;
 use Apicore\Services\DatosTablero;
+use Apicore\Services\Bienestar;
 use ValueError;
 
 final class TableroController extends BaseController
@@ -57,5 +58,15 @@ final class TableroController extends BaseController
     public function guardarEmocion(string $id, array $datos): void
     {
         DatosTablero::guardarEmocion($this->usuario(), $this->clave($id), $datos);
+    }
+
+    public function favoritosBienestar(): array { return Bienestar::favoritos($this->usuario()); }
+    public function guardarFavoritoBienestar(string $id,array $datos): void { Bienestar::guardar($this->usuario(),$this->clave($id),$datos); }
+    public function eliminarFavoritoBienestar(string $id): void { Bienestar::eliminar($this->usuario(),$this->clave($id)); }
+    public function resumenSemanal(): array
+    {
+        $semana=$_GET['semana'] ?? null;
+        if ($semana !== null && !is_string($semana)) throw new ValueError('Semana inválida');
+        return Bienestar::resumen($this->usuario(),$semana);
     }
 }
