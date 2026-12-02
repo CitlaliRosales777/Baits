@@ -22,5 +22,8 @@
   "LogoutStopsPlayback": true,
   "PrivateResourcesAndChat": true,
   "NoHorizontalOverflow": true,
-  "ReloadContinuesAudio": false
+  "ReloadContinuesAudio": false,
+  "EightPublicPagesWithoutPrivateLinks": true,
+  "InvalidRouteDefaultsSafely": true,
+  "OwnQaAccountRemoved": true
 }

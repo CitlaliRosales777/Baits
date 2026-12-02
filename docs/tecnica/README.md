@@ -1,6 +1,6 @@
 # Documentación técnica visual
 
-El PDF se entrega en A4 horizontal con 19 páginas, diagramas vectoriales, modelo de
+El PDF se entrega en A4 horizontal con 20 páginas, diagramas vectoriales, modelo de
 datos, contratos, flujos de interfaz, recuperación y límites de operación. Sus
 capturas utilizan una cuenta sintética identificada y recursos originales del proyecto.
 No contiene archivos de configuración privados, claves ni volcados.
@@ -25,3 +25,5 @@ de los JSON públicos del repositorio; se distingue de pruebas nuevas de interfa
 La edición actual incluye las cinco secciones del panel, controles del túnel y servicios del VPS, correo de recuperación, cartas 6/6/6 con matices múltiples y la interfaz publicada. Las páginas 17 a 19 explican los controles y su alcance. La captura del panel es una lectura real; las pruebas de desactivación y reinicio son simuladas para conservar la publicación.
 
 Actualización del 2 de diciembre de 2026: dominio fijo https://moodsito.lvltechmx.com, HTTPS directo y botones Activar/Pausar publicación. El túnel temporal está deshabilitado; el dominio se mantiene al reactivar.
+
+Página 20: Cuidarme por pestañas y reproductor compartido que conserva el contexto de audio al navegar; pruebas reales en local y HTTPS.

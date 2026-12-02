@@ -117,7 +117,7 @@ def page(title, intro, source=''):
     p(intro, M, 88, CW, 10.5, MUTED, limit=34)
     C.setStrokeColor(BORDER); C.setLineWidth(.5); C.line(M, 37, W-M, 37)
     p('Moodsitto  |  Arquitectura e implementación', M, H-28, 470, 8, MUTED)
-    p(f'{PAGE:02d} / 19', W-90, H-28, 55, 8.5, MUTED)
+    p(f'{PAGE:02d} / 20', W-90, H-28, 55, 8.5, MUTED)
     if source:
         p(source, M, H-52, CW, 7.6, MUTED, limit=20)
     C.bookmarkPage(f'pagina-{PAGE}')
@@ -444,6 +444,17 @@ node(x,368,272,114,'Recuperación por correo','VPS y SMTP autenticado de Google.
 note('Secretos y evidencia', 'El documento y el panel no incluyen claves Groq, contraseñas SMTP, tokens de recuperación ni credenciales de bases. La prueba de correo real y el ensayo del panel son evidencias separadas.',top=493,height=43)
 end()
 
-assert PAGE == 19
+# 20 El motor conserva su contexto mientras la vista interna cambia de página.
+page('Cuidarme y reproductor compartido', 'Cuidarme aparece dentro de la sesión. Respirar, Reflexionar, Sonidos y Conectar tienen pestañas accesibles; solo una herramienta permanece visible.', 'Fuentes: espacio.html, espacio.js, audio-global.js, cuidarme-tabs.js y cuidarme-reproductor-validacion.json.')
+dh=image('cuidarme-reproductor.png', M, 139, 525, 345)
+p('Vista autenticada con reproductor inferior compartido.',M,139+dh+8,525,8.4,MUTED)
+x=M+548
+node(x,142,222,102,'Navegación persistente','espacio.html conserva AudioContext; cambia la vista del mismo origen sin reiniciar sus pistas.',LILAC)
+node(x,257,222,103,'Controles sincronizados','Pista, volumen, pausa y detener comparten estado entre Cuidarme y la barra inferior.',PAPER)
+node(x,374,222,108,'Ciclo de vida','Cambiar de sección conserva el sonido. Recargar, cerrar la pestaña o cerrar sesión lo detiene.',PAPER)
+note('Comprobación real', '360 y 1440 px, cinco secciones, mismo contexto y tiempo de audio creciente, Atrás, pausa, volumen, pista, detener y cierre de sesión. La música empieza únicamente por una acción del usuario.',top=493,height=43)
+end()
+
+assert PAGE == 20
 C.save()
 print(json.dumps({'pdf': str(OUT), 'paginas': PAGE, 'formato': 'A4 horizontal', 'referencias': REFS}, ensure_ascii=False))
