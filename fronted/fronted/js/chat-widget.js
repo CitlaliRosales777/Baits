@@ -1,6 +1,8 @@
 /* Chat flotante compartido: conversación como contenido principal, sin secretos en cliente. */
 (() => {
     'use strict';
+    // La burbuja acompaña el espacio personal; no se presenta a visitantes sin sesión.
+    if (typeof sesion === 'undefined' || !sesion.token()) return;
     if (document.getElementById('chat-flotante')) return;
     const contenedor=document.createElement('aside');
     contenedor.className='chat-flotante';contenedor.id='chat-flotante';

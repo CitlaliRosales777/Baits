@@ -1,6 +1,7 @@
 /* formularios y sesion de moodsitto */
 const paginaActual = window.location.pathname.split("/").pop() || "index.html";
-const paginasPrivadas = ["dashboard.html", "agenda.html", "perfil.html", "trackingmazz0o.html"];
+// Cuidarme pertenece al mismo espacio autenticado que emociones, agenda y perfil.
+const paginasPrivadas = ["dashboard.html", "agenda.html", "perfil.html", "trackingmazz0o.html", "bienestar.html"];
 
 /* muestra mensajes en los formularios */
 function mostrarMensaje(elemento, texto, esError = false) {

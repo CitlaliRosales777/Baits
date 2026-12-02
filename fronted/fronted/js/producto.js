@@ -2,7 +2,7 @@
 (() => {
     'use strict';
     const pagina = location.pathname.split('/').pop();
-    const privada = ['dashboard.html', 'agenda.html', 'trackingmazz0o.html', 'perfil.html'].includes(pagina) || (pagina === 'bienestar.html' && Boolean(sesion.token()));
+    const privada = ['dashboard.html', 'agenda.html', 'trackingmazz0o.html', 'perfil.html', 'bienestar.html'].includes(pagina);
     const header = document.querySelector('.encabezado');
     const movimientoReducido = localStorage.getItem('moodsitto_movimiento') === 'reducido';
     document.documentElement.classList.toggle('movimiento-reducido', movimientoReducido);
@@ -18,14 +18,6 @@
     addEventListener('offline', actualizarRed);
     actualizarRed();
 
-    if (pagina === 'bienestar.html' && !privada) {
-        // Las herramientas de autocuidado también están disponibles sin crear una cuenta.
-        const menu=header.querySelector('nav');
-        menu.className='nav-publica';
-        menu.replaceChildren(...[['index.html','Inicio'],['login.html','Iniciar sesión'],['registro.html','Crear cuenta']].map(([href,texto])=>{
-            const enlace=document.createElement('a');enlace.href=href;enlace.textContent=texto;return enlace;
-        }));
-    }
     if (privada) {
         document.body.classList.add('app-shell');
         const menu = header.querySelector('.menu-principal');
