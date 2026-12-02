@@ -1,5 +1,5 @@
 {
-  "ObservedAtUtc": "2026-12-02T00:22:16.470124+00:00",
+  "ObservedAtUtc": "2026-12-02T00:28:02.451711+00:00",
   "Implementation": "IMPLEMENTADO_Y_PROBADO_EN_ENTORNO_AISLADO",
   "ProductionDelivery": "DESHABILITADO",
   "Provider": "SMTP2GO Free",
@@ -68,16 +68,23 @@
     "StartupReadOnlyFixPersisted": false
   },
   "HpRunners": {
-    "MainPidsBeforeAndAfter": [
+    "MainPidsBeforeExternalRestart": [
       4489,
       4490
     ],
-    "RestartsBeforeAndAfter": [
+    "MainPidsAfterExternalRestart": [
+      4694,
+      4695
+    ],
+    "CurrentUnitNRestarts": [
       0,
       0
     ],
+    "CurrentActiveEnterLocal": "2026-12-01T16:21:46-08:00",
     "Active": true,
-    "StoppedByThisWork": false
+    "StoppedByThisWork": false,
+    "ExternalHostRestartObserved": true,
+    "MariaDbRestartLocal": "2026-12-01T16:20:48-08:00"
   },
   "Pending": [
     "Acceso administrativo al escritor y migración replicada",
