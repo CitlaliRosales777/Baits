@@ -64,6 +64,8 @@ def config_text(original, host, cooperative):
     monitor['cooperative_monitoring_locks']='majority_of_all' if cooperative else 'none'
     monitor['auto_failover']='true' if cooperative else 'false'
     monitor['auto_rejoin']='true' if cooperative else 'false'
+    # Sigue al primario observado: no fija read_only=0 en un equipo que mañana puede ser réplica.
+    monitor['enforce_writable_master']='true'
     monitor['monitor_interval']='2500ms'
     import io
     output=io.StringIO(); config.write(output,space_around_delimiters=False)

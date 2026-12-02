@@ -1,10 +1,10 @@
 {
-  "ObservedAtUtc": "2026-12-02T00:28:02.451711+00:00",
-  "Implementation": "IMPLEMENTADO_Y_PROBADO_EN_ENTORNO_AISLADO",
+  "ObservedAtUtc": "2026-12-02T04:26:30.617929+00:00",
+  "Implementation": "IMPLEMENTADO_Y_PROBADO_EN_INFRAESTRUCTURA_REAL",
   "ProductionDelivery": "DESHABILITADO",
   "Provider": "SMTP2GO Free",
   "ProviderAccountVerified": false,
-  "ProductionSchemaApplied": false,
+  "ProductionSchemaApplied": true,
   "PublicHttpsResetUrlConfigured": false,
   "RealInboxDeliveryTested": false,
   "NoInventedRecipients": true,
@@ -62,36 +62,30 @@
     "Writer": "HP",
     "WriterServerId": 2,
     "ReadOnly": false,
-    "Gtid": "0-2-284",
+    "Gtid": "0-2-307",
     "VpsReplicaLagSeconds": 0,
     "WindowsSshAvailable": false,
-    "StartupReadOnlyFixPersisted": false
+    "StartupReadOnlyFixPersisted": true
   },
   "HpRunners": {
-    "MainPidsBeforeExternalRestart": [
-      4489,
-      4490
-    ],
-    "MainPidsAfterExternalRestart": [
+    "MainPidsBeforeAndAfter": [
       4694,
       4695
     ],
-    "CurrentUnitNRestarts": [
+    "ActiveEnterLocalBeforeAndAfter": "2026-12-01T16:21:46-08:00",
+    "RestartsBeforeAndAfter": [
       0,
       0
     ],
-    "CurrentActiveEnterLocal": "2026-12-01T16:21:46-08:00",
     "Active": true,
     "StoppedByThisWork": false,
-    "ExternalHostRestartObserved": true,
-    "MariaDbRestartLocal": "2026-12-01T16:20:48-08:00"
+    "HostRestartedDuringThisClosure": false
   },
   "Pending": [
-    "Acceso administrativo al escritor y migración replicada",
-    "Correo real verificado y credenciales SMTP privadas",
-    "Página y API publicadas con HTTPS",
-    "Prueba real de recepción",
-    "Corrección persistente del rol de arranque del escritor HP"
+    "Verificar un remitente real en SMTP2GO",
+    "Configurar credenciales SMTP privadas y URL pública HTTPS",
+    "Probar la recepción real del correo"
   ],
-  "SecretsPrintedInReport": false
+  "SecretsPrintedInReport": false,
+  "ProductionDatabaseEvidence": "mariadb-recuperacion-final.json"
 }

@@ -1,6 +1,6 @@
 # Recuperación de contraseña mediante VPS y SMTP2GO
 
-El flujo está implementado y probado en MariaDB desechable. **El envío real sigue deshabilitado:** falta aplicar la migración con acceso administrativo al escritor, verificar un remitente real en SMTP2GO y publicar las páginas bajo HTTPS. No se ha probado entrega en una bandeja real ni se han enviado correos a destinatarios inventados.
+El flujo está implementado y probado tanto en MariaDB desechable como en la infraestructura real con una cuenta sintética. La migración está aplicada en el HP escritor y replicada en el VPS; el trabajador conecta con permisos restringidos. **El envío real sigue deshabilitado:** falta verificar un remitente real en SMTP2GO, configurar sus credenciales privadas y publicar las páginas bajo HTTPS. No se ha probado entrega en una bandeja real ni se han enviado correos a destinatarios inventados.
 
 ```mermaid
 sequenceDiagram
@@ -35,13 +35,14 @@ sequenceDiagram
 
 ## Activación pendiente
 
-1. Recuperar acceso administrativo al escritor MariaDB. En la revisión del 1 de diciembre el HP era el escritor; el acceso SSH `fredy` no tiene sudo para migraciones. El Windows fijo no respondía por SSH. La cuenta `apicore_app` permite DML, no DDL.
-   Durante la revisión el HP había reiniciado y arrancado en solo lectura. Se restauró `read_only=0` únicamente tras comprobar que HP y VPS tenían el mismo GTID, que el VPS seguía al HP y que no había otro escritor accesible. No se modificó la configuración de arranque: su corrección permanente también necesita revisión administrativa. A las 16:20 se observó un nuevo reinicio externo del HP y se repitió esa comprobación antes de restaurar la escritura. Los runners regresaron activos a las 16:21:46 (PID 4694/4695). Este trabajo no ejecutó reinicios del equipo ni detuvo runners.
-2. Ejecutar el DDL privado preparado en ese escritor y comprobar su replicación. Las cuentas del trabajador solo leen las columnas necesarias de `users`, leen/actualizan la cola y limpian límites/tokens vencidos. No pueden cambiar contraseñas.
-3. Crear la cuenta gratuita de [SMTP2GO](https://www.smtp2go.com/pricing/). En **Sending → Verified Senders**, verificar un dominio o un correo real controlado por el responsable. Crear credenciales SMTP en el proveedor. No usar el contacto `.example` de demostración.
-4. Publicar ambas páginas y la API bajo HTTPS. La URL configurada debe terminar en `/restablecer.html`, sin query, fragmento ni credenciales. El sitio público debe dirigir sus peticiones `/api` a esta API PHP; no basta con publicar archivos estáticos.
-5. Desde la laptop, ejecutar `correo/configurar-smtp.ps1 -Sender CORREO_REAL -ResetUrl URL_HTTPS_COMPLETA -SmtpUser USUARIO_SMTP`. La contraseña se solicita oculta. No pasarla en argumentos ni por chat. El script valida HTTPS y MariaDB, autentica con STARTTLS y envía una prueba únicamente al propio remitente. Activa la API al final, si el proveedor acepta el correo.
-6. Verificar la llegada del mensaje y recuperar una cuenta propia de prueba. Confirmar rechazo de contraseña antigua y sesiones anteriores. Revisar también spam y reputación del remitente.
+La migración se aplicó administrativamente en el escritor observado (HP, `server_id=2`) con binlog habilitado. Se comprobó su réplica en VPS, GTID final `0-2-307`. La prueba funcional creó y eliminó únicamente su cuenta sintética; antes y después permanecieron 22 usuarios y una sesión previa.
+
+Ambos monitores MaxScale conservan `enforce_writable_master=true`. Se restaura la escritura del primario observado, sin fijar el HP como escritor permanente si mañana pasa a ser réplica. La configuración se validó antes de reiniciar los proxies de uno en uno; MariaDB y los runners no se reiniciaron. Se indujo `read_only=1` en el primario y se observó su recuperación automática. No se realizó un reinicio físico del HP. Evidencia: `docs/pruebas/mariadb-recuperacion-final.json`.
+
+1. Crear la cuenta gratuita de [SMTP2GO](https://www.smtp2go.com/pricing/). En **Sending → Verified Senders**, verificar un dominio o un correo real controlado por el responsable. Crear credenciales SMTP en el proveedor. No usar el contacto `.example` de demostración.
+2. Publicar ambas páginas y la API bajo HTTPS. La URL configurada debe terminar en `/restablecer.html`, sin query, fragmento ni credenciales. El sitio público debe dirigir sus peticiones `/api` a esta API PHP; no basta con publicar archivos estáticos.
+3. Desde la laptop, ejecutar `correo/configurar-smtp.ps1 -Sender CORREO_REAL -ResetUrl URL_HTTPS_COMPLETA -SmtpUser USUARIO_SMTP`. La contraseña se solicita oculta. No pasarla en argumentos ni por chat. El script valida HTTPS y MariaDB, autentica con STARTTLS y envía una prueba únicamente al propio remitente. Activa la API al final, si el proveedor acepta el correo.
+4. Verificar la llegada del mensaje y recuperar una cuenta propia de prueba. Confirmar rechazo de contraseña antigua y sesiones anteriores. Revisar también spam y reputación del remitente.
 
 SMTP2GO gratuito permite 1.000 correos/mes, 200/día y 25/hora si no hay dominio verificado. La aplicación limita solicitudes a 20/hora y 28/día globales, 3/hora por correo y 20/hora por IP. Son ventanas fijas UTC: los límites del proveedor siguen prevaleciendo. Un consumo de presupuesto produce la misma respuesta genérica que una cuenta desconocida. No se revelan cuotas de cuentas individuales.
 
@@ -62,9 +63,17 @@ El servicio consume como máximo 96 MiB y 10 % de una CPU; no modifica ni reinic
 ## Pruebas realizadas
 
 - Suite PHP: 91 pruebas y 856 aserciones.
+- Infraestructura real: cola cifrada, contraseña cambiada, contraseña y sesión anteriores rechazadas, enlace de un solo uso y eliminación de la cuenta sintética. La cuenta del trabajador no puede leer ni modificar contraseñas.
+- Ambos proxies admiten escritura/lectura/rollback; el monitor corrige automáticamente `read_only=1` en el primario. Mismos PID y horas de inicio de los runners antes y después.
 - MariaDB 11.8.6 desechable: cuenta inexistente, hash persistido, expiración, uso único, límites, revocación de sesiones, cambio de correo/contraseña y rollback con fallo SQL inyectado.
 - Dos procesos PHP concurrentes: exactamente uno consume el enlace; el otro recibe rechazo de enlace inválido. Se corrigió el error 1020 causado por un snapshot anterior al bloqueo.
 - Trabajador con cuenta SQL restringida: descifrado interoperable PHP/Python, fallo SMTP simulado, reintento, borrado de payload, privacidad de logs y orden STARTTLS → login → envío. No es una prueba de entrega pública.
 - Navegador real, 360/1440: enlace desde login, solicitud, cambio, mostrar/ocultar, token retirado, formulario completado, enlace ausente y fallo 503 sin perder el correo escrito. Contraseña anterior y sesión anterior rechazadas en HTTP.
 
 Los scripts `tests/integration/password-reset.php`, `consume-reset.php` y `correo/test_worker.py` dependen de una instancia desechable enlazada exclusivamente a `127.0.0.1:13368`; nunca deben apuntarse a producción.
+
+## Repetir las comprobaciones operativas
+
+`habilitar-escritor.py` recibe por stdin las credenciales privadas de `apicoreMaria` y la lista de endpoints. Valida la configuración, conserva copias privadas de reversión y actualiza los proxies de uno en uno; no reinicia motores. No publica la API administrativa de MaxScale.
+
+`probar-recuperacion-real.py` requiere que SMTP siga deshabilitado. Recibe las credenciales SQL por stdin, crea una cuenta con correo reservado `.invalid`, utiliza `solicitar-prueba.php` para emitir una solicitud cifrada y verifica el cambio mediante la API real. En su `finally` elimina exclusivamente esa cuenta y sus registros. No imprime tokens ni contraseñas. Este ensayo administrativo no prueba entrega de correo y no debe ejecutarse cuando SMTP ya esté activado.

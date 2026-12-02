@@ -1,0 +1,143 @@
+{
+  "ObservedAtUtc": "2026-12-02T04:26:30.617929+00:00",
+  "Status": "APROBADO",
+  "SchemaApplied": true,
+  "AppliedOnWriterServerId": 2,
+  "NewTables": [
+    "password_resets",
+    "password_reset_outbox",
+    "password_reset_limits"
+  ],
+  "ReplicatedOnVps": true,
+  "FinalGtidOnHpAndVps": "0-2-307",
+  "BeforeAndAfter": {
+    "Users": [
+      22,
+      22
+    ],
+    "ExistingSessions": [
+      1,
+      1
+    ],
+    "FinalOutboxRows": 0,
+    "FinalResetRows": 0
+  },
+  "RestrictedWorker": {
+    "Connects": true,
+    "PasswordReadDenied": true,
+    "PasswordUpdateDenied": true,
+    "SmtpDeliveryEnabled": false,
+    "EmptyQueuePollPassed": true
+  },
+  "ReadOnlyRecovery": {
+    "ForcedReadOnlyObserved": true,
+    "AutomaticWritableRecoveryObserved": true,
+    "RecoveryPoll": 10,
+    "PollSleepSeconds": 0.5,
+    "MonitorsEnforceWritableMaster": true,
+    "StaticWritableHostConfigurationAdded": false,
+    "MariaDbRestarted": false,
+    "HostRestarted": false
+  },
+  "ProxyDeployment": {
+    "ObservedAtUtc": "2026-12-02T04:20:33.003445+00:00",
+    "Status": "APROBADO",
+    "Proxies": [
+      {
+        "Host": "root@100.94.145.63",
+        "EnforceWritableMaster": true,
+        "ConfigValidated": true,
+        "WriteReadRollback": {
+          "Status": "APROBADO",
+          "Writer": {
+            "server_id": 2,
+            "read_only": 0
+          },
+          "WriteReadRollback": true,
+          "Milliseconds": 2141
+        },
+        "AdministrationApiEnabled": false
+      },
+      {
+        "Host": "fredy@100.112.196.81",
+        "EnforceWritableMaster": true,
+        "ConfigValidated": true,
+        "WriteReadRollback": {
+          "Status": "APROBADO",
+          "Writer": {
+            "server_id": 2,
+            "read_only": 0
+          },
+          "WriteReadRollback": true,
+          "Milliseconds": 45
+        },
+        "AdministrationApiEnabled": false
+      }
+    ],
+    "HpBefore": {
+      "Runners": [
+        "active",
+        "active"
+      ],
+      "AvailableKiB": 1148876,
+      "RunnerProcesses": [
+        {
+          "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
+          "ActiveEnterTimestamp": "Wed 2026-12-02 00:21:46 UTC",
+          "MainPID": "4694",
+          "NRestarts": "0"
+        },
+        {
+          "Unit": "actions.runner.tec-2022-transportesjulian.ubuntu-hp-transportesjulian.service",
+          "ActiveEnterTimestamp": "Wed 2026-12-02 00:21:46 UTC",
+          "MainPID": "4695",
+          "NRestarts": "0"
+        }
+      ]
+    },
+    "HpAfter": {
+      "Runners": [
+        "active",
+        "active"
+      ],
+      "AvailableKiB": 1140344,
+      "RunnerProcesses": [
+        {
+          "Unit": "actions.runner.tec-2022-municipalos.ubuntu-hp-municipalos.service",
+          "ActiveEnterTimestamp": "Wed 2026-12-02 00:21:46 UTC",
+          "MainPID": "4694",
+          "NRestarts": "0"
+        },
+        {
+          "Unit": "actions.runner.tec-2022-transportesjulian.ubuntu-hp-transportesjulian.service",
+          "ActiveEnterTimestamp": "Wed 2026-12-02 00:21:46 UTC",
+          "MainPID": "4695",
+          "NRestarts": "0"
+        }
+      ]
+    },
+    "DataEnginesRestarted": false,
+    "RunnersRestarted": false
+  },
+  "RealFlowTest": {
+    "ObservedAtUtc": "2026-12-02T04:23:34.893097+00:00",
+    "Status": "APROBADO",
+    "Environment": "Infraestructura real; solo cuenta sintética propia",
+    "EncryptedQueueVerified": true,
+    "PasswordChanged": true,
+    "OldPasswordRejected": true,
+    "NewPasswordAccepted": true,
+    "OldSessionRejected": true,
+    "TokenReuseRejected": true,
+    "RealSmtpDeliveryAttempted": false,
+    "OwnSyntheticAccountRemoved": true
+  },
+  "ApiHealth": 200,
+  "RealSmtpDeliveryAttempted": false,
+  "StillPending": [
+    "Verificar un remitente real en SMTP2GO",
+    "Configurar credenciales SMTP privadas y URL pública HTTPS",
+    "Probar la recepción real del correo"
+  ],
+  "SharedQueueKeyMatchesApiAndVps": true
+}
