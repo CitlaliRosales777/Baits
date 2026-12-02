@@ -61,6 +61,12 @@ final class TableroController extends BaseController
     }
 
     public function favoritosBienestar(): array { return Bienestar::favoritos($this->usuario()); }
+    public function tratamiento(): array { return ['tratamiento'=>Bienestar::tratamiento($this->usuario())]; }
+    public function guardarTratamiento(array $datos): void
+    {
+        if (array_keys($datos)!==['tratamiento']) throw new ValueError('Incluye únicamente la forma de trato');
+        Bienestar::guardarTratamiento($this->usuario(),Bienestar::validarTratamiento($datos['tratamiento']));
+    }
     public function guardarFavoritoBienestar(string $id,array $datos): void { Bienestar::guardar($this->usuario(),$this->clave($id),$datos); }
     public function eliminarFavoritoBienestar(string $id): void { Bienestar::eliminar($this->usuario(),$this->clave($id)); }
     public function resumenSemanal(): array

@@ -18,6 +18,7 @@ use ValueError;
 final class Bienestar
 {
     private const FAVORITOS = 'moodsitto.bienestar_favoritos';
+    private const PREFERENCIAS = 'moodsitto.bienestar_preferencias';
     private const PISTAS = ['musica','lluvia','mar','bosque','rio','fogata','noche','viento'];
 
     private static function mongo(): Manager
@@ -25,6 +26,31 @@ final class Bienestar
         $uri = getenv('MOODSITTO_MONGO_URI');
         if (!extension_loaded('mongodb') || !$uri) throw new ServiceUnavailableError('MongoDB no está disponible');
         return new Manager($uri, ['serverSelectionTimeoutMS'=>4000, 'connectTimeoutMS'=>3000]);
+    }
+
+    /** Solo guarda una preferencia gramatical elegida; no infiere sexo ni almacena perfil adicional. */
+    public static function validarTratamiento(mixed $valor): string
+    {
+        if (!is_string($valor) || !in_array($valor,['sin_preferencia','femenino','masculino','neutro'],true)) throw new ValueError('Forma de trato inválida');
+        return $valor;
+    }
+
+    public static function tratamiento(int $usuario): string
+    {
+        try {
+            $cursor=self::mongo()->executeQuery(self::PREFERENCIAS,new Query(['_id'=>$usuario],['projection'=>['_id'=>0,'tratamiento'=>1],'limit'=>1]));
+            $cursor->setTypeMap(['root'=>'array','document'=>'array','array'=>'array']);$filas=$cursor->toArray();
+            return self::validarTratamiento($filas[0]['tratamiento'] ?? 'sin_preferencia');
+        } catch (MongoError) { throw new ServiceUnavailableError('No se pudo consultar tu forma de trato'); }
+    }
+
+    public static function guardarTratamiento(int $usuario,string $tratamiento): void
+    {
+        $tratamiento=self::validarTratamiento($tratamiento);
+        try {
+            $bulk=new BulkWrite();$bulk->update(['_id'=>$usuario],['$set'=>['tratamiento'=>$tratamiento]],['upsert'=>true]);
+            self::mongo()->executeBulkWrite(self::PREFERENCIAS,$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
+        } catch (MongoError) { throw new ServiceUnavailableError('No se confirmó la forma de trato'); }
     }
 
     public static function validarFavorito(array $dato): array

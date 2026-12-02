@@ -12,6 +12,12 @@ final class TableroRouter
     public static function register(Router $router): void
     {
         // Estas rutas pasan por la autenticación de APIcore antes de leer o guardar datos.
+        $router->addRoute('GET','/tablero/bienestar/tratamiento',TableroController::class,
+            static fn(TableroController $c): Response=>new Response(200,['data'=>$c->tratamiento()],['Cache-Control'=>'no-store']));
+        $router->addRoute('PUT','/tablero/bienestar/tratamiento',TableroController::class,
+            static function(TableroController $c,array $params,string $body): Response {
+                $c->guardarTratamiento(Router::jsonObject($body));return new Response(200,['status'=>'ok']);
+            });
         $router->addRoute('GET', '/tablero/resumen-semanal', TableroController::class,
             static fn(TableroController $c): Response=>new Response(200,['data'=>$c->resumenSemanal()],['Cache-Control'=>'no-store']));
         $router->addRoute('GET', '/tablero/bienestar/favoritos', TableroController::class,

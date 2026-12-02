@@ -11,7 +11,7 @@ use ValueError;
 /** Puente servidor/Groq: no recibe secretos, modelos ni instrucciones del cliente. */
 final class GroqChat
 {
-    public const CONSENT = 'moodsitto-groq-contexto-v2';
+    public const CONSENT = 'moodsitto-groq-contexto-v3';
 
     /** UTF-8 acotado sin exigir extensiones adicionales para validar un mensaje. */
     private static function length(string $value): int

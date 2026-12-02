@@ -18,7 +18,7 @@ final class ContextoChat
     }
 
     /** Los proveedores inyectables permiten verificar aislamiento sin una base de datos real. */
-    public static function cargar(int $usuario, ?callable $emociones = null, ?callable $agenda = null): array
+    public static function cargar(int $usuario, ?callable $emociones = null, ?callable $agenda = null, ?callable $tratamiento = null): array
     {
         if ($usuario < 1) throw new UnauthorizedError();
         $contexto = ['fecha_local' => (new \DateTimeImmutable('now', new \DateTimeZone(Settings::instance()->APP_TIMEZONE)))->format(DATE_ATOM),
@@ -36,6 +36,11 @@ final class ContextoChat
             }
         }
         $contexto['limites'] = 'Hasta 20 registros emocionales y 50 recordatorios; las notas largas se resumen por tamaño. No representa todo el historial.';
+        try {
+            // Se incluye solo el enum que eligió esta cuenta y únicamente con contexto personal consentido.
+            $valor=($tratamiento ?? [Bienestar::class,'tratamiento'])($usuario);
+            $contexto['forma_trato']=Bienestar::validarTratamiento($valor);
+        } catch (ServiceUnavailableError) { $contexto['forma_trato']='sin_preferencia'; }
         return $contexto;
     }
 
