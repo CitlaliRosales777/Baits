@@ -56,6 +56,9 @@
             document.title = doc.title;
             loading.hidden = true;
             frame.removeAttribute('aria-busy');
+            loading.classList.remove('carga-inicial');
+            // Da aire al footer sin reservar una franja fuera de la página.
+            const estilo=doc.createElement('style');estilo.textContent='body.app-shell{padding-bottom:calc(10.5rem + env(safe-area-inset-bottom,0px))}@media(min-width:64rem){body.app-shell{padding-bottom:6rem}}';doc.head.append(estilo);
             // Los enlaces entre páginas usan el historial del marco, no destruyen su audio.
             doc.addEventListener('click', event => {
                 const link = event.target.closest('a[href]');
@@ -78,6 +81,14 @@
     addEventListener('popstate',()=>navegar(location.pathname+location.search+location.hash,false));
     const seleccion = document.getElementById('reproductor-pista');
     audio.tracks.forEach(track=>seleccion.add(new Option(track.name,track.id)));
+    const mezclaOption=new Option('Mi mezcla','mezcla');mezclaOption.disabled=true;seleccion.add(mezclaOption);
+    document.getElementById('reproductor-mezclar').addEventListener('click',event=>{event.preventDefault();navegar('/bienestar.html#sonidos');});
+    const ampliar=document.getElementById('reproductor-ampliar');
+    ampliar.addEventListener('click',()=>{
+        const compacto=document.getElementById('reproductor-global').classList.toggle('mini-compacto');
+        document.body.classList.toggle('mini-ampliado',!compacto);ampliar.setAttribute('aria-expanded',String(!compacto));ampliar.setAttribute('aria-label',compacto?'Ampliar reproductor':'Contraer reproductor');
+        if(compacto){document.getElementById('reproductor-ajustes').hidden=true;document.getElementById('reproductor-opciones').setAttribute('aria-expanded','false');}
+    });
     const volumen = document.getElementById('reproductor-volumen');
     const duracion = document.getElementById('reproductor-duracion');
     const pausa = document.getElementById('reproductor-pausa');
@@ -95,7 +106,8 @@
     opciones.addEventListener('click',()=>{ajustes.hidden=!ajustes.hidden;opciones.setAttribute('aria-expanded',String(!ajustes.hidden));});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!ajustes.hidden){cerrarAjustes();opciones.focus();}});
     audio.subscribe(state => {
-        seleccion.value = state.track;
+        seleccion.value = state.layers.length>1?'mezcla':state.track;
+        mezclaOption.textContent='Mezcla · '+state.layers.length+' sonidos';
         volumen.value = state.volume;
         duracion.value=state.duration;
         document.getElementById('reproductor-volumen-valor').textContent=state.volume+' %';

@@ -1,0 +1,39 @@
+# Bienestar, mezclas y resumen semanal
+
+Implementación del 2 de diciembre de 2026. Todo pertenece al espacio autenticado de Moodsitto.
+
+## Recorridos de uso
+
+- **Inicio → Tu semana emocional:** siete días de lunes a domingo, registros y emociones anotadas. Anterior/Siguiente permite revisar semanas. Los días sin registros no representan una emoción ni una puntuación de salud.
+- **Cuidarme → Sonidos → Mezclar sonidos:** hasta tres pistas simultáneas y volumen independiente. Guardar favorito conserva nombre, mezcla, volumen general y duración en la cuenta. Mis favoritos permite escuchar o eliminar.
+- **Cuidarme → Respirar:** modo libre o guía visual; inhalación y exhalación de dos a ocho segundos, sin retención, con duración de uno, tres, cinco o diez minutos. Señal sonora opcional. Cambiar de herramienta o esconder la pestaña pausa el ejercicio.
+- **Cuidarme → Recorridos:** Concentrarme (cinco minutos) y Descansar (cuatro), con tres pasos originales, pausa, avance voluntario y salida. Completar ofrece registrar una emoción; nunca escribe en el diario automáticamente.
+
+## Audio y navegación
+
+El control flotante está contraído al abrir y puede ampliarse. La vista ocupa todo el alto del navegador: no se reserva una franja inferior. La navegación y el chat conservan su estado. El contenido deja margen de desplazamiento para acceder al footer y a los controles que queden detrás del reproductor.
+
+Cada pista usa un HTMLAudioElement. Cuando existe Web Audio, sus fuentes pasan por ganancias individuales y una ganancia maestra; se normaliza la suma de niveles para que añadir pistas no multiplique bruscamente el volumen. La llamada a resume y los play se ejecutan dentro del gesto de reproducción. Se conserva el respaldo nativo en navegadores sin AudioContext. Los MP3 se normalizaron con objetivo -18 LUFS y pico verdadero máximo -2 dBTP; los hashes de originales y derivados están en audio/creditos.json. Los archivos conservan la licencia de origen.
+
+Los controles de prueba directa de Sonidos permiten usar la reproducción nativa del dispositivo. La prueba se detiene al salir y al iniciar otra escucha. En iPhone también intervienen el volumen físico, la salida seleccionada y las políticas del navegador; las pruebas automatizadas no certifican el altavoz del teléfono.
+
+El indicador de carga aparece durante la autenticación real y hasta abrir la vista interior. Un error de acceso retira el indicador y devuelve el mensaje al formulario.
+
+## Contratos y persistencia
+
+| Contrato autenticado | Comportamiento |
+| --- | --- |
+| GET /tablero/bienestar/favoritos | Devuelve hasta 50 favoritos de la cuenta del token. |
+| PUT /tablero/bienestar/favoritos/{uuid} | Valida nombre (1–40), de una a tres pistas distintas de la lista cerrada, niveles 0–100, volumen general y duración permitida. Reintentar el mismo UUID actualiza ese favorito. |
+| DELETE /tablero/bienestar/favoritos/{uuid} | Borra únicamente la clave compuesta cuenta:UUID. |
+| GET /tablero/resumen-semanal?semana=YYYY-MM-DD | Semana cuyo inicio sea lunes, actual o hasta 104 semanas anteriores. Zona America/Tijuana; intervalo semiabierto de medianoche local a la siguiente. |
+
+MongoDB guarda favoritos en bienestar_favoritos. La migración aditiva 07-bienestar-favoritos.js aplica validador, índice por usuario/nombre y permisos mínimos al rol actual de APIcore, con confirmación de mayoría y sin reiniciar nodos. MariaDB continúa atendiendo cuentas y agenda.
+
+El resumen consulta las dos semanas completas directamente en el historial de MongoDB; no depende de las 100 entradas del listado del diario. Proyecta fecha y nombres de emociones, excluye notas y no envía datos al proveedor de IA. Respiración y recorridos conservan solo estado temporal de la pestaña; al recargar se reinician. El recorrido se pausa al abandonar su vista y permite retomarlo al volver dentro del marco. Los favoritos sobreviven al cierre de sesión porque pertenecen a la cuenta.
+
+## Validación
+
+Pruebas unitarias de esquema, duplicados, URLs externas, volúmenes y semana con cambio de horario (169 horas UTC). Integración real con dos cuentas sintéticas: CRUD, aislamiento de lectura/borrado, rechazo de datos inválidos, 105 registros semanales y límites de medianoche local. La cuenta vacía devuelve siete días con cero registros.
+
+Navegador: carga real del login, mezcla de tres MP3, señal posterior a ganancia y silencio al poner volumen cero en Chromium, respaldo nativo en WebKit de Windows, persistencia tras recargar, navegación, guía de respiración y dos recorridos. Los avances largos de los temporizadores se comprueban con reloj controlado; red, datos y audio utilizan servicios reales. Revisión a 360 y 1440 px. Evidencia final en cuatro-mejoras-validacion.json.

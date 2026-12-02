@@ -64,11 +64,17 @@ if (formularioLogin) {
         const identificador = formularioLogin.elements.namedItem("mail").value.trim();
         const contrasena = formularioLogin.elements.namedItem("passw").value;
 
+        // La carga acompaña la autenticación real; se retira si falla y continúa en el marco.
+        let carga=document.getElementById('carga-acceso');
+        if(!carga){carga=document.createElement('div');carga.id='carga-acceso';carga.className='carga-acceso';carga.setAttribute('role','status');carga.innerHTML='<span class="carga-giro" aria-hidden="true"></span><p>Preparando tu espacio…</p>';document.body.append(carga);}
+        carga.hidden=false;
+
         await conBotonOcupado(formularioLogin, "Ingresando…", async () => {
             try {
                 await iniciarSesion(identificador, contrasena);
                 window.location.assign(destinoTrasLogin());
             } catch (error) {
+                carga.hidden=true;
                 mostrarMensaje(mensaje, error.message, true);
             }
         });

@@ -8,8 +8,9 @@
     const volume=document.getElementById('audio-volumen');
     const duration=document.getElementById('audio-duracion');
     track.replaceChildren(...audio.tracks.map(item=>new Option(item.name,item.id)));
+    const mixture=new Option('Mi mezcla','mezcla');mixture.disabled=true;track.add(mixture);
     const unsubscribe=audio.subscribe(state=>{
-        track.value=state.track;volume.value=state.volume;duration.value=state.duration;
+        track.value=state.layers.length>1?'mezcla':state.track;volume.value=state.volume;duration.value=state.duration;
         document.getElementById('audio-volumen-valor').textContent=state.volume+' %';
         button.textContent=state.busy?'Cargando…':state.playing?'Pausar sonido':state.active?'Reanudar sonido':'Reproducir';
         button.disabled=state.busy;
@@ -27,4 +28,12 @@
     });
     // Se libera la suscripción de esta vista, conservando el contexto de audio del marco.
     addEventListener('pagehide',unsubscribe);
+    const direct=document.getElementById('audio-directo');
+    document.getElementById('audio-prueba').addEventListener('click',()=>{
+        audio.stop();direct.hidden=false;direct.volume=1;
+        direct.play().then(()=>document.getElementById('audio-prueba-estado').textContent='Prueba en reproducción. Usa los controles del dispositivo.').catch(()=>document.getElementById('audio-prueba-estado').textContent='Pulsa el botón de reproducción de los controles.');
+    });
+    // La prueba directa es temporal; nunca compite con la mezcla o con otra vista.
+    button.addEventListener('click',()=>direct.pause());
+    addEventListener('pagehide',()=>direct.pause());
 })();

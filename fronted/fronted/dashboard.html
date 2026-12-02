@@ -11,6 +11,7 @@
     <!-- Estilos de controles de acceso y documentos públicos. -->
     <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
     <link rel="stylesheet" href="css/producto.css?v=20261201-chatlogo-19">
+    <link rel="stylesheet" href="css/bienestar-plus.css?v=20261202-cuatro-2">
 </head>
 <body class="inicio-app">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -80,6 +81,8 @@
                 </div>
             </section>
         </div>
+        <!-- El resumen cuenta registros del usuario; los días vacíos no representan estados emocionales. -->
+        <section id="resumen-semanal" class="resumen-semanal" aria-labelledby="semana-titulo"><header class="semana-cabecera"><div><h2 id="semana-titulo">Tu semana emocional</h2><p id="semana-rango"></p></div><div class="inicio-acciones"><button type="button" id="semana-anterior" class="boton boton-secundario" disabled>Anterior</button><button type="button" id="semana-siguiente" class="boton boton-secundario" disabled>Siguiente</button></div></header><p id="semana-estado" role="status">Consultando tu semana…</p><button type="button" id="semana-reintentar" class="boton boton-secundario" hidden>Reintentar resumen</button><div id="semana-contenido" hidden><p id="semana-texto"></p><ol id="semana-dias" class="semana-dias" aria-label="Cantidad de registros por día"></ol><ul id="semana-emociones" class="semana-emociones" aria-label="Emociones anotadas"></ul><p class="mensaje-producto">Cada grupo puede incluir varias emociones. Este resumen describe tus anotaciones, sin calificar tu bienestar. Fechas de Tijuana.</p><a href="trackingmazz0o.html#historial">Explorar mi historial</a></div></section>
     </main>
 
 
@@ -96,9 +99,10 @@
     <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
 </footer>
     <script src="js/api.js?v=20261202-sesion-global-1"></script>
-    <script src="js/auth.js?v=20261201-producto-11"></script>
+    <script src="js/auth.js?v=20261202-carga-1"></script>
     <script src="js/producto.js?v=20261201-producto-11"></script>
     <script src="js/main.js?v=20261201-producto-11"></script>
+    <script src="js/resumen-semanal.js?v=20261202-cuatro-2"></script>
     <script src="js/chat-widget.js?v=20261202-persistente-2"></script>
     <script src="js/decoracion.js?v=20261201-producto-11"></script>
 </body>
