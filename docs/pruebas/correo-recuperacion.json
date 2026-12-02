@@ -1,12 +1,12 @@
 {
-  "ObservedAtUtc": "2026-12-02T04:26:30.617929+00:00",
+  "ObservedAtUtc": "2026-12-02T05:22:08.781449+00:00",
   "Implementation": "IMPLEMENTADO_Y_PROBADO_EN_INFRAESTRUCTURA_REAL",
-  "ProductionDelivery": "DESHABILITADO",
-  "Provider": "SMTP2GO Free",
-  "ProviderAccountVerified": false,
+  "ProductionDelivery": "ACTIVADA_PARA_EXPOSICION_TEMPORAL",
+  "Provider": "Google SMTP autenticado",
+  "ProviderAccountVerified": true,
   "ProductionSchemaApplied": true,
-  "PublicHttpsResetUrlConfigured": false,
-  "RealInboxDeliveryTested": false,
+  "PublicHttpsResetUrlConfigured": true,
+  "RealInboxDeliveryTested": true,
   "NoInventedRecipients": true,
   "ApiUnitTests": {
     "Tests": 91,
@@ -82,10 +82,12 @@
     "HostRestartedDuringThisClosure": false
   },
   "Pending": [
-    "Verificar un remitente real en SMTP2GO",
-    "Configurar credenciales SMTP privadas y URL pública HTTPS",
-    "Probar la recepción real del correo"
+    "Sustituir la contraseña de aplicación expuesta por una introducida de forma privada",
+    "Mantener VPS y nodos necesarios encendidos durante la exposición",
+    "Retirar publicación y revocar la clave al terminar"
   ],
   "SecretsPrintedInReport": false,
-  "ProductionDatabaseEvidence": "mariadb-recuperacion-final.json"
+  "ProductionDatabaseEvidence": "mariadb-recuperacion-final.json",
+  "InboxTestScope": "Primer correo SMTP confirmado por el operador; enlace público de cuenta sintética probado en navegador",
+  "PublicDeliveryEvidence": "publicacion-academica.json"
 }

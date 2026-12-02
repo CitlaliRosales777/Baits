@@ -1,6 +1,6 @@
 # Recuperación de contraseña mediante VPS y SMTP2GO
 
-El flujo está implementado y probado tanto en MariaDB desechable como en la infraestructura real con una cuenta sintética. La migración está aplicada en el HP escritor y replicada en el VPS; el trabajador conecta con permisos restringidos. **El envío real sigue deshabilitado:** falta verificar un remitente real en SMTP2GO, configurar sus credenciales privadas y publicar las páginas bajo HTTPS. No se ha probado entrega en una bandeja real ni se han enviado correos a destinatarios inventados.
+El flujo está implementado y probado en la infraestructura real. La exposición está publicada con HTTPS temporal en el VPS, MariaDB está migrada y replicada, y la recuperación está activada. El envío usa SMTP de Google con la cuenta autenticada y contraseña de aplicación; un primer correo fue recibido y confirmado por el operador. El enlace de una cuenta desechable se probó en la web pública. La dirección y las credenciales del operador no se publican en este repositorio.
 
 ```mermaid
 sequenceDiagram
@@ -33,18 +33,19 @@ sequenceDiagram
 - API: `PASSWORD_RESET_ENABLED=false`, `PASSWORD_RESET_URL` y `PASSWORD_RESET_KEY` en su `.env` privado. La clave AES Base64 de 32 bytes coincide con `queue_key` del VPS y es independiente de JWT.
 - Páginas: `recuperar.html` y `restablecer.html`. API: `POST /auth/forgot-password` con `Email`; `POST /auth/reset-password` con `Token` y `Password`.
 
-## Activación pendiente
+## Proveedor y activación
 
-SMTP2GO exige para el registro una dirección de dominio privado/laboral y rechaza dominios públicos como Gmail, Outlook o Yahoo. Verificar un remitente individual no elimina ese requisito de registro. La aceptación de una dirección institucional depende de la validación del proveedor; no se inventa una empresa ni se requiere modificar el DNS institucional para verificar una sola dirección.
+El dominio institucional tiene DMARC estricto. Verificar una dirección individual en SMTP2GO no autoriza a ese proveedor a enviar como la institución: requiere autenticar el dominio mediante su administrador. No se modificó el DNS institucional. Se utiliza el SMTP de Google que ya está autorizado por su SPF, con identidad de remitente igual a la cuenta autenticada.
 
-La migración se aplicó administrativamente en el escritor observado (HP, `server_id=2`) con binlog habilitado. Se comprobó su réplica en VPS, GTID final `0-2-307`. La prueba funcional creó y eliminó únicamente su cuenta sintética; antes y después permanecieron 22 usuarios y una sesión previa.
+La migración se aplicó en el escritor HP y se replicó al VPS. Ambos MaxScale conservan `enforce_writable_master=true`; se comprobó la recuperación automática del primario desde `read_only=1`, sin reiniciar MariaDB ni runners. Ver `docs/pruebas/mariadb-recuperacion-final.json`.
 
-Ambos monitores MaxScale conservan `enforce_writable_master=true`. Se restaura la escritura del primario observado, sin fijar el HP como escritor permanente si mañana pasa a ser réplica. La configuración se validó antes de reiniciar los proxies de uno en uno; MariaDB y los runners no se reiniciaron. Se indujo `read_only=1` en el primario y se observó su recuperación automática. No se realizó un reinicio físico del HP. Evidencia: `docs/pruebas/mariadb-recuperacion-final.json`.
+Para volver a configurar Google, activar verificación en dos pasos y crear una contraseña de aplicación, si el administrador de la cuenta lo permite. Ejecutar `configurar-smtp.ps1 -Provider Google -Sender CORREO -SmtpUser CORREO -TestOnly` para probar el envío únicamente al propio remitente y guardar SMTP sin activar la API. La clave se solicita oculta y no se pasa como argumento.
 
-1. Crear la cuenta gratuita de [SMTP2GO](https://www.smtp2go.com/pricing/). En **Sending → Verified Senders**, verificar un dominio o un correo real controlado por el responsable. Crear credenciales SMTP en el proveedor. No usar el contacto `.example` de demostración.
-2. Publicar ambas páginas y la API bajo HTTPS. La URL configurada debe terminar en `/restablecer.html`, sin query, fragmento ni credenciales. El sitio público debe dirigir sus peticiones `/api` a esta API PHP; no basta con publicar archivos estáticos.
-3. Desde la laptop, ejecutar `correo/configurar-smtp.ps1 -Sender CORREO_REAL -ResetUrl URL_HTTPS_COMPLETA -SmtpUser USUARIO_SMTP`. La contraseña se solicita oculta. No pasarla en argumentos ni por chat. El script valida HTTPS y MariaDB, autentica con STARTTLS y envía una prueba únicamente al propio remitente. Activa la API al final, si el proveedor acepta el correo.
-4. Verificar la llegada del mensaje y recuperar una cuenta propia de prueba. Confirmar rechazo de contraseña antigua y sesiones anteriores. Revisar también spam y reputación del remitente.
+Para activar recuperación completa, ejecutar el mismo script sin `TestOnly`, agregando `-ResetUrl URL_PUBLICA_HTTPS/restablecer.html`. Se validan la página, MariaDB y la autenticación SMTP antes de activar. El VPS conserva la clave compartida de cola y la contraseña SMTP en archivos privados. Las contraseñas de aplicación que se compartieron por chat deben sustituirse por otras introducidas de forma privada.
+
+La publicación académica y sus servicios aislados se describen en `demo-vps/README.md`. El sincronizador mantiene la URL de nuevos enlaces si cambia el túnel; una URL temporal no constituye un dominio comprado ni un servicio con SLA.
+
+SMTP2GO continúa como opción explícita `-Provider SMTP2GO` para un remitente cuyo dominio permita o haya autorizado ese proveedor.
 
 SMTP2GO gratuito permite 1.000 correos/mes, 200/día y 25/hora si no hay dominio verificado. La aplicación limita solicitudes a 20/hora y 28/día globales, 3/hora por correo y 20/hora por IP. Son ventanas fijas UTC: los límites del proveedor siguen prevaleciendo. Un consumo de presupuesto produce la misma respuesta genérica que una cuenta desconocida. No se revelan cuotas de cuentas individuales.
 
@@ -79,3 +80,5 @@ Los scripts `tests/integration/password-reset.php`, `consume-reset.php` y `corre
 `habilitar-escritor.py` recibe por stdin las credenciales privadas de `apicoreMaria` y la lista de endpoints. Valida la configuración, conserva copias privadas de reversión y actualiza los proxies de uno en uno; no reinicia motores. No publica la API administrativa de MaxScale.
 
 `probar-recuperacion-real.py` requiere que SMTP siga deshabilitado. Recibe las credenciales SQL por stdin, crea una cuenta con correo reservado `.invalid`, utiliza `solicitar-prueba.php` para emitir una solicitud cifrada y verifica el cambio mediante la API real. En su `finally` elimina exclusivamente esa cuenta y sus registros. No imprime tokens ni contraseñas. Este ensayo administrativo no prueba entrega de correo y no debe ejecutarse cuando SMTP ya esté activado.
+
+Google: [contraseñas de aplicación](https://support.google.com/mail/answer/185833) y [SMTP autenticado](https://developers.google.com/workspace/gmail/imap/imap-smtp). Las ocho pruebas de activación cubren proveedor, remitente, clave agrupada, fallo de autenticación, HTTPS y compatibilidad SMTP2GO.

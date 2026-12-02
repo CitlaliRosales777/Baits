@@ -1,0 +1,10 @@
+[Unit]
+Description=Moodsitto - seguimiento de URL temporal de exposición
+
+[Timer]
+OnBootSec=15
+OnUnitActiveSec=15
+AccuracySec=2
+
+[Install]
+WantedBy=timers.target

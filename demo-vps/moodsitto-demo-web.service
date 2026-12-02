@@ -1,0 +1,24 @@
+[Unit]
+Description=Moodsitto - Nginx exclusivo de la exposición
+After=moodsitto-demo.service
+Wants=moodsitto-demo.service
+
+[Service]
+Type=simple
+User=moodsitto-demo
+Group=moodsitto-demo
+ExecStart=/usr/sbin/nginx -c /opt/moodsitto-demo/nginx-isolado.conf -g 'daemon off;'
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+CapabilityBoundingSet=
+MemoryMax=64M
+CPUQuota=25%
+TasksMax=16
+
+[Install]
+WantedBy=multi-user.target

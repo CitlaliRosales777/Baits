@@ -1,0 +1,14 @@
+[Unit]
+Description=Moodsitto - sincronización del enlace temporal
+After=moodsitto-demo-tunnel.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/moodsitto-demo/sincronizar-url.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/moodsitto-demo /etc/moodsitto-mailer /opt/moodsitto-demo
+MemoryMax=48M
+CPUQuota=10%
