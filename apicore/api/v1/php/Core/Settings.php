@@ -33,6 +33,9 @@ final class Settings
     public bool $GROQ_ENABLED;
     public string $GROQ_API_KEY;
     public string $GROQ_MODEL;
+    public bool $PASSWORD_RESET_ENABLED;
+    public string $PASSWORD_RESET_URL;
+    public string $PASSWORD_RESET_KEY;
 
     private static ?self $instance = null;
 
@@ -72,6 +75,10 @@ final class Settings
         $this->GROQ_ENABLED = $get('GROQ_ENABLED', 'false') === 'true';
         $this->GROQ_API_KEY = (string) $get('GROQ_API_KEY', '');
         $this->GROQ_MODEL = (string) $get('GROQ_MODEL', 'openai/gpt-oss-20b');
+        // La clave cifra únicamente la cola de correo; nunca se reutiliza JWT_SECRET.
+        $this->PASSWORD_RESET_ENABLED = $get('PASSWORD_RESET_ENABLED', 'false') === 'true';
+        $this->PASSWORD_RESET_URL = (string) $get('PASSWORD_RESET_URL', '');
+        $this->PASSWORD_RESET_KEY = (string) $get('PASSWORD_RESET_KEY', '');
     }
 
     public static function instance(): self
