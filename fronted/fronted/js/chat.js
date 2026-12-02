@@ -19,7 +19,7 @@
         const autor=document.createElement('strong');autor.textContent=role==='user'?'Tú':'Moodsitto · IA';
         const cuerpo=document.createElement('p');cuerpo.textContent=content;
         entrada.append(autor,cuerpo);lista.append(entrada);lista.hidden=false;
-        lista.scrollTop=lista.scrollHeight;
+        lista.scrollTop=lista.scrollHeight;return entrada;
     }
     texto.addEventListener('keydown',evento=>{if(evento.key==='Enter'&&!evento.shiftKey&&!evento.isComposing){evento.preventDefault();if(!ocupado)form.requestSubmit();}});
     texto.addEventListener('input',()=>{document.getElementById('chat-contador').textContent=`${texto.value.length} de 1500 caracteres`;});
@@ -52,11 +52,13 @@
         try{
             // Las acciones musicales se ejecutan localmente; el modelo no inventa vídeos ni éxito.
             const musical=await window.MoodsittoYoutube?.command(contenido);
-            const {data}=musical?{data:{reply:musical}}:await api('POST','/chat',{consent:consentimientoVersion,context:contexto.checked,messages:propuesta},controlador.signal);
+            const {data}=musical?{data:typeof musical==='string'?{reply:musical}:musical}:await api('POST','/chat',{consent:consentimientoVersion,context:contexto.checked,messages:propuesta},controlador.signal);
             if(turno!==generacion || sesion.token()!==token) return;
             if(typeof data?.reply!=='string' || !data.reply.trim()) throw new Error('Respuesta incompleta');
             mensajes=[...propuesta,{role:'assistant',content:data.reply}];
-            agregar('user',contenido);agregar('assistant',data.reply);
+            agregar('user',contenido);const respuesta=agregar('assistant',data.reply);
+            if(data.musicQuery)window.MoodsittoYoutube?.recommendQuery(data.musicQuery,respuesta);
+            if(data.music?.mood)window.MoodsittoYoutube?.recommend(data.music.mood,respuesta);
             texto.value='';texto.dispatchEvent(new Event('input'));
             estado.textContent='';
         }catch(error){
@@ -75,6 +77,7 @@
         }
     });
     nuevo.addEventListener('click',()=>{
+        window.MoodsittoYoutube?.cancelSuggestions();
         mensajes=[];lista.replaceChildren();lista.hidden=true;texto.value='';texto.dispatchEvent(new Event('input'));
         consentimiento.checked=false;form.hidden=true;permiso.hidden=false;estado.textContent='';consentimiento.focus();
     });
