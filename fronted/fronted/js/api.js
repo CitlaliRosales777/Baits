@@ -55,6 +55,8 @@ const sesion = {
         sessionStorage.removeItem(claveSesion + "_usuario");
         localStorage.removeItem(claveSesion + "_token");
         localStorage.removeItem(claveSesion + "_usuario");
+        // El marco borra el chat y detiene el audio antes de abandonar una vista autenticada.
+        if(window.parent!==window && window.parent.MoodsittoShell)window.parent.MoodsittoShell.clearSession();
     }
 };
 // Retira las credenciales persistentes de versiones antiguas; se requiere un nuevo acceso.

@@ -1,0 +1,68 @@
+{
+  "fecha": "2026-12-02",
+  "sonidos": [
+    {
+      "archivo": "lluvia.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/rain.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "87bde0e1257d6f6f3cb6544f2866f54b3cb867201835c7512c1faeece57cf760"
+    },
+    {
+      "archivo": "mar.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/ocean.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "91ab108b872a37eb9f730da4078ea520dd4897b1a1b1740f922b92fd3ceb3f4f"
+    },
+    {
+      "archivo": "bosque.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/forest.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "0175f72dcc5494242a2db13934bd2c7874eb38332d598eeb28009eee79f50407"
+    },
+    {
+      "archivo": "rio.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/river.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "c166806ff2b347ec7fa9e6facc084d107802f97e1a98a39c914b1a8ba8cc45ac"
+    },
+    {
+      "archivo": "fogata.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/campfire.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "f90b7e23dcc4e8601ae23dbe8aee803c9066ee21922692b66b3e4a22f4aa1f96"
+    },
+    {
+      "archivo": "noche.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/night.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "882d468e2ce1de509330aaae3a63f3fad2b5de07586a66b26d002589a8034783"
+    },
+    {
+      "archivo": "viento.mp3",
+      "autor": "SpritePilot",
+      "licencia": "CC0 1.0",
+      "fuente": "https://spritepilot.com/free-assets/sound-effects/ambient/wind.mp3",
+      "pagina": "https://spritepilot.com/free-game-assets/sound-effects/ambient",
+      "sha256": "ac487b1cfa06c5a84039873e0562008711ac338625fa223fd82cebb257d4e5ae"
+    },
+    {
+      "archivo": "musica.mp3",
+      "autor": "Moodsitto",
+      "licencia": "Original del proyecto",
+      "fuente": "Acordes renderizados por preparar-sonidos.py; sin grabaciones de terceros",
+      "sha256": "c78fc9eddc0ad6da3064cde8a43794902f50715aeb9477eaf0107cdcad226f7a"
+    }
+  ]
+}

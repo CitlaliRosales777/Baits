@@ -25,8 +25,22 @@
     }
     window.MoodsittoShell = {
         navigate:navegar,
+        clearSession() {
+            audio.stop();
+            window.dispatchEvent(new Event('moodsitto:sesion-vencida'));
+        },
         hash(hash) { history.replaceState({moodsitto:true},'',location.pathname+location.search+hash); }
     };
+    // Una respuesta 401 del chat global cierra también la vista interior.
+    addEventListener('moodsitto:sesion-vencida',()=>{
+        audio.stop();
+        if(!sesionActiva())location.replace('/login.html?motivo=sesion');
+    });
+    document.addEventListener('click',event=>{
+        const link=event.target.closest('#chat-flotante a[href]');
+        if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||link.target==='_blank')return;
+        if(rutaPermitida(link.href)){event.preventDefault();navegar(link.href);}
+    });
     frame.addEventListener('load', () => {
         try {
             const win = frame.contentWindow;
@@ -63,21 +77,34 @@
     });
     addEventListener('popstate',()=>navegar(location.pathname+location.search+location.hash,false));
     const seleccion = document.getElementById('reproductor-pista');
+    audio.tracks.forEach(track=>seleccion.add(new Option(track.name,track.id)));
     const volumen = document.getElementById('reproductor-volumen');
+    const duracion = document.getElementById('reproductor-duracion');
     const pausa = document.getElementById('reproductor-pausa');
     pausa.addEventListener('click',()=>audio.toggle());
     document.getElementById('reproductor-detener').addEventListener('click',()=>audio.stop());
-    seleccion.addEventListener('change',()=>audio.play({track:seleccion.value}));
+    seleccion.addEventListener('change',()=>audio.snapshot().playing?audio.play({track:seleccion.value}):audio.configure({track:seleccion.value}));
     volumen.addEventListener('input',()=>audio.configure({volume:Number(volumen.value)}));
+    duracion.addEventListener('change',()=>{
+        audio.configure({duration:Number(duracion.value)});
+        if(audio.snapshot().active)audio.stop('Duración actualizada. Pulsa Reproducir cuando quieras.');
+    });
+    const opciones=document.getElementById('reproductor-opciones');
+    const ajustes=document.getElementById('reproductor-ajustes');
+    function cerrarAjustes(){ajustes.hidden=true;opciones.setAttribute('aria-expanded','false');}
+    opciones.addEventListener('click',()=>{ajustes.hidden=!ajustes.hidden;opciones.setAttribute('aria-expanded',String(!ajustes.hidden));});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!ajustes.hidden){cerrarAjustes();opciones.focus();}});
     audio.subscribe(state => {
-        document.getElementById('reproductor-global').hidden = !state.active;
-        document.documentElement.style.setProperty('--alto-reproductor',state.active ? '76px' : '0px');
         seleccion.value = state.track;
         volumen.value = state.volume;
-        pausa.setAttribute('aria-label',state.playing ? 'Pausar sonido' : 'Reanudar sonido');
+        duracion.value=state.duration;
+        document.getElementById('reproductor-volumen-valor').textContent=state.volume+' %';
+        pausa.disabled=state.busy;
+        document.getElementById('reproductor-detener').disabled=!state.active;
+        pausa.setAttribute('aria-label',state.busy?'Cargando sonido':state.playing?'Pausar sonido':state.active?'Reanudar sonido':'Reproducir sonido');
         pausa.innerHTML = state.playing ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>';
         const min = Math.floor(state.remaining/60), sec = state.remaining%60;
-        document.getElementById('reproductor-tiempo').textContent = `${state.playing ? 'Sonando' : 'En pausa'} · ${min}:${String(sec).padStart(2,'0')}`;
+        document.getElementById('reproductor-tiempo').textContent = state.busy?'Cargando…':!state.active?(state.message.startsWith('No ')||state.message.startsWith('Pulsa Reproducir aquí')?'No inició · vuelve a pulsar':'Pulsa para escuchar'):`${state.playing ? 'Sonando' : 'En pausa'} · ${min}:${String(sec).padStart(2,'0')}`;
         const status=document.getElementById('reproductor-estado');
         if(status.textContent!==state.message)status.textContent=state.message;
     });

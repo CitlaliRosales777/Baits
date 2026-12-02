@@ -7,10 +7,12 @@
     const track=document.getElementById('audio-ambiente');
     const volume=document.getElementById('audio-volumen');
     const duration=document.getElementById('audio-duracion');
+    track.replaceChildren(...audio.tracks.map(item=>new Option(item.name,item.id)));
     const unsubscribe=audio.subscribe(state=>{
         track.value=state.track;volume.value=state.volume;duration.value=state.duration;
         document.getElementById('audio-volumen-valor').textContent=state.volume+' %';
-        button.textContent=state.playing?'Pausar sonido':state.active?'Reanudar sonido':'Reproducir';
+        button.textContent=state.busy?'Cargando…':state.playing?'Pausar sonido':state.active?'Reanudar sonido':'Reproducir';
+        button.disabled=state.busy;
         button.setAttribute('aria-pressed',String(state.playing));
         const status=document.getElementById('audio-estado');
         if(status.textContent!==state.message)status.textContent=state.message;

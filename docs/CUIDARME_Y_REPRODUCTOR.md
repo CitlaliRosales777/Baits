@@ -6,7 +6,8 @@ Cuidarme se ofrece dentro de la sesión, sin enlaces funcionales en portada, con
 
 ```mermaid
 flowchart LR
-  P[espacio.html: marco persistente] --> A[AudioContext compartido]
+  P[espacio.html: marco persistente] --> A[Audio nativo MP3 compartido]
+  P --> H[Chat, borrador y petición en memoria]
   P --> V[Vista interna del mismo origen]
   V --> I[Inicio]
   V --> E[Emociones]
@@ -18,9 +19,11 @@ flowchart LR
 
 Las páginas privadas cargan espacio-entrada.js. El marco conserva el motor de audio y cambia únicamente la vista interna, aislando los scripts de cada página. La dirección visible, los enlaces directos y Atrás siguen funcionando. Solo se aceptan páginas del mismo origen incluidas en una lista cerrada. La sesión se valida en auth.js y la API mantiene la autenticación y propiedad de los datos.
 
-El audio se inicia únicamente por una acción del usuario. Música y lluvia se sintetizan localmente; no se descargan pistas externas. El reproductor inferior ofrece pista, pausa/reanudación, volumen y detener. Los ajustes de Cuidarme y la barra comparten estado y se liberan suscripciones al cerrar una vista. El temporizador de respiración se pausa al abandonar su pestaña.
+El audio se inicia únicamente por una acción del usuario. El minirreproductor permanece visible incluso detenido y ofrece ocho MP3, pausa/reanudación, volumen, detener y temporizador de 5 a 60 minutos. Siete ambientes CC0 de SpritePilot y una pista musical original se sirven desde Moodsitto. Los routers entregan audio/mpeg y rangos de bytes con respuestas 206/416 para reproducción móvil. Solo se publica el JSON de créditos expresamente permitido, no cualquier JSON del servidor. Los ajustes de Cuidarme y la barra comparten estado y se liberan suscripciones al cerrar una vista. El temporizador de respiración se pausa al abandonar su pestaña.
 
-Cambiar entre secciones conserva el mismo AudioContext. Recargar, cerrar la pestaña o cerrar sesión lo detiene. Cada pestaña del navegador tiene su reproductor; no se crea una sesión de reproducción remota ni se guarda información clínica.
+Cambiar entre secciones conserva el mismo HTMLAudioElement. Recargar, cerrar la pestaña o cerrar sesión lo detiene. Cada pestaña del navegador tiene su reproductor; no se crea una sesión de reproducción remota ni se guarda información clínica.
+
+El chat también pertenece al marco. Las vistas delegan su botón Hablemos al único widget, por lo que conserva apertura, mensajes, borrador, consentimiento, elección de contexto y respuesta pendiente al navegar. No se escribe la conversación en localStorage, sessionStorage ni bases de datos. Se borra al recargar, cerrar la pestaña, cerrar sesión, vencer la sesión o comenzar una nueva conversación. Una respuesta 401 del marco limpia el chat y el audio y lleva al acceso. El aviso de privacidad refleja este ciclo de vida.
 
 ## Verificación
 

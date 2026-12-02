@@ -3,6 +3,12 @@
     'use strict';
     // La burbuja acompaña el espacio personal; no se presenta a visitantes sin sesión.
     if (typeof sesion === 'undefined' || !sesion.token()) return;
+    // Las vistas delegan al chat del marco: conserva mensajes, borrador y petición al navegar.
+    if(window.parent!==window && window.parent.MoodsittoChat){
+        document.querySelectorAll('[data-abrir-chat]').forEach(boton=>boton.addEventListener('click',()=>window.parent.MoodsittoChat.open()));
+        if(location.hash==='#chat')window.parent.MoodsittoChat.open();
+        return;
+    }
     if (document.getElementById('chat-flotante')) return;
     const contenedor=document.createElement('aside');
     contenedor.className='chat-flotante';contenedor.id='chat-flotante';
@@ -18,7 +24,7 @@
         <label class="solo-lectores" for="chat-texto">Mensaje para Moodsitto</label><textarea id="chat-texto" rows="2" maxlength="1500" required aria-describedby="chat-contador" placeholder="Escribe lo que tienes en mente…"></textarea>
         <button class="boton" type="submit" id="chat-enviar" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></button><small class="solo-lectores" id="chat-contador">0 de 1500 caracteres</small>
       </form>
-      <details class="chat-info"><summary>IA · Contexto y privacidad</summary><p>Puede equivocarse; no ofrece terapia ni atención de emergencia. La conversación se borra al salir de esta página.</p><label><input id="chat-contexto" type="checkbox" checked> Incluir mis emociones recientes y agenda</label><p>Consulta hasta 20 registros emocionales y 50 recordatorios vigentes; no todo el historial. <a href="privacidad.html#asistente">Más información</a>.</p></details>
+      <details class="chat-info"><summary>IA · Contexto y privacidad</summary><p>Puede equivocarse; no ofrece terapia ni atención de emergencia. La conversación permanece al cambiar de sección. Se borra al recargar, cerrar esta pestaña, cerrar sesión o empezar una nueva.</p><label><input id="chat-contexto" type="checkbox" checked> Incluir mis emociones recientes y agenda</label><p>Consulta hasta 20 registros emocionales y 50 recordatorios vigentes; no todo el historial. <a href="privacidad.html#asistente">Más información</a>.</p></details>
     </section>`;
     document.body.append(contenedor);
     const ventana=document.getElementById('chat-ventana');
@@ -29,6 +35,7 @@
         else abrir.focus();
     }
     abrir.addEventListener('click',()=>mostrar(ventana.hidden));
+    window.MoodsittoChat={open:()=>mostrar(true),minimize:()=>mostrar(false)};
     document.getElementById('chat-cerrar').addEventListener('click',()=>mostrar(false));
     ventana.addEventListener('keydown',evento=>{if(evento.key==='Escape'){evento.preventDefault();mostrar(false);}});
     document.querySelectorAll('[data-abrir-chat]').forEach(boton=>boton.addEventListener('click',()=>mostrar(true)));
@@ -36,5 +43,5 @@
     acceso.href='login.html?volver='+encodeURIComponent(location.pathname.split('/').pop()+'#chat');
     if(location.hash==='#chat') mostrar(true);
     // Se carga tras el marcado y comprueba disponibilidad al abrir, sin enviar aún contexto personal.
-    const script=document.createElement('script');script.src='js/chat.js?v=20261201-burbuja-7';document.body.append(script);
+    const script=document.createElement('script');script.src='js/chat.js?v=20261202-persistente-1';document.body.append(script);
 })();

@@ -25,7 +25,7 @@
     texto.addEventListener('input',()=>{document.getElementById('chat-contador').textContent=`${texto.value.length} de 1500 caracteres`;});
     async function disponibilidad(){
         if(!sesion.token()){
-            estado.textContent='Puedes usar todas las herramientas de esta página sin iniciar sesión. Para conversar, entra a tu cuenta.';
+            estado.textContent='Tu sesión terminó. Inicia sesión para volver a conversar.';
             acceso.hidden=false;return;
         }
         try{

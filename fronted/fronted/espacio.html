@@ -6,22 +6,33 @@
     <meta name="theme-color" content="#f7f5f2">
     <title>Mi espacio | Moodsitto</title>
     <link rel="icon" href="img/moodsitto-logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/reproductor.css?v=20261202-1">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261202-chat-global-1">
+    <link rel="stylesheet" href="css/reproductor.css?v=20261202-mini-3">
 </head>
 <body class="espacio-persistente">
     <!-- La vista cambia sin destruir el contexto de audio de este documento. -->
     <p class="cargando-espacio" id="cargando-espacio" role="status">Abriendo tu espacio…</p>
     <iframe id="moodsitto-vista" title="Tu espacio personal en Moodsitto" allow="autoplay" referrerpolicy="same-origin"></iframe>
-    <section class="reproductor-global" id="reproductor-global" aria-label="Reproductor de ambiente" hidden>
-        <div class="reproductor-identidad"><img src="img/moodsitto-logo.svg" alt="" width="30" height="30"><div><label class="solo-lectores" for="reproductor-pista">Sonido</label><select id="reproductor-pista"><option value="musica">Música suave</option><option value="lluvia">Lluvia</option></select><span id="reproductor-tiempo">A tu ritmo</span></div></div>
+    <section class="reproductor-global" id="reproductor-global" aria-label="Minirreproductor de sonidos">
+      <div class="reproductor-tarjeta">
+        <div class="reproductor-identidad"><img src="img/moodsitto-logo.svg" alt="" width="32" height="32"><div><label for="reproductor-pista">Un momento para ti</label><select id="reproductor-pista" aria-label="Sonido del minirreproductor"></select><span id="reproductor-tiempo">Pulsa para escuchar</span></div></div>
         <div class="reproductor-acciones">
-            <button id="reproductor-pausa" type="button" aria-label="Pausar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button id="reproductor-pausa" type="button" aria-label="Reproducir sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button>
             <button id="reproductor-detener" type="button" aria-label="Detener sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+            <button id="reproductor-opciones" type="button" aria-label="Ajustes del sonido" aria-expanded="false" aria-controls="reproductor-ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button>
         </div>
-        <div class="reproductor-volumen"><label for="reproductor-volumen">Volumen</label><input id="reproductor-volumen" type="range" min="0" max="60" value="20" aria-label="Volumen del reproductor"></div>
-        <p id="reproductor-estado" class="solo-lectores" role="status"></p>
+        <div class="reproductor-ajustes" id="reproductor-ajustes" hidden>
+          <label for="reproductor-volumen">Volumen <output id="reproductor-volumen-valor">35 %</output><input id="reproductor-volumen" type="range" min="0" max="100" value="35"></label>
+          <label for="reproductor-duracion">Detener después de<select id="reproductor-duracion"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label>
+          <p>En iPhone, ajusta también el volumen con los botones del teléfono.</p>
+          <p id="reproductor-estado" role="status">Elige un sonido y pulsa Reproducir.</p>
+        </div>
+      </div>
     </section>
-    <script src="js/audio-global.js?v=20261202-1"></script>
-    <script src="js/espacio.js?v=20261202-2"></script>
+    <script src="js/api.js?v=20261202-sesion-global-1"></script>
+    <script src="js/audio-global.js?v=20261202-nativo-4"></script>
+    <script src="js/chat-widget.js?v=20261202-persistente-2"></script>
+    <script src="js/espacio.js?v=20261202-mini-chat-3"></script>
 </body>
 </html>
