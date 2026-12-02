@@ -1,6 +1,6 @@
 # Documentación técnica visual
 
-El PDF se entrega en A4 horizontal con 16 páginas, diagramas vectoriales, modelo de
+El PDF se entrega en A4 horizontal con 19 páginas, diagramas vectoriales, modelo de
 datos, contratos, flujos de interfaz, recuperación y límites de operación. Sus
 capturas utilizan una cuenta sintética identificada y recursos originales del proyecto.
 No contiene archivos de configuración privados, claves ni volcados.
@@ -21,3 +21,5 @@ Inspeccionar todas las páginas renderizadas. El generador comprueba límites de
 texto y tablas; eso no reemplaza la revisión visual. Las figuras están en figuras/
 y su procedencia en figuras/origen.json. La evidencia de infraestructura procede
 de los JSON públicos del repositorio; se distingue de pruebas nuevas de interfaz.
+
+La edición actual incluye las cinco secciones del panel, controles del túnel y servicios del VPS, correo de recuperación, cartas 6/6/6 con matices múltiples y la interfaz publicada. Las páginas 17 a 19 explican los controles y su alcance. La captura del panel es una lectura real; las pruebas de desactivación y reinicio son simuladas para conservar la publicación.

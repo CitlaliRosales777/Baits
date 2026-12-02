@@ -117,7 +117,7 @@ def page(title, intro, source=''):
     p(intro, M, 88, CW, 10.5, MUTED, limit=34)
     C.setStrokeColor(BORDER); C.setLineWidth(.5); C.line(M, 37, W-M, 37)
     p('Moodsitto  |  Arquitectura e implementación', M, H-28, 470, 8, MUTED)
-    p(f'{PAGE:02d} / 16', W-90, H-28, 55, 8.5, MUTED)
+    p(f'{PAGE:02d} / 19', W-90, H-28, 55, 8.5, MUTED)
     if source:
         p(source, M, H-52, CW, 7.6, MUTED, limit=20)
     C.bookmarkPage(f'pagina-{PAGE}')
@@ -179,11 +179,11 @@ p('Cómo leer este documento', M, 320, CW, 14, bold=True)
 table(['Producto y experiencia', 'Ingeniería y datos', 'Operación y evidencia'], [
     ['Páginas 2 a 4<br/>Navegación, emociones y perfil.', 'Páginas 5 a 10<br/>Arquitectura, modelo, flujos y API.', 'Páginas 11 a 16<br/>Disponibilidad, recuperación, laboratorio y límites.'],
 ], [CW/3]*3, top=350, size=10.1, rowpad=12)
-note('Estado de entrega', 'La interfaz funciona en el entorno local y el chat respondió con Groq real. El lanzamiento público exige resolver contacto legal, recuperación de acceso, alojamiento HTTPS y los dominios compartidos de red y energía.', top=459, height=67)
+note('Estado de entrega', 'Demo académica publicada por HTTPS temporal en el VPS, con recuperación de contraseña por correo y chat Groq. Incluye control del túnel desde el panel. La URL no es permanente; los límites físicos de red y energía siguen documentados. Las páginas 17 a 19 describen la operación actual.', top=459, height=67)
 end()
 
 # 02 Mapa de rutas y capacidades observables.
-page('Mapa del producto', 'Cinco destinos organizan el espacio de la cuenta con la misma navegación y un chat flotante. Los documentos legales y las herramientas de Cuidarme también son accesibles públicamente.', 'Fuente: fronted/fronted/js/producto.js, auth.js y las páginas HTML de la rama de interfaz.')
+page('Mapa del producto', 'Cinco destinos organizan el espacio de la cuenta con la misma navegación y un chat flotante. Cuidarme requiere sesión; acceso, recuperación y documentos legales son públicos.', 'Fuente: fronted/fronted/js/producto.js, auth.js y las páginas HTML de la rama de interfaz.')
 labels = [('Mi inicio', 'dashboard.html'), ('Mis emociones', 'trackingmazz0o.html'), ('Cuidarme', 'bienestar.html'), ('Mi agenda', 'agenda.html'), ('Mi perfil', 'perfil.html')]
 gap=12; width=(CW-gap*4)/5
 for i,(title,path) in enumerate(labels):
@@ -203,7 +203,7 @@ page('Mis emociones', 'La selección conserva las cartas originales y su catálo
 dh=image('emociones-doc.png', M, 140, 520, 346)
 p('Vista de registro en escritorio', M, 140+dh+8, 520, 8.5, MUTED)
 x=M+545
-for top,title,text in [(145,'Elegir', 'Carta activa del catálogo; nombre, color, icono y matices se leen del servidor.'),(255,'Precisar','La persona ajusta intensidad, elige matices y puede añadir una nota.'),(365,'Guardar','PUT con UUID y dueño tomado del token. Se muestra éxito tras la confirmación del servidor.')]:
+for top,title,text in [(145,'Elegir', 'Una de seis emociones; catálogo real con nombre, color e icono.'),(255,'Precisar','Uno o varios de seis matices; Continuar abre las seis palabras exteriores.'),(365,'Guardar','Una palabra exterior, intensidad y nota opcional. PUT con UUID y dueño del token.')]:
     node(x,top,225,98,title,text, PAPER)
 p('Si falla la red, el borrador de la página se conserva para reintentar.', x, 480, 225, 10, MUTED, limit=44)
 end()
@@ -230,7 +230,7 @@ arrow(M+155,235,M+217,235,'JSON y Bearer')
 arrow(M+424,205,M+489,187,'PDO y proxies')
 arrow(M+424,265,M+489,296,'Driver MongoDB')
 arrow(M+424,297,M+489,411,'Consentimiento',True)
-note('Entorno local y objetivo público', 'La comprobación se realizó en localhost:5500 y localhost:8000. El servidor PHP integrado es de desarrollo. El despliegue público requiere HTTPS, un runtime mantenido y un servicio de alojamiento configurado.', top=478, height=54)
+note('Entorno local y demo pública', 'Localhost:5500 y :8000 conservan el ensayo local. La publicación usa HTTPS temporal, Nginx exclusivo y PHP-FPM 8.3 en el VPS; las credenciales permanecen fuera de la raíz web. El PHP integrado se reserva al desarrollo local.', top=478, height=54)
 end()
 
 # 06 Inventario configurado; los roles se consultan, no se codifican como permanentes.
@@ -369,7 +369,7 @@ table(['Área','Implementado','Pendiente o límite'],[
     ['Secretos','Configuración privada; clave Groq fuera del frontend y de Git.','Rotar claves expuestas y mantener custodia administrativa.'],
     ['Datos de emociones','Mayoría MongoDB; visualización con textContent; consentimiento de contexto.','Definir retención y procedimientos de eliminación, incluidas copias.'],
     ['Legal y contacto','Privacidad, términos y contacto visibles en el footer.','Equipo y correo .example son provisionales y no operativos.'],
-    ['Acceso y alojamiento','Acceso local funcional y mostrar u ocultar contraseña.','Recuperación de contraseña, correo verificable y HTTPS público.'],
+    ['Acceso y alojamiento','HTTPS temporal, mostrar contraseña y recuperación por correo comprobada.','Hostname variable; sin dominio propio ni garantía de disponibilidad.'],
     ['Disponibilidad','Tres miembros por motor, dos proxies y recuperación ensayada.','Separar red y energía; no garantiza RPO cero ni disponibilidad de toda la web.'],
     ['Licencia y mantenimiento','MaxScale 23.08.13 fijado por digest; GPL tras fecha de cambio.','Revisar parches disponibles y planificar antes del fin de soporte de la rama.'],
 ],[135,320,CW-455],top=137,size=9.5,rowpad=8)
@@ -380,7 +380,7 @@ end()
 page('Operación local y validación', 'Los comandos se ejecutan desde la raíz del componente indicado y requieren la configuración privada correspondiente. Las pruebas no usan registros personales.', 'Fuentes: VERIFICACION_INTERFAZ.md, tests/run.php, produccion/README.md y workflow infra-ha.yml.')
 table(['Componente','Comando o acción','Comprobación'],[
     ['Frontend','php -S localhost:5500 -t fronted/fronted fronted/router-local.php','Servidor de desarrollo; conserva rutas y recursos locales.'],
-    ['API PHP','php apicore/api/v1/php/tests/run.php','Última suite observada: 88 pruebas y 821 aserciones.'],
+    ['API PHP','php apicore/api/v1/php/tests/run.php','Suite registrada: 91 pruebas y 856 aserciones; no se repite en esta edición.'],
     ['Infraestructura','python -m unittest discover -s tests -p test_*.py','Suite documentada: 22 regresiones; no es una nueva prueba de caída.'],
     ['Panel','presentacion/interfaz-pruebas.ps1 -SelfTest','40 pruebas registradas y despacho validado.'],
     ['Estado operativo','produccion/estado-ha.ps1 -ReportPath informe.json','Consulta roles, rutas y estado; no reinicia servidores.'],
@@ -408,6 +408,42 @@ for i,(title,url,desc) in enumerate(links):
 note('Versiones de referencia', f'Frontend {REFS["frontend"]} · API {REFS["api"]} · infraestructura {REFS["infra"]}. Las capturas son propias y contienen únicamente datos sintéticos. Los roles de los servidores deben consultarse de nuevo antes de operar.',top=491,height=43)
 end()
 
-assert PAGE == 16
+# 17 Captura técnica real con todos los controles de publicación.
+page('Panel de pruebas: Publicación', 'El panel Windows tiene cinco secciones: Pruebas, Inicio local, Publicación, Recuperación y Datos de prueba. Las 40 pruebas anteriores permanecen disponibles.', 'Fuentes: publicacion-vista.ps1, publicacion-panel.ps1 y control-publicacion.py. Captura real del VPS; sin secretos.')
+dh=image('panel-publicacion.png', M, 137, 525, 351)
+p('Estado, hora local, nodo y enlace confirmados por SSH.', M, 137+dh+7, 525, 8.4, MUTED)
+x=M+548
+node(x,141,222,98,'Acceso público','Activar y desactivar túnel. Abrir web, copiar enlace y sincronizar URL.',LILAC)
+node(x,251,222,103,'Servicios propios','Reiniciar API, web o correo sin afectar Nginx general, bases ni runners HP.',PAPER)
+node(x,366,222,108,'Estado verificable','Disponible exige respuesta de /api/health. Un error SSH limpia la URL anterior.',PAPER)
+end()
+
+# 18 Secuencia de operación y alcance de cada control.
+page('Operación del túnel y del correo', 'La activación es idempotente: si el túnel ya está encendido conserva proceso y hostname. Después de una nueva activación puede asignarse una URL distinta.', 'Fuentes: demo-vps/control-publicacion.py, sincronizar-url.py y presentacion/PUBLICACION.md.')
+for x,title,text in [(M,'1. Consultar','SSH al VPS; hora y estados actuales.'),(M+265,'2. Activar','Inicia API, web y túnel propios.'),(M+530,'3. Sincronizar','CORS y nuevos enlaces de correo.')]:
+    node(x,142,240,94,title,text,LILAC)
+arrow(M+240,187,M+265,187)
+arrow(M+505,187,M+530,187)
+table(['Control','Alcance y resultado'],[
+    ['Desactivar túnel','Cierra solo el acceso público actual. Conserva API, correo, MariaDB, MongoDB y runners. No cambia el arranque del VPS.'],
+    ['Reiniciar API / web','Solo PHP-FPM o Nginx exclusivos de Moodsitto. No reinicia el túnel ni los otros sitios.'],
+    ['Reiniciar correo','Reinicia el trabajador SMTP; no equivale a confirmar entrega en la bandeja.'],
+    ['Enlace cambiado','Solicitar otra recuperación desde la URL vigente; un correo antiguo puede apuntar al hostname anterior.'],
+],[180,CW-180],top=261,size=10,rowpad=9)
+note('Comprobación de los controles', 'Seis pruebas Python y la prueba gráfica simulan desactivación, reinicios y fallo SSH. La lectura y la activación idempotente se probaron en el VPS real conservando el túnel. No se ejecutó una interrupción pública real en esta revisión.',top=469,height=62)
+end()
+
+# 19 Vista actual del inicio y el contrato de las cartas.
+page('Interfaz actual y recuperación de acceso', 'Inicio reúne Registrar emoción, Un momento para cuidarme y Abrir mi agenda. El resumen del día incorpora una ilustración ligera con texto HTML superpuesto.', 'Fuentes: dashboard.html, trackingmazz0o.html, chat-widget.js, rueda-emociones.json y pruebas de recuperación pública.')
+dh=image('inicio-doc.png', M, 140, 475, 329)
+p('Captura propia con cuenta sintética ya eliminada.', M, 140+dh+8, 475, 8.4, MUTED)
+x=M+498
+node(x,142,272,99,'Cartas 6 / 6 / 6','Una emoción, varios matices y una palabra exterior. Volver conserva la nota; reintentar no duplica el UUID.',LILAC)
+node(x,254,272,101,'Chat y footer','Hablemos muestra el logo oficial. El pie incluye © Moodsito 2026 y enlaces legales.',PAPER)
+node(x,368,272,114,'Recuperación por correo','VPS y SMTP autenticado de Google. Token de un solo uso; contraseña anterior y sesiones previas rechazadas tras cambiarla.',PAPER)
+note('Secretos y evidencia', 'El documento y el panel no incluyen claves Groq, contraseñas SMTP, tokens de recuperación ni credenciales de bases. La prueba de correo real y el ensayo del panel son evidencias separadas.',top=493,height=43)
+end()
+
+assert PAGE == 19
 C.save()
 print(json.dumps({'pdf': str(OUT), 'paginas': PAGE, 'formato': 'A4 horizontal', 'referencias': REFS}, ensure_ascii=False))

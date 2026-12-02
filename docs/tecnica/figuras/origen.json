@@ -1,10 +1,12 @@
 {
-  "origen": "Capturas propias de Playwright sobre localhost5500",
+  "origen": "Capturas propias: panel Windows y navegador de publicación HTTPS temporal",
   "fecha": "2026-12-01",
-  "datos": "Cuenta sintética y nota de prueba; ningún registro personal",
-  "revisionInterfaz": "52c6907",
+  "datos": "Cuenta sintética ya retirada en capturas web; panel muestra únicamente estado técnico y URL pública.",
+  "revisionInterfaz": "a81956a",
   "archivos": [
     "emociones-doc.png",
-    "perfil-doc.png"
+    "perfil-doc.png",
+    "inicio-doc.png",
+    "panel-publicacion.png"
   ]
 }
