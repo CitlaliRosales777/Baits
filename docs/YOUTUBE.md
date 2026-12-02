@@ -1,6 +1,6 @@
 # Música de YouTube y conversación en Moodsitto
 
-Las canciones se eligen desde tarjetas dentro del chat. No hay formulario ni panel de YouTube vacío. Al pulsar una canción se abre un recuadro con el video oficial visible, controles nativos, Repetir y enlace al original. La búsqueda usa YouTube Data API v3. Los títulos y canales se muestran como texto, nunca HTML. No hay descargas ni separación de audio/video.
+Las canciones se eligen desde tarjetas dentro del chat. No hay formulario ni panel de YouTube vacío. Al pulsar una canción se abre un recuadro con el video oficial visible, controles nativos, Repetir y enlace al original. La búsqueda solo consulta YoutubeCatalog: seis videos de piano e instrumental aprobados por ID, con metadatos verificados mediante YouTube Data API v3. No existe búsqueda libre en el sitio. Los títulos y canales se muestran como texto, nunca HTML. No hay descargas ni separación de audio/video.
 
 ## Conversación y mood
 
@@ -20,8 +20,10 @@ El marco conserva el reproductor al cambiar de sección. Sonidos ambientales y Y
 
 ## Configuración privada y contrato
 
-Habilitar YouTube Data API v3 en Google Cloud. Guardar `YOUTUBE_API_KEY` solo en `/etc/moodsitto-demo/api.env` del VPS, permisos 0600; reiniciar únicamente `moodsitto-demo` después de cambiarla. Desarrollo: `.env` privado de APIcore en la copia servida. La clave configurada se comprobó con búsquedas reales; nunca se añade al frontend, Git, documentación ni registros. Restringirla en Google Cloud a esa API y a las IP de salida autorizadas del backend.
+Habilitar YouTube Data API v3 en Google Cloud. Guardar `YOUTUBE_API_KEY` solo en `/etc/moodsitto-demo/api.env` del VPS, permisos 0600; reiniciar únicamente `moodsitto-demo` después de cambiarla. Desarrollo: `.env` privado de APIcore en la copia servida. La clave configurada se comprobó con búsquedas reales; nunca se añade al frontend, Git, documentación ni registros. Restringirla en Google Cloud a esa API y a las IP de salida autorizadas del backend. La búsqueda de usuarios ya no usa la clave ni sale a Google; se conserva solo para mantenimiento editorial de metadatos.
 
-Rutas autenticadas: GET `/youtube/status`, POST `/youtube/search` con `{query:string}`. Límite: 240 bytes UTF-8, cinco resultados insertables, SafeSearch estricto, seis búsquedas/minuto/cuenta. La cuota diaria de Google puede agotarse. Los errores nunca incluyen cuerpo del proveedor ni clave. El destino de red es fijo. Los contadores guardan marcas de tiempo e ID de cuenta con hash, sin búsquedas. Sin clave, los enlaces siguen funcionando y las tarjetas muestran indisponibilidad de búsqueda.
+Rutas autenticadas: GET `/youtube/status`, POST `/youtube/search` con `{query:string}`. Límite: 240 bytes UTF-8, hasta cinco coincidencias del catálogo aprobado y seis consultas/minuto/cuenta. Artistas ajenos, consultas sin coincidencias y enlaces con IDs no aprobados se rechazan; el frontend vuelve a comprobar el ID si el reproductor cambia de video. La cuota diaria de Google puede agotarse. Los errores nunca incluyen cuerpo del proveedor ni clave. El destino de red es fijo. Los contadores guardan marcas de tiempo e ID de cuenta con hash, sin búsquedas. Sin clave, los enlaces siguen funcionando y las tarjetas muestran indisponibilidad de búsqueda.
 
 Referencias: https://developers.google.com/youtube/iframe_api_reference · https://developers.google.com/youtube/terms/developer-policies/ · https://console.groq.com/docs/structured-outputs
+
+Catálogo inicial: River Flows in You (YirumaVEVO), dos versiones de Nuvole Bianche (LudovicoEinaudiVEVO), Distant Worlds y Distant Worlds III (Purrple Cat), Peaceful piano (Lofi Girl). Cada incorporación exige revisión editorial, verificación de canal/ID, permiso de inserción y prueba. Es una selección para el producto, no una garantía clínica.

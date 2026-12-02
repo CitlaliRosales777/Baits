@@ -12,6 +12,8 @@
     document.body.append(panel);
     const status=panel.querySelector('#youtube-estado'),video=panel.querySelector('#youtube-video'),repeat=panel.querySelector('#youtube-repeat');
     let player,ready,selected='',playing=false,videoVisible=false,version=0,apiScript;
+    let catalogPromise;const approvedIds=new Set();
+    function catalog(){if(!catalogPromise)catalogPromise=api('GET','/youtube/status').then(({data})=>{if(!data.restrictedCatalog||!Array.isArray(data.items))throw new Error('Catálogo no disponible');data.items.forEach(item=>approvedIds.add(item.id));return data.items;}).catch(error=>{catalogPromise=undefined;throw error;});return catalogPromise;}
     let suggestionsGeneration=0;const suggestionRequests=new Set();
     function inform(text){status.textContent=text;}
     // Dos superficies visibles: el video conserva su iframe y el chat aprovecha el espacio restante.
@@ -53,21 +55,22 @@
         });return ready;
     }
     async function load(id,title='Video de YouTube',{autoplay=false}={}){
+        let track;try{track=(await catalog()).find(item=>item.id===id);}catch{return false;}if(!track)return false;title=track.title;
         const turn=++version;pause();selected=id;open();panel.querySelector('#youtube-titulo').textContent=title;inform('Conectando…');
         try {await loadApi();if(turn!==version||panel.hidden||!sesion.token())return;
             video.hidden=false;const original=panel.querySelector('#youtube-original');original.href='https://www.youtube.com/watch?v='+id;original.hidden=false;repeat.checked=false;window.MoodsittoAudio.stop();
-            if(player){player.loadVideoById(id);inform('');return;}
+            if(player){player.loadVideoById(id);inform('');return true;}
             player=new YT.Player('youtube-montaje',{width:'100%',height:'200',videoId:id,playerVars:{playsinline:1,controls:1,autoplay:0,origin:location.origin},events:{
                 onReady:()=>{const iframe=player.getIframe();iframe.title='Reproductor de YouTube';iframe.referrerPolicy='strict-origin-when-cross-origin';inform('');if(autoplay&&turn===version&&!panel.hidden&&!document.hidden)player.playVideo();},
                 onStateChange:event=>{
                     playing=event.data===YT.PlayerState.PLAYING;
-                    if(playing){if(panel.hidden||document.hidden||!videoVisible){pause();return;}window.MoodsittoAudio.stop();inform('');}
+                    if(playing){const current=player.getVideoData?.()?.video_id||selected;if(!approvedIds.has(current)){stop();inform('Este video no pertenece al catálogo de Moodsitto.');return;}if(panel.hidden||document.hidden||!videoVisible){pause();return;}window.MoodsittoAudio.stop();inform('');}
                     if(event.data===2)inform('En pausa');
                     if(event.data===YT.PlayerState.ENDED){if(repeat.checked&&!panel.hidden&&!document.hidden){player.seekTo(0,true);player.playVideo();}else{inform('Terminó');}}
                 },
                 onAutoplayBlocked:()=>inform('Toca ▶ en el video para escuchar.'),
                 onError:()=>{pause();inform('Este video no se puede reproducir aquí.');}
-            }});
+            }});return true;
         }catch(error){if(turn===version)inform(error.message);}
     }
     // Si el panel se desplaza y el video deja de verse, la reproducción se pausa.
@@ -75,7 +78,7 @@
     // La orden original se queda en la conversación; solo una búsqueda explícita llega a Google.
     async function command(text){
         const value=text.trim(),link=value.match(/https?:\/\/[^\s<>]+/i)?.[0];const id=link?videoId(link):null;
-        if(id){void load(id,'Tu canción',{autoplay:true});return 'Aquí está el video que elegiste.';}
+        if(id){try{const allowed=await load(id,'Tu canción',{autoplay:true});return allowed?'Aquí está el video que elegiste.':'Ese enlace no pertenece al catálogo de bienestar de Moodsitto. Puedes elegir piano, instrumental, descanso o concentración.';}catch{return 'No pudimos consultar el catálogo de Moodsitto. Inténtalo en un momento.';}}
         const normalized=value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.!¿?¡]+$/g,'').trim();
         if(/\b(?:no quiero (?:mas )?musica|prefiero silencio)\b/.test(normalized)){pause();cancelSuggestions();const auto=document.getElementById('chat-musica-auto');if(auto)auto.checked=false;}
         if(selected&&/^(?:pausa|pausala|pausalo|pausa la (?:musica|cancion)|pausa youtube)$/.test(normalized)){pause();return 'Pausé YouTube.';}
@@ -84,9 +87,9 @@
         if(selected&&/^(?:deten|detente|para la musica|deten la musica)$/.test(normalized)){stop();return 'Detuve YouTube.';}
         if(selected&&/^(?:continua|reanuda|reproduce|reanuda la musica)$/.test(normalized)){open();player?.playVideo();return 'Retomamos tu canción.';}
         const explicit=/^(?:pon(?:me)?|reproduce|busca)\s+(.{1,200}?)\s+en youtube$/i.exec(value)?.[1];
-        if(explicit)return {reply:'Aquí tienes algunas canciones para elegir.',musicQuery:explicit};
+        if(explicit)return {reply:'Música para acompañarte, dentro del catálogo de Moodsitto.',musicQuery:explicit};
         const query=/^(?:pon(?:me)?|reproduce|busca)\s+(?:(?:(?:una?|la)\s+)?(?:m[úu]sica|canci[óo]n)(?:\s+de)?\s+|en youtube\s+)(.{1,200})$/i.exec(value)?.[1];
-        if(query)return {reply:'Aquí tienes algunas canciones para elegir.',musicQuery:query};
+        if(query)return {reply:'Música para acompañarte, dentro del catálogo de Moodsitto.',musicQuery:query};
         return null;
     }
     // Catálogo cerrado: ninguna nota, nombre ni frase del diario se convierte en consulta externa.
@@ -109,7 +112,7 @@
             for(const item of items){const button=document.createElement('button');button.type='button';button.className='chat-cancion';const title=document.createElement('strong'),channel=document.createElement('small');title.textContent='▶ '+item.title;channel.textContent=item.channel;button.append(title,channel);button.addEventListener('click',()=>load(item.id,item.title,{autoplay:true}));card.append(button);}
             if(follow)log.scrollTop=log.scrollHeight;
             if(items.length&&document.getElementById('chat-musica-auto')?.checked)await load(items[0].id,items[0].title,{autoplay:true});
-        }catch(error){if(!controller.signal.aborted&&card.isConnected)note.textContent=error.status===429?'Espera un momento antes de buscar más canciones.':'No pudimos cargar las canciones. Inténtalo de nuevo en un momento.';}
+        }catch(error){if(!controller.signal.aborted&&card.isConnected)note.textContent=error.status===400?'Ese contenido no está en nuestro catálogo. Elige piano, instrumental, descanso o concentración.':error.status===429?'Espera un momento antes de buscar más canciones.':'No pudimos cargar las canciones. Inténtalo de nuevo en un momento.';}
         finally{suggestionRequests.delete(controller);}})();
     }
     window.MoodsittoYoutube={open,close,command,videoId,recommend,recommendQuery:(query,container)=>recommend(null,container,query),cancelSuggestions,state:()=>({selected,playing,visible:!panel.hidden,withChat:document.body.classList.contains('youtube-con-chat'),repeat:repeat.checked})};
