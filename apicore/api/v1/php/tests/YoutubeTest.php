@@ -17,17 +17,21 @@ final class YoutubeTest extends TestCase
         $this->assertSame(false, $router->routePublic('POST', '/youtube/search'));
     }
 
-    public function testNoKeyIsReportedWithoutContactingGoogle(): void
+    public function testCatalogDoesNotRequireASecretOrAnExternalSearch(): void
     {
-        $settings = Settings::instance(); $saved = $settings->YOUTUBE_API_KEY;
-        try {
-            $settings->YOUTUBE_API_KEY = '';
-            $controller = new YoutubeController();
-            $this->assertSame(['searchEnabled'=>false], $controller->status());
-            $this->assertThrows(ServiceUnavailableError::class, fn () => $controller->search(['query'=>'piano']));
-            foreach ([[], ['query'=>[]], ['query'=>' '], ['query'=>str_repeat('a', 241)], ['query'=>"\xff"]] as $data) {
-                $this->assertThrows(\ValueError::class, fn () => $controller->search($data));
-            }
-        } finally { $settings->YOUTUBE_API_KEY = $saved; }
+        $settings=Settings::instance();$saved=$settings->YOUTUBE_API_KEY;
+        try{$settings->YOUTUBE_API_KEY='';$controller=new YoutubeController();$status=$controller->status();
+            $this->assertSame(true,$status['searchEnabled']);$this->assertSame(true,$status['restrictedCatalog']);$this->assertSame(6,count($status['items']));
+            foreach([[],['query'=>[]],['query'=>' '],['query'=>str_repeat('a',241)],['query'=>"\xff"]] as $data)$this->assertThrows(\ValueError::class,fn()=>$controller->search($data));
+        }finally{$settings->YOUTUBE_API_KEY=$saved;}
+    }
+    public function testSearchNeverReturnsUnapprovedMusic(): void
+    {
+        $ids=array_column(\Apicore\Services\YoutubeCatalog::items(),'id');
+        foreach(['piano','lofi','descanso','River Flows in You','Nuvole Bianche','musica alegre positiva'] as $query){
+            $items=\Apicore\Services\YoutubeCatalog::search($query);$this->assertTrue(count($items)>0);
+            foreach($items as $item)$this->assertTrue(in_array($item['id'],$ids,true));
+        }
+        foreach(['Bad Bunny','bad bunny piano','reggaeton','video desconocido','https://youtu.be/M7lc1UVf-VE'] as $query)$this->assertThrows(\ValueError::class,fn()=>\Apicore\Services\YoutubeCatalog::search($query));
     }
 }
