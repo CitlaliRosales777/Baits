@@ -52,5 +52,12 @@ with wave.open(str(wav), 'wb') as out:
 music = folder / 'musica.mp3'
 subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', str(wav), '-af', 'loudnorm=I=-20:TP=-2:LRA=7', '-codec:a', 'libmp3lame', '-b:a', '128k', str(music)], check=True)
 sources.append(dict(archivo='musica.mp3', autor='Moodsitto', licencia='Original del proyecto', fuente='Acordes renderizados por preparar-sonidos.py; sin grabaciones de terceros', sha256=hashlib.sha256(music.read_bytes()).hexdigest()))
+# Unifica la sonoridad y conserva trazabilidad del archivo de origen, sin cambiar su licencia.
+for entry in sources:
+    source=folder/entry['archivo'];target=source.with_name(source.stem+'-nivel.mp3')
+    subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-i',str(source),'-af','loudnorm=I=-18:TP=-2:LRA=7','-codec:a','libmp3lame','-b:a','128k',str(target)],check=True)
+    entry['sha256Original']=entry['sha256'];target.replace(source)
+    entry['sha256']=hashlib.sha256(source.read_bytes()).hexdigest()
+    entry['edicion']='Normalización de sonoridad a -18 LUFS, pico verdadero máximo -2 dBTP; MP3 128 kbps.'
 (folder / 'creditos.json').write_text(json.dumps(dict(fecha='2026-12-02', sonidos=sources), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print('OCHO_MP3_VERIFICADOS', sum(p.stat().st_size for p in folder.glob('*.mp3')))

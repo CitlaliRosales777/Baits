@@ -117,7 +117,7 @@ def page(title, intro, source=''):
     p(intro, M, 88, CW, 10.5, MUTED, limit=34)
     C.setStrokeColor(BORDER); C.setLineWidth(.5); C.line(M, 37, W-M, 37)
     p('Moodsitto  |  Arquitectura e implementación', M, H-28, 470, 8, MUTED)
-    p(f'{PAGE:02d} / 20', W-90, H-28, 55, 8.5, MUTED)
+    p(f'{PAGE:02d} / 21', W-90, H-28, 55, 8.5, MUTED)
     if source:
         p(source, M, H-52, CW, 7.6, MUTED, limit=20)
     C.bookmarkPage(f'pagina-{PAGE}')
@@ -446,15 +446,29 @@ end()
 
 # 20 El motor conserva su contexto mientras la vista interna cambia de página.
 page('Chat y minirreproductor persistentes', 'Cuidarme permanece privado y organizado por pestañas. El chat y el minirreproductor acompañan la navegación sin perder conversación, borrador ni reproducción.', 'Fuentes: espacio.html, espacio.js, audio-global.js, chat-widget.js, audio/creditos.json y chat-audio-validacion.json.')
-dh=image('cuidarme-reproductor.png', M, 139, 525, 345)
+dh=image('cuidarme-reproductor.png', M, 139, 525, 330)
 p('Vista autenticada con chat único y minirreproductor siempre visible.',M,139+dh+8,525,8.4,MUTED)
 x=M+548
 node(x,142,222,102,'Chat que permanece','Mensajes, borrador, apertura y respuesta pendiente sobreviven a los cambios de sección.',LILAC)
-node(x,257,222,103,'Ocho sonidos MP3','Un elemento nativo compartido. Rangos HTTP 206 para móvil; controles y temporizador sincronizados.',PAPER)
-node(x,374,222,108,'Privacidad y ciclo de vida','Chat en memoria, sin almacenamiento persistente. Recargar, cerrar pestaña o sesión elimina chat y audio.',PAPER)
-note('Comprobación real', 'Chromium y WebKit móvil; 360 y 1440 px, cinco secciones, conversación real con Groq, ocho MP3 decodificados, repetición, Atrás, pausa y salida de sesión. Falta comprobar el altavoz de un teléfono físico.',top=493,height=43)
+node(x,257,222,103,'Mezcla de hasta tres MP3','Elementos nativos, ganancias individuales y volumen maestro. Respaldo nativo y rangos HTTP 206 para móvil.',PAPER)
+node(x,374,222,108,'Control flotante y carga','Vista completa sin franja inferior. Mini ampliable; indicador durante acceso. Recargar o salir limpia chat y audio.',PAPER)
+note('Comprobación real', 'Chromium: señal posterior a ganancia y silencio a volumen cero. WebKit: reproducción nativa y mezcla. 360 y 1440 px; pruebas directas de carga, pausa y navegación. La salida física del teléfono queda por confirmar.',top=493,height=43)
 end()
 
-assert PAGE == 20
+# 21 Nuevas herramientas: datos propios, ajustes voluntarios y recorridos originales.
+page('Cuatro herramientas para mi bienestar', 'Mezclas y favoritos en la cuenta, respiración ajustable, semana emocional completa y recorridos para concentrarse o descansar. Ninguna herramienta escribe una emoción automáticamente.', 'Fuentes: Bienestar.php, mezclador.js, bienestar.js, resumen-semanal.js, recorridos.js y cuatro-mejoras-validacion.json.')
+left=image('semana-emocional.png',M,139,365,205)
+right=image('recorrido-bienestar.png',M+405,139,365,205)
+p('Resumen de una cuenta sintética: 105 registros, siete días locales.',M,139+left+7,365,8,MUTED)
+p('Recorridos originales con pausa, avance voluntario y finalización.',M+405,139+right+7,365,8,MUTED)
+table(['Herramienta','Comportamiento y datos'],[
+    ['Mezcla y favoritos','De una a tres pistas; niveles independientes, mayoría de MongoDB y clave cuenta:UUID.'],
+    ['Respiración','Libre o guiada; inhalar/exhalar de 2 a 8 segundos, sin retener; guía y señal opcionales.'],
+    ['Semana emocional','Consulta las dos semanas completas en America/Tijuana, sin el límite de 100 del diario.'],
+    ['Recorridos','Concentrarme: 5 min. Descansar: 4 min. Avance temporal en memoria, sin evaluación clínica.'],
+],[135,CW-135],top=375,size=9,rowpad=7)
+end()
+
+assert PAGE == 21
 C.save()
 print(json.dumps({'pdf': str(OUT), 'paginas': PAGE, 'formato': 'A4 horizontal', 'referencias': REFS}, ensure_ascii=False))

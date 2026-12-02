@@ -1,6 +1,6 @@
 # Documentación técnica visual
 
-El PDF se entrega en A4 horizontal con 20 páginas, diagramas vectoriales, modelo de
+El PDF se entrega en A4 horizontal con 21 páginas, diagramas vectoriales, modelo de
 datos, contratos, flujos de interfaz, recuperación y límites de operación. Sus
 capturas utilizan una cuenta sintética identificada y recursos originales del proyecto.
 No contiene archivos de configuración privados, claves ni volcados.
@@ -29,3 +29,5 @@ Actualización del 2 de diciembre de 2026: dominio fijo https://moodsito.lvltech
 Página 20: Cuidarme por pestañas y reproductor compartido que conserva el contexto de audio al navegar; pruebas reales en local y HTTPS.
 
 Revisión de audio y chat: minirreproductor siempre visible, ocho MP3 nativos con rangos HTTP, conversación y borrador conservados entre secciones. Pruebas Chromium y WebKit móvil; el altavoz del teléfono físico queda por confirmar.
+
+Página 21: mezclas y favoritos en la cuenta, respiración ajustable, resumen semanal completo y recorridos. El minirreproductor ahora flota sin reservar una franja; la autenticación muestra su indicador de carga real.

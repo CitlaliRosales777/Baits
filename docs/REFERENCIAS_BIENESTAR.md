@@ -4,10 +4,10 @@ Consulta de páginas oficiales el 2 de diciembre de 2026. Las propuestas son ada
 
 | Referencia y función observada | Aplicación propuesta | Prioridad y alcance |
 | --- | --- | --- |
-| [Noisli](https://www.noisli.com/features): combinación de sonidos, volumen por pista, favoritos y temporizador de sesiones. | Mezclar lluvia y bosque con controles independientes; guardar combinaciones como «Estudiar» y «Descansar». | Alta. Esta entrega añade ocho pistas, reproductor persistente y temporizador; mezcla y favoritos quedan propuestos. |
-| [Calm](https://support.calm.com/hc/en-us/articles/360000069973-Calm-Breathing-Exercises-How-to-Adjust-Speed-Timers-Haptics-Vibrations): respiración visual con ritmo, duración y audio ajustables. | Selector de ritmo y señal visual o sonora opcional dentro de Respirar. | Alta. Conservar la pausa actual; permitir personalizarla sin introducir recomendaciones clínicas automáticas. |
-| [Moodfit](https://www.getmoodfit.com/mood-journal): búsqueda del diario, tendencias por día y hora, comparación con sueño y exportación. | Resumen semanal con notas propias, etiquetas de actividad y horas de sueño opcionales. | Alta. Mostrar relaciones observadas sin afirmar causalidad ni diagnóstico. |
-| [Headspace](https://www.headspace.com/app): biblioteca por necesidades, recursos de sueño y programas guiados. | Recorridos breves «Necesito una pausa», «Quiero concentrarme» y «Cerrar mi día», con ejercicios originales en español. | Media. Empezar con tres recorridos pequeños; contenido clínico requiere revisión profesional. |
+| [Noisli](https://www.noisli.com/features): combinación de sonidos, volumen por pista, favoritos y temporizador de sesiones. | Mezclar lluvia y bosque con controles independientes; guardar combinaciones como «Estudiar» y «Descansar». | Implementado: hasta tres de ocho pistas, niveles independientes, favoritos en la cuenta y temporizador. |
+| [Calm](https://support.calm.com/hc/en-us/articles/360000069973-Calm-Breathing-Exercises-How-to-Adjust-Speed-Timers-Haptics-Vibrations): respiración visual con ritmo, duración y audio ajustables. | Selector de ritmo y señal visual o sonora opcional dentro de Respirar. | Implementado: inhalación/exhalación de 2 a 8 segundos, duración ajustable y señal opcional, sin retenciones. |
+| [Moodfit](https://www.getmoodfit.com/mood-journal): búsqueda del diario, tendencias por día y hora, comparación con sueño y exportación. | Resumen semanal, con posibilidad futura de etiquetas de actividad y sueño. | Implementado el resumen completo por días y emociones; sueño y nuevas etiquetas quedan propuestos. |
+| [Headspace](https://www.headspace.com/app): biblioteca por necesidades, recursos de sueño y programas guiados. | Recorridos breves para concentrarse o descansar, con textos originales en español. | Implementados dos recorridos con tres pasos, pausa y avance voluntario. |
 
 ## Orden recomendado
 

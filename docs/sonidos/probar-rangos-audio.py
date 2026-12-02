@@ -14,7 +14,7 @@ def request(path,headers=None,method='GET'):
     except urllib.error.HTTPError as error:
         response=error
     with response:return response.status,dict(response.headers),response.read()
-for header,status,expected in [('bytes=0-1',206,source[:2]),('bytes=100-199',206,source[100:200]),('bytes=-16',206,source[-16:]),('bytes=317990-',206,source[317990:]),('bytes=9999999-',416,b''),('bytes=20-10',416,b''),('bytes=-0',416,b'')]:
+for header,status,expected in [('bytes=0-1',206,source[:2]),('bytes=100-199',206,source[100:200]),('bytes=-16',206,source[-16:]),('bytes='+str(len(source)-6)+'-',206,source[-6:]),('bytes=9999999-',416,b''),('bytes=20-10',416,b''),('bytes=-0',416,b'')]:
     code,headers,data=request('/audio/lluvia.mp3',{'Range':header})
     assert code==status and data==expected,(header,code)
     assert headers['Content-Type']=='audio/mpeg'
