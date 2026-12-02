@@ -43,6 +43,7 @@ link.replace('/opt/moodsitto-demo/current')
                          ('fpm.conf', '/opt/moodsitto-demo/fpm.conf'),
                          ('nginx-isolado.conf', '/opt/moodsitto-demo/nginx-isolado.conf'),
                          ('sincronizar-url.py', '/opt/moodsitto-demo/sincronizar-url.py'),
+                         ('servicios-despliegue.py', '/opt/moodsitto-demo/servicios-despliegue.py'),
                          ('moodsitto-demo.service', '/etc/systemd/system/moodsitto-demo.service'),
                          ('moodsitto-demo-web.service', '/etc/systemd/system/moodsitto-demo-web.service'),
                          ('moodsitto-demo-url-sync.service', '/etc/systemd/system/moodsitto-demo-url-sync.service'),
@@ -85,7 +86,7 @@ if not p.exists():
 '''
     remote('python3 -c ' + shlex.quote(binary), timeout=50)
     remote('php -l /opt/moodsitto-demo/router.php && php-fpm8.3 -t -y /opt/moodsitto-demo/fpm.conf && runuser -u moodsitto-demo -- nginx -t -c /opt/moodsitto-demo/nginx-isolado.conf && systemd-analyze verify /etc/systemd/system/moodsitto-demo.service /etc/systemd/system/moodsitto-demo-web.service /etc/systemd/system/moodsitto-demo-tunnel.service')
-    remote('systemctl daemon-reload; systemctl enable moodsitto-demo.service moodsitto-demo-web.service moodsitto-demo-tunnel.service moodsitto-demo-url-sync.timer; systemctl restart moodsitto-demo.service; systemctl start moodsitto-demo-web.service moodsitto-demo-tunnel.service; systemctl start moodsitto-demo-url-sync.service moodsitto-demo-url-sync.timer')
+    remote('python3 /opt/moodsitto-demo/servicios-despliegue.py')
     print(remote('systemctl show moodsitto-demo moodsitto-demo-tunnel -p ActiveState -p MainPID'))
 
 

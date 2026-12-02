@@ -16,6 +16,19 @@ UNITS = {
     'sync': 'moodsitto-demo-url-sync.service',
 }
 ACTIONS = ('Status', 'StartTunnel', 'StopTunnel', 'SyncUrl', 'RestartApi', 'RestartWeb', 'RestartMailer')
+DOMAIN_FILE = Path('/etc/moodsitto-demo/public-domain.json')
+PAUSED_FILE = Path('/opt/moodsitto-demo/publicacion-pausada')
+
+
+def fixed_domain():
+    if not DOMAIN_FILE.exists():
+        return None
+    settings = json.loads(DOMAIN_FILE.read_text())
+    if settings.get('enabled') is not True:
+        return None
+    if settings.get('url') != 'https://moodsito.lvltechmx.com':
+        raise ValueError('Dominio no permitido')
+    return settings['url']
 
 
 def systemctl(verb, key):
@@ -32,7 +45,7 @@ def unit_state(key):
 
 
 def valid_url(value):
-    return isinstance(value, str) and re.fullmatch(r'https://[a-z0-9-]+\.trycloudflare\.com', value) is not None
+    return value == 'https://moodsito.lvltechmx.com' or (isinstance(value, str) and re.fullmatch(r'https://[a-z0-9-]+\.trycloudflare\.com', value) is not None)
 
 
 def current_url(tunnel):
@@ -63,19 +76,33 @@ def probe(url, health=False):
 
 def snapshot():
     services = {key: unit_state(key) for key in ('tunnel', 'web', 'api', 'mailer')}
-    url = current_url(services['tunnel'])
+    domain = fixed_domain()
+    enabled = not PAUSED_FILE.exists() if domain else services['tunnel'].get('ActiveState') == 'active'
+    url = (domain if enabled else None) if domain else current_url(services['tunnel'])
     api = probe('http://127.0.0.1:18082/api/health', health=True)
     public = probe(url + '/api/health', health=True) if url else False
     # La salud requiere una respuesta real, no únicamente que systemd diga active.
     return {'ObservedAtUtc': datetime.now(timezone.utc).isoformat(), 'Node': 'VPS · 100.94.145.63',
-        'Services': services, 'Url': url, 'LocalApiHealthy': api, 'PublicApiHealthy': public,
-        'Ready': api and public and all(services[k].get('ActiveState') == 'active' for k in ('web', 'api', 'tunnel'))}
+        'Services': services, 'Url': url, 'Mode': 'domain' if domain else 'tunnel', 'PublicEnabled': enabled,
+        'LocalApiHealthy': api, 'PublicApiHealthy': public,
+        'Ready': enabled and api and public and all(services[k].get('ActiveState') == 'active' for k in (('web', 'api') if domain else ('web', 'api', 'tunnel')))}
 
 
 def execute(action):
     if action not in ACTIONS:
         raise ValueError('Acción no permitida')
-    if action == 'StartTunnel':
+    domain = fixed_domain()
+    if action == 'StartTunnel' and domain:
+        # En modo dominio el panel abre el virtual host propio; no necesita Cloudflare.
+        systemctl('start', 'api')
+        systemctl('start', 'web')
+        PAUSED_FILE.unlink(missing_ok=True)
+        systemctl('start', 'sync')
+    elif action == 'StopTunnel' and domain:
+        PAUSED_FILE.touch(mode=0o644)
+        # Cierra también cualquier acceso temporal alternativo que siga encendido.
+        systemctl('stop', 'tunnel')
+    elif action == 'StartTunnel':
         # start es idempotente: conserva el hostname cuando el túnel ya está activo.
         for key in ('api', 'web', 'tunnel'):
             systemctl('start', key)
@@ -94,7 +121,9 @@ def execute(action):
     expected = {'RestartApi': 'api', 'RestartWeb': 'web', 'RestartMailer': 'mailer', 'StartTunnel': 'tunnel'}
     succeeded = True
     if action == 'StopTunnel':
-        succeeded = result['Services']['tunnel']['ActiveState'] == 'inactive'
+        succeeded = result['Services']['tunnel']['ActiveState'] == 'inactive' and (not result['PublicEnabled'] if domain else True)
+    elif action == 'StartTunnel' and domain:
+        succeeded = result['PublicEnabled'] and all(result['Services'][k]['ActiveState'] == 'active' for k in ('web', 'api'))
     elif action in expected:
         succeeded = result['Services'][expected[action]]['ActiveState'] == 'active'
     elif action == 'SyncUrl':

@@ -1,6 +1,6 @@
-# Exposición pública temporal de Moodsitto
+# Publicación HTTPS de Moodsitto
 
-La web y la API se ejecutan en el VPS. Cloudflare Quick Tunnel proporciona HTTPS y una URL temporal gratuita sin comprar un dominio. Esta entrega es para una presentación académica; no tiene una garantía de disponibilidad ni un hostname permanente.
+La web y la API se ejecutan en el VPS. La dirección activa es https://moodsito.lvltechmx.com, con DNS en Microsoft 365 y certificado propio de Let’s Encrypt. El túnel temporal anterior está deshabilitado. Esta entrega conserva alcance de presentación académica y no ofrece garantía de disponibilidad. [Configuración del dominio y pruebas](DOMINIO.md).
 
 La dirección actual se consulta en `/opt/moodsitto-demo/publicacion.json` del VPS. Al reiniciar el túnel, Cloudflare asigna otra dirección. El temporizador `moodsitto-demo-url-sync.timer` sincroniza los enlaces nuevos de recuperación y CORS con esa URL, conservando claves y estado de activación. Los enlaces emitidos con una dirección anterior requieren solicitar uno nuevo desde la publicación actual.
 

@@ -1,5 +1,5 @@
 ﻿# La publicación tiene su propio estado, con hora y nodo, sin reutilizar resultados antiguos como actuales.
-$publicationUi = New-OperationPage $publicationPage 'Publicación de Moodsitto' 'Controla el acceso HTTPS temporal y los servicios propios del VPS.' 352 'Estado observado y operaciones'
+$publicationUi = New-OperationPage $publicationPage 'Publicación de Moodsitto' 'Controla el acceso HTTPS y los servicios propios del VPS.' 352 'Estado observado y operaciones'
 $publicationStatus = [Windows.Forms.Label]::new()
 $publicationStatus.Location = [Drawing.Point]::new(20, 83)
 $publicationStatus.Size = [Drawing.Size]::new(940, 27)
@@ -40,10 +40,16 @@ $publicationUi.Card.Controls.Add($publicationNote)
 $script:PublicationSnapshot = $null
 $script:PublicationButtons = @($publicationRefresh,$publicationStart,$publicationStop,$publicationOpen,$publicationCopy,$publicationSync,$publicationApi,$publicationWeb,$publicationMail)
 
+function Get-PublicationEnabled {
+    if (-not $script:PublicationSnapshot) { return $false }
+    if ($script:PublicationSnapshot.Mode -eq 'domain') { return [bool]$script:PublicationSnapshot.PublicEnabled }
+    return $script:PublicationSnapshot.Services.tunnel.ActiveState -eq 'active'
+}
+
 function Update-PublicationButtons {
     param([bool]$Busy = $false)
     foreach ($button in $script:PublicationButtons) { $button.Enabled = -not $Busy }
-    $active = $script:PublicationSnapshot -and $script:PublicationSnapshot.Services.tunnel.ActiveState -eq 'active'
+    $active = Get-PublicationEnabled
     $link = $active -and (Test-PublicationUrl $script:PublicationSnapshot.Url)
     $publicationStop.Enabled = -not $Busy -and $active
     $publicationStart.Enabled = -not $Busy -and -not $active
@@ -56,15 +62,23 @@ function Show-PublicationReport {
     $script:PublicationSnapshot = $Report.Snapshot
     $state = $Report.Snapshot
     $when = ([DateTimeOffset]::Parse($state.ObservedAtUtc)).ToLocalTime().ToString('dd/MM/yyyy HH:mm:ss')
-    $active = $state.Services.tunnel.ActiveState -eq 'active'
+    $active = Get-PublicationEnabled
+    $domain = $state.Mode -eq 'domain'
+    $publicationStart.Text = if ($domain) { 'Activar publicación' } else { 'Activar túnel' }
+    $publicationStop.Text = if ($domain) { 'Pausar publicación' } else { 'Desactivar túnel' }
+    $publicationNote.Text = if ($domain) { 'Dominio fijo con HTTPS directo al VPS. Pausar cierra el acceso público; los motores siguen encendidos.' }
+        else { 'Al reactivar el túnel puede cambiar la URL. Los nuevos correos usarán el enlace sincronizado.' }
     $label = if ($state.Ready) { 'Publicación disponible · API comprobada' }
+        elseif ($domain -and -not $active) { 'Publicación pausada · sin acceso público' }
+        elseif ($domain) { 'Dominio activo · la API pública no responde correctamente' }
         elseif ($state.Services.tunnel.ActiveState -eq 'failed') { 'Túnel en fallo · consulta el servicio' }
         elseif (-not $active) { 'Túnel desactivado · sin acceso público' }
         elseif (-not $state.Url) { 'Túnel activo · esperando enlace sincronizado' }
         else { 'Túnel activo · la API pública no responde correctamente' }
     $publicationStatus.Text = "$label · $when"
     $publicationStatus.ForeColor = if ($state.Ready) { $green } elseif (-not $active) { $slate } else { $red }
-    $publicationServices.Text = "$($state.Node) | Túnel: $($state.Services.tunnel.ActiveState) | Web: $($state.Services.web.ActiveState) | API: $($state.Services.api.ActiveState) | Correo: $($state.Services.mailer.ActiveState)"
+    $access = if ($domain) { 'Dominio fijo' } else { "Túnel: $($state.Services.tunnel.ActiveState)" }
+    $publicationServices.Text = "$($state.Node) | $access | Web: $($state.Services.web.ActiveState) | API: $($state.Services.api.ActiveState) | Correo: $($state.Services.mailer.ActiveState)"
     $publicationUrl.Text = if ($active -and (Test-PublicationUrl $state.Url)) { $state.Url } else { '' }
     Write-Log ($Report | ConvertTo-Json -Depth 7) 'ESTADO'
     if (-not $Report.Succeeded) { throw 'La operación no alcanzó el estado esperado; consulta el resultado observado.' }

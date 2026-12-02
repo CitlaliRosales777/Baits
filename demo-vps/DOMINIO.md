@@ -1,23 +1,22 @@
-# Subdominio solicitado: moodsito.lvltechmx.com
+# Dominio HTTPS de Moodsitto
 
-## Estado de preparación
+Dirección canónica: **https://moodsito.lvltechmx.com**. Registro A `moodsito → 82.39.109.204`, TTL 3600, creado en Microsoft 365 el 2 de diciembre de 2026. Los registros raíz, correo y otros subdominios permanecen iguales.
 
-Se preparó un virtual host exclusivo para el desafío ACME en el puerto 80 del VPS. La configuración es válida y se aplicó mediante recarga gradual, conservando el PID del Nginx compartido. La API existente respondió 200, cloud respondió 302 y la API de Moodsitto respondió 200 después del cambio. La publicación temporal y su proceso permanecen activos.
+## HTTPS y aplicación
 
-El subdominio todavía no existe en DNS. Los servidores autoritativos observados son `ns1` a `ns4.bdm.microsoftonline.com`. La cuenta del navegador devuelve el error 100014 de Microsoft 365: cuenta personal sin permisos empresariales. Se necesita la cuenta empresarial administradora para crear únicamente este registro:
+Let’s Encrypt emitió un certificado propio válido hasta el 2 de marzo de 2027. Certbot usa webroot en `/var/lib/moodsitto-acme`; su temporizador de renovación está activo y el hook propio recarga Nginx tras renovar ese certificado. `dominio-https.conf` redirige HTTP a HTTPS y reenvía solo este host al origen aislado `127.0.0.1:18082`. Los logs propios omiten argumentos de URL para evitar registrar tokens de recuperación.
 
-| Tipo | Nombre | Valor | TTL |
-|---|---|---|---|
-| A | moodsito | 82.39.109.204 | 3600 |
+`/etc/moodsitto-demo/public-domain.json` selecciona el modo de dominio fijo. El sincronizador conserva esta dirección aunque se ejecute el temporizador anterior y actualiza CORS, los nuevos enlaces de recuperación y `publicacion.json`, sin sustituir secretos. El túnel temporal quedó detenido y deshabilitado; el dominio sigue respondiendo 200. Los despliegues futuros respetan este modo y no reabren Cloudflare.
 
-No modificar los registros raíz, MX, NS, api, cloud ni casa. No agregar un AAAA que apunte a otro equipo.
+## Panel de pruebas
 
-## Secuencia posterior al DNS
+En Publicación, el panel muestra el dominio y los botones **Activar publicación** y **Pausar publicación**. Pausar crea únicamente `/opt/moodsitto-demo/publicacion-pausada`, que hace responder 503 al virtual host propio, y cierra un túnel alternativo si existiera. Activar retira la marca y arranca solamente API/web propios. No reinicia el Nginx compartido ni las bases ni los runners. Se conserva el modo de túnel para instalaciones que aún no tengan dominio.
 
-1. Comprobar la resolución pública del subdominio.
-2. Copiar `activar-dominio.py` y ejecutar en el VPS. Reutiliza Certbot instalado, emite un certificado propio y aplica solo `dominio-https.conf`. Prueba `/api/health` con TLS validado; ante fallo devuelve la configuración anterior.
-3. Antes de cambiar la URL canónica, adaptar la sincronización y el panel al modo de dominio fijo: el túnel temporal ya no determina la disponibilidad del dominio y desactivar publicación debe pausar el virtual host propio.
-4. Actualizar CORS y los nuevos enlaces de recuperación de contraseña al dominio validado; conservar los secretos y el estado de recuperación habilitada.
-5. Probar navegación, login y recuperación, y actualizar la URL mostrada en el panel y su documentación. Solo después retirar el túnel temporal si ya no se necesita.
+## Pruebas y alcance
 
-Hasta completar la secuencia, no se anuncia el subdominio como disponible y no se reemplaza la URL temporal que ya funciona. El archivo `publicacion-pausada` está reservado al futuro control de acceso del virtual host: no detiene Nginx general ni los motores.
+- DNS confirmado en Microsoft 365 y resolver público; TLS validado, SAN correcto, HTTP 301 y `/api/health` 200.
+- Inicio de sesión real, escritura y lectura propia en MariaDB y MongoDB, historial, apertura del chat y recuperación accesible en navegador a 360/1440 px. Datos sintéticos eliminados al terminar.
+- Nueve pruebas del controlador, una del sincronizador y una del despliegue; prueba gráfica del panel con pausa/activación simuladas y lectura real final. La pausa del dominio no se ensayó contra usuarios conectados.
+- API y cloud existentes respondieron 200 y 302; Nginx mantuvo su PID principal. HP conservó runners 4694/4695 con cero reinicios.
+
+Las contraseñas y las claves siguen en los archivos privados existentes. Para acceder desde esta dirección hay que iniciar sesión en el nuevo origen. Los enlaces de recuperación anteriores que usaban el hostname temporal requieren solicitar uno nuevo.

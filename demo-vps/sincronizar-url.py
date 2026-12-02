@@ -1,4 +1,4 @@
-"""Mantiene enlaces nuevos correctos si Cloudflare asigna otra URL temporal."""
+"""Mantiene el dominio fijo o la URL temporal y los enlaces de recuperación coherentes."""
 import json
 import os
 import re
@@ -23,12 +23,20 @@ def atomic(path, content):
 
 
 def main():
-    logs = subprocess.check_output(['journalctl', '-u', 'moodsitto-demo-tunnel', '-n', '200', '--no-pager', '-o', 'cat'], text=True)
-    # Solo el banner propio del túnel; no se aceptan URLs arbitrarias de peticiones o errores.
-    matches = re.findall(r'^\S+ INF \|\s*(https://[a-z0-9-]+\.trycloudflare\.com)\s*\|\s*$', logs, re.M)
-    if not matches:
-        return
-    url = matches[-1]
+    domain = Path('/etc/moodsitto-demo/public-domain.json')
+    settings = json.loads(domain.read_text()) if domain.exists() else {}
+    fixed = settings.get('enabled') is True
+    if fixed:
+        # Un dominio activado no vuelve al hostname temporal aunque siga su temporizador.
+        url = settings.get('url')
+        if url != 'https://moodsito.lvltechmx.com':
+            raise ValueError('Dominio canónico no permitido')
+    else:
+        logs = subprocess.check_output(['journalctl', '-u', 'moodsitto-demo-tunnel', '-n', '200', '--no-pager', '-o', 'cat'], text=True)
+        matches = re.findall(r'^\S+ INF \|\s*(https://[a-z0-9-]+\.trycloudflare\.com)\s*\|\s*$', logs, re.M)
+        if not matches:
+            return
+        url = matches[-1]
     path = Path('/etc/moodsitto-demo/api.env')
     lines = path.read_text().splitlines()
     values = {k: json.loads(v) for line in lines if '=' in line for k, v in [line.split('=', 1)]}
@@ -46,10 +54,11 @@ def main():
         cfg['reset_url'] = reset_url
         atomic(mail, json.dumps(cfg))
     public = Path('/opt/moodsitto-demo/publicacion.json')
-    if not public.exists() or json.loads(public.read_text()).get('url') != url:
-        atomic(public, json.dumps({'url': url, 'temporary': True}))
+    publication = {'url': url, 'temporary': not fixed, 'mode': 'domain' if fixed else 'tunnel'}
+    if not public.exists() or json.loads(public.read_text()) != publication:
+        atomic(public, json.dumps(publication))
     if changed:
-        print('URL temporal sincronizada; se conservan las claves y el estado de activación.')
+        print('URL pública sincronizada; se conservan las claves y el estado de activación.')
 
 
 if __name__ == '__main__':

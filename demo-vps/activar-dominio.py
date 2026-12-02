@@ -2,6 +2,7 @@
 import json
 import socket
 import subprocess
+import time
 import urllib.request
 from pathlib import Path
 
@@ -22,14 +23,22 @@ def main():
         subprocess.run(['nginx', '-t'], check=True, capture_output=True)
         subprocess.run(['nginx', '-s', 'reload'], check=True, capture_output=True)
         # La validación TLS y del hostname queda activa, también en la comprobación final.
-        with urllib.request.urlopen('https://' + DOMAIN + '/api/health', timeout=15) as response:
-            assert response.status == 200 and json.load(response).get('status') == 'ok'
+        for attempt in range(10):
+            try:
+                with urllib.request.urlopen('https://' + DOMAIN + '/api/health', timeout=10) as response:
+                    assert response.status == 200 and json.load(response).get('status') == 'ok'
+                break
+            except (OSError, ValueError):
+                if attempt == 9:
+                    raise
+                time.sleep(1)
     except Exception:
         config.write_bytes(old)
         subprocess.run(['nginx', '-t'], check=True, capture_output=True)
         subprocess.run(['nginx', '-s', 'reload'], check=True, capture_output=True)
         raise
     hook = Path('/etc/letsencrypt/renewal-hooks/deploy/moodsitto-domain.sh')
+    hook.parent.mkdir(parents=True, exist_ok=True)
     hook.write_text('#!/bin/sh\n# Solo recarga tras renovar el certificado propio.\n'
         'if [ "$RENEWED_LINEAGE" = "/etc/letsencrypt/live/moodsito.lvltechmx.com" ]; then\n'
         '    /usr/sbin/nginx -t && /usr/sbin/nginx -s reload\nfi\n')

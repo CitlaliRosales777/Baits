@@ -12,5 +12,5 @@ function Invoke-PublicationControl {
 
 function Test-PublicationUrl {
     param([string]$Url)
-    return $Url -cmatch '^https://[a-z0-9-]+\.trycloudflare\.com$'
+    return $Url -ceq 'https://moodsito.lvltechmx.com' -or $Url -cmatch '^https://[a-z0-9-]+\.trycloudflare\.com$'
 }

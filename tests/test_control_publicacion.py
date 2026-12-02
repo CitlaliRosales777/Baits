@@ -1,6 +1,7 @@
 """Verifica el alcance de las operaciones sin interrumpir el túnel público real."""
 import importlib.util
 import unittest
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -51,6 +52,35 @@ class ControlTests(unittest.TestCase):
                 patch.object(control, 'current_url', return_value='https://prueba.trycloudflare.com'), \
                 patch.object(control, 'probe', side_effect=[True, False]):
             self.assertFalse(control.snapshot()['Ready'])
+
+    def test_fixed_domain_does_not_need_tunnel(self):
+        with patch.object(control, 'fixed_domain', return_value='https://moodsito.lvltechmx.com'), \
+                patch.object(control, 'unit_state', side_effect=lambda k: {'ActiveState': 'inactive' if k == 'tunnel' else 'active'}), \
+                patch.object(control, 'probe', return_value=True), patch.object(control.PAUSED_FILE.__class__, 'exists', return_value=False):
+            result = control.snapshot()
+            self.assertEqual(result['Mode'], 'domain')
+            self.assertTrue(result['Ready'])
+
+    def test_domain_pause_and_start_only_touch_own_gate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            gate = Path(folder) / 'paused'
+            result = self.state(False)
+            result['PublicEnabled'] = False
+            with patch.object(control, 'fixed_domain', return_value='https://moodsito.lvltechmx.com'), \
+                    patch.object(control, 'PAUSED_FILE', gate), patch.object(control, 'snapshot', return_value=result), \
+                    patch.object(control, 'systemctl') as call:
+                self.assertTrue(control.execute('StopTunnel')['Succeeded'])
+                self.assertTrue(gate.exists())
+                call.assert_called_once_with('stop', 'tunnel')
+                result['PublicEnabled'] = True
+                call.reset_mock()
+                self.assertTrue(control.execute('StartTunnel')['Succeeded'])
+                self.assertFalse(gate.exists())
+                self.assertEqual(call.call_args_list, [unittest.mock.call('start', x) for x in ('api', 'web', 'sync')])
+
+    def test_only_requested_domain_allowed(self):
+        self.assertTrue(control.valid_url('https://moodsito.lvltechmx.com'))
+        self.assertFalse(control.valid_url('https://otra.lvltechmx.com'))
 
 
 if __name__ == '__main__':

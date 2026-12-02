@@ -18,6 +18,10 @@ El hostname gratuito puede cambiar después de desactivar y volver a activar el 
 
 **Estados:** “Sin consultar” no significa detenido. “No se pudo confirmar” limpia el enlace anterior. “Publicación disponible” requiere respuesta real de salud; systemd activo por sí solo no basta. Correo muestra estado del trabajador, no una prueba de entrega SMTP.
 
+## Dominio fijo activo
+
+La publicación actual utiliza https://moodsito.lvltechmx.com directamente en el VPS. El panel detecta este modo: **Activar publicación** y **Pausar publicación** sustituyen las acciones del túnel. Pausar cierra únicamente el virtual host mediante una marca propia y detiene cualquier túnel alternativo; activar abre ese host e inicia API/web propios. El dominio fijo no cambia al reactivar. La tabla anterior describe el modo temporal que sigue disponible para otras instalaciones. Ver [configuración del dominio](../demo-vps/DOMINIO.md).
+
 ## Verificación
 
 ```powershell
