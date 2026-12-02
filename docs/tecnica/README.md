@@ -9,3 +9,5 @@ Las páginas 17 a 19 documentan operación del túnel y correo. La desactivació
 Edición vigente: dominio fijo https://moodsito.lvltechmx.com y controles Activar/Pausar publicación, 2 de diciembre de 2026.
 
 Página 20: Cuidarme privado por pestañas y reproductor persistente entre secciones.
+
+Revisión de audio y chat: minirreproductor siempre visible, ocho MP3 nativos con rangos HTTP, conversación y borrador conservados entre secciones. Pruebas Chromium y WebKit móvil; el altavoz del teléfono físico queda por confirmar.
