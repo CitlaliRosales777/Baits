@@ -33,6 +33,7 @@ final class Settings
     public bool $GROQ_ENABLED;
     public string $GROQ_API_KEY;
     public string $GROQ_MODEL;
+    public string $YOUTUBE_API_KEY;
     public bool $PASSWORD_RESET_ENABLED;
     public string $PASSWORD_RESET_URL;
     public string $PASSWORD_RESET_KEY;
@@ -72,6 +73,7 @@ final class Settings
         // '*' allows any origin (fine for a classroom API); set a URL to restrict it
         $this->CORS_ALLOW_ORIGIN = $get('CORS_ALLOW_ORIGIN', '*');
         // Opcional: no impide iniciar APIcore cuando el chat no está configurado.
+        $this->YOUTUBE_API_KEY = (string) $get('YOUTUBE_API_KEY', '');
         $this->GROQ_ENABLED = $get('GROQ_ENABLED', 'false') === 'true';
         $this->GROQ_API_KEY = (string) $get('GROQ_API_KEY', '');
         $this->GROQ_MODEL = (string) $get('GROQ_MODEL', 'openai/gpt-oss-20b');
