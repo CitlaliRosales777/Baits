@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
     <!-- Estilos de controles de acceso y documentos públicos. -->
     <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
-    <link rel="stylesheet" href="css/producto.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-rueda-14">
 </head>
 <body class="pagina-tracking">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -40,7 +40,10 @@
 
         <section id="registrar" aria-label="Registrar emociones">
             <div class="registro-layout"><div class="registro-principal">
-            <header class="registro-introduccion"><h2>¿Qué está presente hoy?</h2><p>Puedes elegir una emoción o reunir varias en el mismo registro.</p></header>
+            <header class="registro-introduccion"><h2>¿Qué está presente hoy?</h2><p>Elige una emoción, reconoce su matiz y encuentra una palabra más precisa.</p></header>
+            <nav class="pasos-emocion" aria-label="Pasos para elegir tu emoción">
+                <ol><li><button type="button" data-paso-emocion="1" aria-current="step" disabled>1. Emoción</button></li><li><button type="button" data-paso-emocion="2" disabled>2. Matiz</button></li><li><button type="button" data-paso-emocion="3" disabled>3. Más preciso</button></li></ol>
+            </nav>
             <div id="rueda">
                 <p class="intro-tracking" id="estado-cartas" role="status" tabindex="-1">Cargando las cartas…</p>
                 <section id="borrador-emociones" class="borrador-emociones" aria-labelledby="titulo-borrador" hidden>
@@ -58,23 +61,19 @@
                 </div>
                 <div class="derecha">
                     <h2 id="pregunta" tabindex="-1">Tu registro</h2>
-                    <div class="campo">
-                        <label for="intensidad">Intensidad</label>
-                        <div class="escala">
-                            <input type="range" id="intensidad" min="1" max="10" value="5">
-                            <output id="valor" for="intensidad">5</output>
-                        </div>
-                        <div class="extremos">
-                            <span>Leve</span>
-                            <span>Muy intensa</span>
-                        </div>
-                    </div>
-
+                    <p id="ruta-emocion" class="ruta-emocion" aria-live="polite"></p>
                     <section id="panel-matices" aria-labelledby="pista-matices">
                         <h3 id="pista-matices">Matices de esta emoción</h3>
-                        <div id="secundarias"></div>
-                        <div id="terciarias" hidden></div>
+                        <div id="secundarias" role="group" aria-label="Seis matices de la emoción"></div>
+                        <div id="terciarias" role="group" aria-label="Seis palabras más precisas" hidden></div>
+                        <button type="button" class="boton" id="continuar-matices" disabled>Continuar</button>
                     </section>
+                    <div id="personalizar-registro" hidden>
+                    <div class="campo">
+                        <label for="intensidad">Intensidad</label>
+                        <div class="escala"><input type="range" id="intensidad" min="1" max="10" value="5"><output id="valor" for="intensidad">5</output></div>
+                        <div class="extremos"><span>Leve</span><span>Muy intensa</span></div>
+                    </div>
                     <details id="detalles-emocion" class="detalles-emocion">
                         <summary>Añadir una nota</summary>
                         <div class="campo">
@@ -85,6 +84,7 @@
                     <div class="acciones">
                         <button type="button" class="boton" id="btn-guardar" data-icono="confirmar">Guardar registro</button>
                         <button type="button" class="boton boton-secundario" id="btn-otra" data-icono="agregar">Añadir al registro</button>
+                    </div>
                     </div>
                 </div>
             </section>
@@ -146,6 +146,8 @@
         let ultimaCarta = null;
         let secundariasElegidas = [];
         let terciariasElegidas = [];
+        // Solo un nivel de seis cartas se presenta a la vez; el cuarto estado es la revisión.
+        let pasoSeleccion = 1;
         let grupoActual = [];
         const borradoresPorCarta = new Map();
         let historial;
@@ -236,6 +238,10 @@
         }
 
         function colorDeRegistro(nombre) {
+            // Los nombres históricos se conservan; sus familias mantienen el color del catálogo.
+            const anteriores = {Enojo: 'enojo', Enfadado: 'enojo', 'Alegría': 'alegria', Felicidad: 'alegria', Poder: 'poder', Fuerza: 'poder', Paz: 'paz', Calma: 'paz'};
+            const familia = emociones.get(anteriores[nombre]);
+            if (familia) return familia.color;
             for (const carta of emociones.values()) {
                 if (carta.nombre === nombre || carta.claveRegistro === nombre) return carta.color;
             }
@@ -341,6 +347,19 @@
 
             dibujarSecundarias();
             dibujarTerciarias();
+            mostrarPaso(2);
+        }
+
+        function mostrarPaso(paso) {
+            pasoSeleccion = paso;
+            $("panel-matices").hidden = paso === 4;
+            $("secundarias").hidden = paso !== 2;
+            $("terciarias").hidden = paso !== 3;
+            $("personalizar-registro").hidden = paso !== 4;
+            $("pregunta").textContent = paso === 2 ? '¿Qué matiz se acerca más?' : paso === 3 ? '¿Cómo lo describirías mejor?' : 'Así se siente hoy';
+            $("pista-matices").textContent = paso === 2 ? 'Elige uno o varios matices y continúa.' : 'Elige una de las seis palabras exteriores.';
+            $("continuar-matices").hidden = paso !== 2;
+            $("ruta-emocion").textContent = [emocionActual.nombre, ...secundariasElegidas, ...terciariasElegidas].join(' → ');
             actualizarBotones();
             $("pregunta").focus();
         }
@@ -358,15 +377,17 @@
                 carta.setAttribute("aria-pressed", String(secundariasElegidas.includes(nombre)));
 
                 carta.addEventListener("click", () => {
-                    const elegido = secundariasElegidas.includes(nombre);
-
-                    secundariasElegidas = elegido
-                        ? secundariasElegidas.filter(item => item !== nombre)
+                    // Cada matiz se puede marcar o desmarcar sin abandonar este paso.
+                    terciariasElegidas = [];
+                    secundariasElegidas = secundariasElegidas.includes(nombre)
+                        ? secundariasElegidas.filter(elegida => elegida !== nombre)
                         : [...secundariasElegidas, nombre];
-
-                    carta.setAttribute("aria-pressed", String(!elegido));
+                    dibujarSecundarias();
                     dibujarTerciarias();
+                    $("ruta-emocion").textContent = [emocionActual.nombre, ...secundariasElegidas].join(' → ');
                     actualizarBotones();
+                    // La reconstrucción conserva el foco en la carta que se acaba de cambiar.
+                    Array.from(contenedor.children).find(boton => boton.textContent === nombre)?.focus();
                 });
                 contenedor.appendChild(carta);
             }
@@ -376,48 +397,35 @@
         function dibujarTerciarias() {
             const contenedor = $("terciarias");
             const matices = emocionActual.secundarias;
-            const disponibles = secundariasElegidas.flatMap(nombre => matices.get(nombre));
+            // La referencia tiene seis palabras exteriores por emoción central, no seis por matiz.
+            const disponibles = [...new Set(Array.from(matices.values()).flat())];
             terciariasElegidas = terciariasElegidas.filter(nombre => disponibles.includes(nombre));
             contenedor.replaceChildren();
-            contenedor.hidden = disponibles.length === 0;
-            if (contenedor.hidden) return;
-
-            const pista = document.createElement("p");
-            pista.className = "pista";
-            pista.textContent = "Si quieres, puedes precisar cada matiz.";
-            contenedor.append(pista);
-
-            for (const matiz of secundariasElegidas) {
-                const grupo = document.createElement("fieldset");
-                const leyenda = document.createElement("legend");
-                leyenda.textContent = matiz;
-                grupo.append(leyenda);
-
-                for (const nombre of matices.get(matiz)) {
-                    const chip = document.createElement("button");
-                    chip.type = "button";
-                    chip.className = "chip";
-                    chip.textContent = nombre;
-                    chip.setAttribute("aria-pressed", String(terciariasElegidas.includes(nombre)));
-                    chip.addEventListener("click", () => {
-                        const elegido = terciariasElegidas.includes(nombre);
-                        terciariasElegidas = elegido
-                            ? terciariasElegidas.filter(item => item !== nombre)
-                            : [...terciariasElegidas, nombre];
-                        chip.setAttribute("aria-pressed", String(!elegido));
-                    });
-                    grupo.append(chip);
-                }
-                contenedor.append(grupo);
+            for (const nombre of disponibles) {
+                const carta = crearCarta(nombre, emocionActual.color, 'secundaria exterior');
+                carta.setAttribute('aria-pressed', String(terciariasElegidas.includes(nombre)));
+                carta.addEventListener('click', () => {
+                    terciariasElegidas = [nombre];
+                    dibujarTerciarias();
+                    mostrarPaso(4);
+                });
+                contenedor.append(carta);
             }
         }
 
-        // Las cartas pueden guardarse con intensidad y sin matices.
+        // Las tres elecciones se guardan juntas; los borradores previos siguen disponibles.
         function actualizarBotones() {
-            $("btn-guardar").disabled = guardandoEmocion;
-            $("btn-otra").disabled = guardandoEmocion || grupoActual.length >= 19;
+            const incompleta = !secundariasElegidas.length || terciariasElegidas.length !== 1;
+            $("continuar-matices").disabled = guardandoEmocion || !secundariasElegidas.length;
+            $("btn-guardar").disabled = guardandoEmocion || incompleta;
+            $("btn-otra").disabled = guardandoEmocion || incompleta || grupoActual.length >= 19;
             $("btn-volver").disabled = guardandoEmocion;
             $("guardar-borrador").disabled = guardandoEmocion;
+            document.querySelectorAll('[data-paso-emocion]').forEach(boton => {
+                const paso = Number(boton.dataset.pasoEmocion);
+                boton.setAttribute('aria-current', paso === Math.min(3, pasoSeleccion) ? 'step' : 'false');
+                boton.disabled = guardandoEmocion || pasoSeleccion === 1 || (paso === 3 && !secundariasElegidas.length);
+            });
         }
 
         function leerEmocionActual() {
@@ -459,11 +467,23 @@
         }
 
         function volverAlMazo() {
+            pasoSeleccion = 1;
             $("detalle").classList.remove("visible");
             $("rueda").hidden = false;
             enfocarCarta(ultimaCarta);
             mostrarBorrador();
+            actualizarBotones();
         }
+
+        document.querySelectorAll('[data-paso-emocion]').forEach(boton => boton.addEventListener('click', () => {
+            const paso = Number(boton.dataset.pasoEmocion);
+            if (paso === 1) $("btn-volver").click();
+            else mostrarPaso(paso);
+        }));
+
+        $("continuar-matices").addEventListener('click', () => {
+            if (secundariasElegidas.length && !guardandoEmocion) mostrarPaso(3);
+        });
 
         $("intensidad").addEventListener("input", evento => {
             $("valor").textContent = evento.target.value;

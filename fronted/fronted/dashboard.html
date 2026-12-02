@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
     <!-- Estilos de controles de acceso y documentos públicos. -->
     <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
-    <link rel="stylesheet" href="css/producto.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-dia-17">
 </head>
 <body class="inicio-app">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -45,17 +45,23 @@
           <div class="inicio-acciones">
             <a href="trackingmazz0o.html" class="boton" data-icono="agregar">Registrar emoción</a>
             <a href="bienestar.html" class="boton boton-secundario" data-icono="cuidar">Un momento para cuidarme</a>
+            <a class="boton boton-secundario" href="agenda.html" data-icono="calendario">Abrir mi agenda</a>
           </div>
         </section>
         <div class="contenido-tablero">
             <div class="agenda-tablero">
                 <!-- El inicio resume hoy; la planificación y el CRUD viven en Mi agenda. -->
                 <section class="resumen-agenda-inicio" aria-labelledby="titulo-agenda-inicio">
-                    <h2 id="titulo-agenda-inicio">Tu día, a tu ritmo</h2>
-                    <p>Consulta tus pendientes de hoy y reserva espacio para lo que necesitas.</p>
+                    <!-- Texto real sobre el espacio libre de la ilustración, legible también en móvil. -->
+                    <div class="dia-escena">
+                        <img class="ilustracion-dia" src="img/tu-dia-a-tu-ritmo.webp" alt="" width="960" height="640" decoding="async">
+                        <div class="dia-texto">
+                            <h2 id="titulo-agenda-inicio">Tu día, a tu ritmo</h2>
+                            <p>Consulta tus pendientes de hoy y reserva espacio para lo que necesitas.</p>
+                        </div>
+                    </div>
                     <p id="estado-recordatorios" role="status"></p>
                     <button id="reintentar-recordatorios" class="boton boton-secundario" hidden>Actualizar resumen</button>
-                    <a class="boton boton-secundario" href="agenda.html" data-icono="calendario">Abrir mi agenda</a>
                 </section>
             </div>
             <section class="emociones-tablero" aria-labelledby="titulo-emociones-tablero">

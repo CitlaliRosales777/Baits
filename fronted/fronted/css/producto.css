@@ -296,6 +296,16 @@ dialog::backdrop { background: rgb(40 32 50 / 45%); }
 /* La agenda tiene su propia ruta; el inicio muestra solo el resumen del día. */
 .resumen-agenda-inicio { padding:1.5rem; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radio); }
 .resumen-agenda-inicio h2 { margin-top:0; }
+.resumen-agenda-inicio:has(.dia-escena) { padding:0; overflow:hidden; }
+.dia-escena { position:relative; min-height:30rem; aspect-ratio:1.4; background:#f8f4f0; }
+.dia-texto { position:relative; z-index:1; padding:1.75rem; }
+.dia-texto h2 { font-size:clamp(1.65rem,2.3vw,2rem); line-height:1.18; letter-spacing:-.025em; color:var(--morado-fuerte); }
+.dia-texto p { max-width:42ch; margin-bottom:0; color:var(--texto); }
+.ilustracion-dia { position:absolute; inset-inline:0; bottom:0; display:block; width:100%; height:auto; }
+.resumen-agenda-inicio:has(.dia-escena) > #estado-recordatorios { margin:1.25rem 1.5rem; }
+.resumen-agenda-inicio:has(.dia-escena) > #estado-recordatorios:empty { display:none; }
+.resumen-agenda-inicio:has(.dia-escena) > #reintentar-recordatorios { margin:0 1.5rem 1.5rem; }
+@media (max-width:39.99rem) { .dia-escena { min-height:22rem; } .dia-texto { padding:1.5rem; } }
 .resumen-agenda-inicio .boton { margin-top:1rem; }
 .agenda-completa { width:100%; max-width:85rem; margin-inline:auto; }
 .agenda-completa .recordatorios { width:100%; }
@@ -469,6 +479,29 @@ body { isolation:isolate; background-image:none; }
 .perfil-sesion .boton { width:100%; }
 @media (min-width:75rem) { .registro-layout, .perfil-layout { grid-template-columns:minmax(0,1fr) 17rem; } .historial-layout { grid-template-columns:17rem minmax(0,1fr); } }
 @media (min-width:90rem) { .pagina-tracking #mazo { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Un nivel de seis cartas por turno: emoción, matiz y palabra exterior. */
+.pasos-emocion { margin-block:0 1.25rem; }
+.pasos-emocion ol { display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; padding:0; margin:0; }
+.pasos-emocion button { min-height:2.8rem; padding:.6rem .85rem; border:1px solid var(--borde); border-radius:.6rem; background:var(--blanco); color:var(--morado-fuerte); font:inherit; font-size:.9rem; }
+.pasos-emocion button[aria-current="step"] { background:var(--morado-fuerte); color:white; border-color:var(--morado-fuerte); }
+.pasos-emocion button:disabled { cursor:default; opacity:1; }
+.pasos-emocion button:disabled:not([aria-current="step"]) { color:var(--texto-secundario); background:var(--fondo); }
+.ruta-emocion { color:var(--texto-secundario); font-size:.95rem; margin-block:.5rem 1.25rem; overflow-wrap:anywhere; }
+#continuar-matices { margin-top:1.25rem; }
+#panel-matices #secundarias, #panel-matices #terciarias { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin:0; }
+#panel-matices .carta { min-height:6.5rem; padding:1rem 1.25rem 1rem .85rem; text-align:left; }
+#panel-matices .carta .nombre { font-family:"Cute Cat","Trebuchet MS",sans-serif; font-size:clamp(1.15rem,2vw,1.5rem); line-height:1.2; }
+#personalizar-registro .campo { margin-block:1rem 1.5rem; }
+#detalle [hidden] { display:none!important; }
+@media (min-width:48rem) {
+    #panel-matices #secundarias, #panel-matices #terciarias { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:47.99rem) {
+    .pagina-tracking #detalle { padding:.75rem; }
+    .pagina-tracking #detalle .derecha { padding:1rem; }
+    .pasos-emocion button { padding:.55rem .65rem; font-size:.8rem; }
+}
 @media (max-width:39.99rem) { .pagina-tracking .carta.principal { padding:.9rem; min-height:11.5rem; } .pagina-tracking .carta-significado { font-size:.8rem; } .diario-guia, .historial-herramientas, .historial-resultados, .perfil-layout .contenido-perfil, .perfil-privacidad, .perfil-sesion { padding:1.25rem; } .perfil-identidad-cabecera .boton { width:100%; } .historial-cabecera .boton { width:100%; } .perfil-layout .datos-perfil { grid-template-columns:1fr; } }
 
 @media (max-width:39.99rem) {  }
