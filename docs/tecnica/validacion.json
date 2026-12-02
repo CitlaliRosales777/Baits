@@ -1,11 +1,11 @@
 {
-  "paginas": 20,
+  "paginas": 21,
   "formato": "A4 horizontal",
-  "marcadores": 20,
+  "marcadores": 21,
   "textoExtraible": true,
   "sinClaves": true,
   "dominio": "https://moodsito.lvltechmx.com",
   "fecha": "2026-12-02",
-  "sha256": "ac0c9b55bc3201cd07f4727385573689693275ad07b7bc061dea0247ab2338f6",
-  "inspeccionVisual": "Páginas previas revisadas; páginas 2, 9 y 20 actualizadas, renderizadas y revisadas sin recortes"
+  "sha256": "827f2cabcabbba74f8f7a7d05448dccebd15dd0bc919b42dd3190bc17748a475",
+  "inspeccionVisual": "Páginas previas revisadas; páginas 20 y 21 renderizadas e inspeccionadas sin recortes"
 }

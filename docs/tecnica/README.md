@@ -1,6 +1,6 @@
 # Manual técnico de Moodsitto
 
-PDF A4 horizontal, 20 páginas. Incluye arquitectura, modelos, interfaz y controles de Publicación del panel. El botón Manual PDF abre este archivo sin conexión.
+PDF A4 horizontal, 21 páginas. Incluye arquitectura, modelos, interfaz y controles de Publicación del panel. El botón Manual PDF abre este archivo sin conexión.
 
 Fuente reproducible: docs/tecnica/generar_documentacion.py y figuras/ en la rama codex/acceso-legal-fronted del mismo repositorio. El PDF y validacion.json coinciden byte a byte con esa entrega.
 
@@ -11,3 +11,5 @@ Edición vigente: dominio fijo https://moodsito.lvltechmx.com y controles Activa
 Página 20: Cuidarme privado por pestañas y reproductor persistente entre secciones.
 
 Revisión de audio y chat: minirreproductor siempre visible, ocho MP3 nativos con rangos HTTP, conversación y borrador conservados entre secciones. Pruebas Chromium y WebKit móvil; el altavoz del teléfono físico queda por confirmar.
+
+Página 21: mezclas y favoritos en la cuenta, respiración ajustable, resumen semanal completo y recorridos. El minirreproductor ahora flota sin reservar una franja; la autenticación muestra su indicador de carga real.
