@@ -7,6 +7,15 @@
     const track=document.getElementById('audio-ambiente');
     const volume=document.getElementById('audio-volumen');
     const duration=document.getElementById('audio-duracion');
+    const shell=window.parent.MoodsittoShell;
+    const visibilidad=document.getElementById('audio-visibilidad');
+    function dibujarVisibilidad(){
+        const oculto=shell?.playerHidden()||false;
+        visibilidad.textContent=oculto?'Mostrar minirreproductor':'Ocultar minirreproductor';
+        visibilidad.setAttribute('aria-pressed',String(!oculto));
+    }
+    visibilidad.addEventListener('click',()=>{shell?.setPlayerHidden(!shell.playerHidden());dibujarVisibilidad();});
+    addEventListener('moodsitto:mini-visibilidad',dibujarVisibilidad);dibujarVisibilidad();
     track.replaceChildren(...audio.tracks.map(item=>new Option(item.name,item.id)));
     const mixture=new Option('Mi mezcla','mezcla');mixture.disabled=true;track.add(mixture);
     const unsubscribe=audio.subscribe(state=>{

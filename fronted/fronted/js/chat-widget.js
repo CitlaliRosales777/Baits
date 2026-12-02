@@ -19,12 +19,12 @@
       <div class="chat-mensajes" id="chat-mensajes" role="log" aria-label="Conversación" aria-relevant="additions"></div>
       <p id="chat-estado" class="chat-estado" role="status">Conectando…</p>
       <a id="chat-acceso" class="boton boton-secundario" href="login.html" hidden>Iniciar sesión para conversar</a>
-      <div id="chat-permiso" class="chat-permiso" hidden><p>Groq procesará tus mensajes, emociones recientes y agenda para responder. <a href="privacidad.html#asistente">Privacidad</a>.</p><label><input id="chat-consentimiento" type="checkbox"><span>Acepto compartir este contexto</span></label></div>
+      <div id="chat-permiso" class="chat-permiso" hidden><p>Groq procesará tus mensajes y, con contexto personal activo, emociones recientes, agenda y la forma de trato que elijas en tu perfil para responder. <a href="privacidad.html#asistente">Privacidad</a>.</p><label><input id="chat-consentimiento" type="checkbox"><span>Acepto compartir este contexto</span></label></div>
       <form id="chat-form" class="chat-compositor" hidden>
         <label class="solo-lectores" for="chat-texto">Mensaje para Moodsitto</label><textarea id="chat-texto" rows="2" maxlength="1500" required aria-describedby="chat-contador" placeholder="Escribe lo que tienes en mente…"></textarea>
         <button class="boton" type="submit" id="chat-enviar" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></button><small class="solo-lectores" id="chat-contador">0 de 1500 caracteres</small>
       </form>
-      <details class="chat-info"><summary>IA · Contexto y privacidad</summary><p>Puede equivocarse; no ofrece terapia ni atención de emergencia. La conversación permanece al cambiar de sección. Se borra al recargar, cerrar esta pestaña, cerrar sesión o empezar una nueva.</p><label><input id="chat-contexto" type="checkbox" checked> Incluir mis emociones recientes y agenda</label><p>Consulta hasta 20 registros emocionales y 50 recordatorios vigentes; no todo el historial. <a href="privacidad.html#asistente">Más información</a>.</p></details>
+      <details class="chat-info"><summary>IA · Contexto y privacidad</summary><p>Puede equivocarse; no ofrece terapia ni atención de emergencia. La conversación permanece al cambiar de sección. Se borra al recargar, cerrar esta pestaña, cerrar sesión o empezar una nueva.</p><label><input id="chat-contexto" type="checkbox" checked> Incluir emociones, agenda y mi forma de trato</label><p>Consulta hasta 20 registros emocionales y 50 recordatorios vigentes; no todo el historial. La forma de trato se elige en <a href="perfil.html">Mi perfil</a>. <a href="privacidad.html#asistente">Más información</a>.</p></details>
     </section>`;
     document.body.append(contenedor);
     const ventana=document.getElementById('chat-ventana');
@@ -43,5 +43,5 @@
     acceso.href='login.html?volver='+encodeURIComponent(location.pathname.split('/').pop()+'#chat');
     if(location.hash==='#chat') mostrar(true);
     // Se carga tras el marcado y comprueba disponibilidad al abrir, sin enviar aún contexto personal.
-    const script=document.createElement('script');script.src='js/chat.js?v=20261202-persistente-1';document.body.append(script);
+    const script=document.createElement('script');script.src='js/chat.js?v=20261202-trato-1';document.body.append(script);
 })();

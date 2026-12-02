@@ -11,6 +11,7 @@
     <!-- Estilos de controles de acceso y documentos públicos. -->
     <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
     <link rel="stylesheet" href="css/producto.css?v=20261201-chatlogo-19">
+    <style>/* Controles de preferencia integrados en el perfil. */ #tratamiento-form label{display:block;font-weight:600}#tratamiento-ia{width:100%;min-height:44px;margin:.5rem 0;padding:.6rem;border:1px solid #9a8d9e;border-radius:8px;background:var(--blanco);color:var(--texto)}</style>
 </head>
 <body class="pagina-perfil">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -69,6 +70,8 @@
                     <label class="preferencia-fila"><span>Reducir animaciones</span><input type="checkbox" id="preferencia-movimiento"></label>
                     <p id="estado-preferencias" class="mensaje-producto" role="status">Esta preferencia se guarda solo en este navegador.</p>
                 </section>
+                <!-- Esta elección pertenece a la cuenta; no se infiere por nombre ni por apariencia. -->
+                <section class="preferencias" aria-labelledby="titulo-trato"><h2 id="titulo-trato">Cómo me habla la IA</h2><form id="tratamiento-form"><label for="tratamiento-ia">Forma de trato</label><select id="tratamiento-ia"><option value="sin_preferencia">Sin especificar</option><option value="femenino">En femenino</option><option value="masculino">En masculino</option><option value="neutro">Lenguaje neutro</option></select><p class="mensaje-producto">Elige cómo quieres que se dirija a ti. Al guardar, permites compartir esta preferencia con Groq cuando actives el contexto personal del chat. No se deduce tu sexo por el nombre.</p><button type="submit" id="tratamiento-guardar" class="boton boton-secundario" disabled>Guardar forma de trato</button><p id="tratamiento-estado" role="status" class="mensaje-producto"></p></form></section>
                 <section class="perfil-privacidad" aria-labelledby="titulo-privacidad-perfil"><h2 id="titulo-privacidad-perfil">Tus datos y tu privacidad</h2><p>Consulta cómo se usan tus datos y descarga tus registros emocionales desde el historial.</p><a href="trackingmazz0o.html#historial" data-icono="emociones">Abrir mis registros</a><a href="privacidad.html">Aviso de privacidad</a><a href="contacto.html">Contacto y soporte</a></section>
                 <section class="perfil-sesion" aria-labelledby="titulo-sesion"><h2 id="titulo-sesion">Tu sesión</h2><p class="mensaje-producto">Si compartes este equipo, cierra tu sesión al terminar.</p><button type="button" class="boton boton-secundario" id="cerrar-sesion" data-icono="salir">Cerrar sesión</button></section>
             </aside>
@@ -95,7 +98,8 @@
     <!-- datos del perfil y sesion -->
     <script src="js/auth.js?v=20261202-carga-1"></script>
     <script src="js/producto.js?v=20261201-producto-11"></script>
-    <script src="js/chat-widget.js?v=20261202-persistente-2"></script>
+    <script src="js/chat-widget.js?v=20261202-trato-1"></script>
+    <script src="js/tratamiento.js?v=20261202-1"></script>
     <script src="js/decoracion.js?v=20261201-producto-11"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 /* Herramientas con espacio propio; los detalles mantienen la pantalla de Sonidos ligera. */
 [hidden]{display:none!important}
+@media(min-width:1024px){.solo-movil-reproductor{display:none!important}}
 .bienestar-espacio button:disabled{background:#ede8ee;color:#6b626d;opacity:1;cursor:default;box-shadow:none}
 .resumen-semanal button:disabled{background:#ede8ee;color:#6b626d;opacity:1;cursor:default;box-shadow:none}
 .recorrido-eleccion [aria-pressed=true]:disabled{background:var(--morado);color:var(--blanco)}

@@ -59,6 +59,11 @@
             estado.textContent='';
         }catch(error){
             if(turno!==generacion) return;
+            // Una actualización del consentimiento conserva el borrador y pide aceptar la versión vigente.
+            if(error.status===400&&error.message.includes('Confirma el envío')){
+                consentimiento.checked=false;form.hidden=true;permiso.hidden=false;await disponibilidad();
+                estado.textContent='Revisa y acepta el contexto que se compartirá para continuar.';return;
+            }
             // El texto queda intacto. Un error nunca se presenta como una respuesta del asistente.
             estado.textContent=error.status===429?'El chat está ocupado. Espera un momento; tu texto sigue aquí.':'No pudimos recibir la respuesta. Tu texto sigue aquí para que puedas volver a intentar.';
         }finally{

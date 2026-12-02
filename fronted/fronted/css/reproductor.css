@@ -25,6 +25,8 @@ body.espacio-persistente{display:block}
 .reproductor-ajustes input{width:100%;min-height:36px;accent-color:var(--morado)}
 .reproductor-ajustes select{min-height:44px;border:1px solid #9a8d9e;border-radius:8px;padding:.4rem;background:var(--blanco);color:var(--texto)}
 .reproductor-ajustes p,.reproductor-ajustes a{margin:0;font-size:.8rem;line-height:1.5}
+@media(max-width:1023px){.ocultar-mini-movil #reproductor-global{display:none}}
+@media(min-width:1024px){.solo-movil-reproductor{display:none!important}}
 .espacio-persistente .chat-flotante{right:8px;bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
 .espacio-persistente .chat-burbuja{font-size:.9rem;padding:.65rem .8rem;min-height:52px}
 .espacio-persistente .chat-compositor textarea::placeholder{color:var(--texto-secundario);opacity:1}

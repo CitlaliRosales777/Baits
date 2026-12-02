@@ -47,11 +47,17 @@
     function gains(){
         // Normalizar la suma evita que añadir otra pista multiplique bruscamente el volumen.
         const sum=Math.max(100,layers.reduce((n,l)=>n+l.volumen,0));
-        if(context)master.gain.setTargetAtTime(volume/100,context.currentTime,.03);
+        const remaining=Math.max(0,(end-Date.now())/1000),fade=playing?Math.min(1,remaining/3):1;
+        if(context){
+            // Programa una salida gradual en el reloj de audio, incluso si se ralentizan los temporizadores.
+            const now=context.currentTime;master.gain.cancelScheduledValues(now);
+            master.gain.setTargetAtTime(volume/100*fade,now,.03);
+            if(playing&&remaining>0){master.gain.setValueAtTime(volume/100*fade,now+Math.max(0,remaining-3));master.gain.linearRampToValueAtTime(0,now+remaining);}
+        }
         layers.forEach(layer=>{
             const item=pool.get(layer.pista);if(!item)return;
             if(item.gain){item.media.volume=1;item.gain.gain.setTargetAtTime(layer.volumen/sum,context.currentTime,.03);}
-            else{try{item.media.volume=volume/100*layer.volumen/sum;}catch{}}
+            else{try{item.media.volume=volume/100*layer.volumen/sum*fade;}catch{}}
         });
     }
     function stop(text='El audio está detenido.'){
@@ -64,17 +70,17 @@
         left=snapshot().remaining;version++;playing=false;busy=false;clearInterval(timer);
         pool.forEach(({media})=>media.pause());context?.suspend().catch(()=>{});message='Audio en pausa.';notify();
     }
-    function tick(){if(playing&&Date.now()>=end){stop('El tiempo de escucha terminó.');return;}notify();}
+    function tick(){if(playing&&Date.now()>=end){stop('El tiempo de escucha terminó.');return;}if(playing&&!context&&end-Date.now()<=3000)gains();notify();}
     function start(){
         const turn=++version;active=true;busy=true;playing=false;message='Cargando mezcla…';end=Date.now()+left*1000;
         // AudioContext.resume y todos los play se ejecutan dentro del mismo gesto, sin esperar la red.
         graph();const pending=[];if(context)pending.push(context.resume());
-        layers.forEach(layer=>{const {media}=mediaFor(layer.pista);if(!media.hasAttribute('src'))media.src=new URL('audio/'+layer.pista+'.mp3?v=20261202-nivel-2',document.baseURI).href;pending.push(media.play());});
+        layers.forEach(layer=>{const {media}=mediaFor(layer.pista);if(!media.hasAttribute('src'))media.src=new URL('audio/'+layer.pista+'.mp3?v=20261202-largo-2',document.baseURI).href;pending.push(media.play());});
         gains();notify();
         return Promise.all(pending).then(()=>{
             if(turn!==version)return;
             if(layers.some(l=>pool.get(l.pista).media.paused)){stop('No se inició toda la mezcla. Vuelve a pulsar Reproducir.');return;}
-            busy=false;playing=true;message='La mezcla continúa al cambiar de sección.';clearInterval(timer);timer=setInterval(tick,500);notify();
+            busy=false;playing=true;message='La mezcla continúa al cambiar de sección.';gains();clearInterval(timer);timer=setInterval(tick,500);notify();
         }).catch(error=>{if(turn===version)stop(error.name==='NotAllowedError'?'Pulsa Reproducir aquí para permitir el audio.':'No se pudo iniciar la mezcla. Revisa tu conexión y vuelve a intentar.');});
     }
     function configure(options={}){

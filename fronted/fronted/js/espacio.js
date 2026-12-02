@@ -14,6 +14,19 @@
     }
     function sesionActiva() { return Boolean(sessionStorage.getItem('moodsitto_apicore_token')); }
     let inicial = true;
+    // Preferencia visual de esta pestaña; no detiene ni modifica el motor de audio.
+    let miniOculto=sessionStorage.getItem('moodsitto_mini_oculto')==='1';
+    document.body.classList.toggle('ocultar-mini-movil',miniOculto);
+    function visibilidadMini(oculto){
+        miniOculto=Boolean(oculto);sessionStorage.setItem('moodsitto_mini_oculto',miniOculto?'1':'0');
+        document.body.classList.toggle('ocultar-mini-movil',miniOculto);document.body.classList.remove('mini-ampliado');
+        document.getElementById('reproductor-global').classList.add('mini-compacto');
+        document.getElementById('reproductor-ampliar').setAttribute('aria-expanded','false');
+        document.getElementById('reproductor-ampliar').setAttribute('aria-label','Ampliar reproductor');
+        document.getElementById('reproductor-ajustes').hidden=true;
+        document.getElementById('reproductor-opciones').setAttribute('aria-expanded','false');
+        frame.contentWindow?.dispatchEvent(new Event('moodsitto:mini-visibilidad'));
+    }
     function navegar(ruta, guardar = true) {
         const destino = rutaPermitida(ruta);
         if (!destino) return;
@@ -25,6 +38,8 @@
     }
     window.MoodsittoShell = {
         navigate:navegar,
+        playerHidden:()=>miniOculto,
+        setPlayerHidden:visibilidadMini,
         clearSession() {
             audio.stop();
             window.dispatchEvent(new Event('moodsitto:sesion-vencida'));
@@ -80,6 +95,11 @@
     });
     addEventListener('popstate',()=>navegar(location.pathname+location.search+location.hash,false));
     const seleccion = document.getElementById('reproductor-pista');
+    document.getElementById('reproductor-ocultar').addEventListener('click',()=>{
+        visibilidadMini(true);
+        const doc=frame.contentDocument;const destino=doc?.getElementById('audio-visibilidad');
+        if(destino&&destino.getClientRects().length)destino.focus();else doc?.querySelector('main')?.focus({preventScroll:true});
+    });
     audio.tracks.forEach(track=>seleccion.add(new Option(track.name,track.id)));
     const mezclaOption=new Option('Mi mezcla','mezcla');mezclaOption.disabled=true;seleccion.add(mezclaOption);
     document.getElementById('reproductor-mezclar').addEventListener('click',event=>{event.preventDefault();navegar('/bienestar.html#sonidos');});
