@@ -1,16 +1,19 @@
 /* Panel acotado: el video oficial nunca se recorta ni se oculta durante la escucha. */
 #youtube-abrir{position:absolute;left:0;bottom:calc(100% + 6px);border:0;border-radius:12px;background:#f4e9eb;color:#753944;padding:.5rem;font:inherit;font-size:.75rem;font-weight:600;min-height:44px;cursor:pointer}
 
-.youtube-panel{position:fixed;z-index:49;left:8px;bottom:calc(10.5rem + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 16px));max-height:calc(100dvh - 12rem);overflow:auto;padding:16px;box-sizing:border-box;background:var(--blanco,#fff);color:var(--texto,#332b3d);border:1px solid #e8dfe9;border-radius:20px;box-shadow:0 14px 48px #30283d26}
+.youtube-panel{position:fixed;z-index:49;left:auto;right:8px;bottom:calc(9.5rem + env(safe-area-inset-bottom,0px));width:min(26rem,calc(100vw - 2rem));max-height:calc(100dvh - 12rem);overflow:auto;padding:16px;box-sizing:border-box;background:var(--blanco,#fff);color:var(--texto,#332b3d);border:1px solid #e8dfe9;border-radius:20px;box-shadow:0 14px 48px #30283d26}
 .youtube-panel header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.youtube-panel h2{font-size:1.15rem;margin:.25rem 0}.youtube-etiqueta{font-size:.6rem;letter-spacing:.1em;color:#805567;font-weight:700}
 .youtube-panel button{font:inherit;cursor:pointer;border:1px solid #c7b7cd;border-radius:10px;background:#f7f3f8;color:#4e365d;min-height:44px;padding:8px 12px}.youtube-panel button:disabled{opacity:.5;cursor:default}#youtube-cerrar{font-size:1.5rem;min-width:44px}.youtube-panel button:focus-visible,.youtube-panel input:focus-visible,#youtube-abrir:focus-visible{outline:3px solid #79518a;outline-offset:3px}
 #youtube-estado{font-size:.8rem;line-height:1.5;margin:10px 0}#youtube-video{width:100%;height:200px;background:#151515;border-radius:8px;overflow:hidden}#youtube-video iframe{display:block;width:100%;height:200px;border:0;min-width:200px}
 .youtube-controles{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}.youtube-controles label{display:flex;align-items:center;gap:6px;font-size:.8rem;min-height:44px}.youtube-controles input{width:18px;height:18px;accent-color:#71517e}
-@media(min-width:64rem){.youtube-panel{left:calc(15.5rem + 1rem);bottom:6rem;max-height:calc(100dvh - 8rem)}}
-@media(max-height:600px){.youtube-panel{bottom:.5rem;max-height:calc(100dvh - 1rem)}}
+@media(min-width:64rem){.youtube-panel{left:auto;right:1rem;bottom:5rem;max-height:calc(100dvh - 8rem)}}
+@media(max-height:600px){.youtube-panel{bottom:4.5rem;max-height:calc(100dvh - 1rem)}}
 
 .youtube-automatico{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:.75rem;line-height:1.5}.youtube-automatico input{flex:none;width:18px;height:18px;accent-color:#71517e}.chat-musica{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #dfd0e3;border-radius:12px;background:#f6f0f8;color:#4c3558;font-size:.85rem}.chat-musica button{justify-self:start;border:0;min-height:44px;padding:8px 12px;border-radius:10px;background:#71517e;color:white;font:inherit;cursor:pointer}.chat-musica button:disabled{opacity:.6}.chat-musica button:focus-visible{outline:3px solid #71517e;outline-offset:3px}
 
 .chat-musica .chat-cancion{display:grid;gap:4px;width:100%;text-align:left;background:#fff;color:#4c3558;border:1px solid #d5c3dc;overflow-wrap:anywhere}.chat-cancion strong{font-size:.8rem;line-height:1.5}.chat-cancion small,.chat-musica>small{font-size:.7rem;font-weight:400;line-height:1.4}
 
 .youtube-panel h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 .9rem/1.4 "Segoe UI",sans-serif}.youtube-panel header>div{min-width:0}.youtube-controles{justify-content:space-between;margin-top:4px}.youtube-controles a{font-size:.7rem;color:#62436e}#youtube-estado:empty{display:none}.chat-cancion strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Chat y video comparten esquina; el chat queda por encima y el motor pausa el video tapado. */
+.espacio-persistente .chat-flotante{z-index:50}.mini-ampliado .youtube-panel{bottom:calc(14.25rem + env(safe-area-inset-bottom,0px))}@media(min-width:64rem){.mini-ampliado .youtube-panel{bottom:5rem}}

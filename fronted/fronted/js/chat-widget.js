@@ -32,7 +32,7 @@
     function mostrar(activa){
         ventana.hidden=!activa;abrir.setAttribute('aria-expanded',String(activa));
         if(activa){document.getElementById('chat-cerrar').focus();document.dispatchEvent(new Event('moodsitto:abrir-chat'));}
-        else abrir.focus();
+        else{abrir.focus();document.dispatchEvent(new Event('moodsitto:cerrar-chat'));}
     }
     abrir.addEventListener('click',()=>mostrar(ventana.hidden));
     window.MoodsittoChat={open:()=>mostrar(true),minimize:()=>mostrar(false)};
