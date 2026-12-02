@@ -107,7 +107,7 @@
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!ajustes.hidden){cerrarAjustes();opciones.focus();}});
     audio.subscribe(state => {
         seleccion.value = state.layers.length>1?'mezcla':state.track;
-        mezclaOption.textContent='Mezcla · '+state.layers.length+' sonidos';
+        mezclaOption.textContent=state.layers.length+' sonidos';
         volumen.value = state.volume;
         duracion.value=state.duration;
         document.getElementById('reproductor-volumen-valor').textContent=state.volume+' %';
@@ -116,7 +116,7 @@
         pausa.setAttribute('aria-label',state.busy?'Cargando sonido':state.playing?'Pausar sonido':state.active?'Reanudar sonido':'Reproducir sonido');
         pausa.innerHTML = state.playing ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>';
         const min = Math.floor(state.remaining/60), sec = state.remaining%60;
-        document.getElementById('reproductor-tiempo').textContent = state.busy?'Cargando…':!state.active?(state.message.startsWith('No ')||state.message.startsWith('Pulsa Reproducir aquí')?'No inició · vuelve a pulsar':'Pulsa para escuchar'):`${state.playing ? 'Sonando' : 'En pausa'} · ${min}:${String(sec).padStart(2,'0')}`;
+        document.getElementById('reproductor-tiempo').textContent = state.busy?'Cargando…':!state.active?(state.message.startsWith('No ')||state.message.startsWith('Pulsa Reproducir aquí')?'Reintentar':'Reproducir'):`${state.playing ? 'Sonando' : 'En pausa'} · ${min}:${String(sec).padStart(2,'0')}`;
         const status=document.getElementById('reproductor-estado');
         if(status.textContent!==state.message)status.textContent=state.message;
     });
