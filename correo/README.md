@@ -35,6 +35,8 @@ sequenceDiagram
 
 ## Activación pendiente
 
+SMTP2GO exige para el registro una dirección de dominio privado/laboral y rechaza dominios públicos como Gmail, Outlook o Yahoo. Verificar un remitente individual no elimina ese requisito de registro. La aceptación de una dirección institucional depende de la validación del proveedor; no se inventa una empresa ni se requiere modificar el DNS institucional para verificar una sola dirección.
+
 La migración se aplicó administrativamente en el escritor observado (HP, `server_id=2`) con binlog habilitado. Se comprobó su réplica en VPS, GTID final `0-2-307`. La prueba funcional creó y eliminó únicamente su cuenta sintética; antes y después permanecieron 22 usuarios y una sesión previa.
 
 Ambos monitores MaxScale conservan `enforce_writable_master=true`. Se restaura la escritura del primario observado, sin fijar el HP como escritor permanente si mañana pasa a ser réplica. La configuración se validó antes de reiniciar los proxies de uno en uno; MariaDB y los runners no se reiniciaron. Se indujo `read_only=1` en el primario y se observó su recuperación automática. No se realizó un reinicio físico del HP. Evidencia: `docs/pruebas/mariadb-recuperacion-final.json`.
