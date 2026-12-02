@@ -76,6 +76,7 @@
             const estilo=doc.createElement('style');estilo.textContent='body.app-shell{padding-bottom:calc(10.5rem + env(safe-area-inset-bottom,0px))}@media(min-width:64rem){body.app-shell{padding-bottom:6rem}}';doc.head.append(estilo);
             // Los enlaces entre páginas usan el historial del marco, no destruyen su audio.
             doc.addEventListener('click', event => {
+                if(event.target.closest('[data-abrir-youtube]')){window.MoodsittoYoutube?.open();return;}
                 const link = event.target.closest('a[href]');
                 if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
                 const url = new URL(link.href, win.location.href);

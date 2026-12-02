@@ -50,7 +50,9 @@
         ocupado=true;enviar.disabled=true;nuevo.disabled=true;texto.readOnly=true;consentimiento.disabled=true;contexto.disabled=true;
         form.setAttribute('aria-busy','true');estado.textContent='Preparando una respuesta…';
         try{
-            const {data}=await api('POST','/chat',{consent:consentimientoVersion,context:contexto.checked,messages:propuesta},controlador.signal);
+            // Las acciones musicales se ejecutan localmente; el modelo no inventa vídeos ni éxito.
+            const musical=await window.MoodsittoYoutube?.command(contenido);
+            const {data}=musical?{data:{reply:musical}}:await api('POST','/chat',{consent:consentimientoVersion,context:contexto.checked,messages:propuesta},controlador.signal);
             if(turno!==generacion || sesion.token()!==token) return;
             if(typeof data?.reply!=='string' || !data.reply.trim()) throw new Error('Respuesta incompleta');
             mensajes=[...propuesta,{role:'assistant',content:data.reply}];

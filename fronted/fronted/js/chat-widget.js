@@ -43,5 +43,5 @@
     acceso.href='login.html?volver='+encodeURIComponent(location.pathname.split('/').pop()+'#chat');
     if(location.hash==='#chat') mostrar(true);
     // Se carga tras el marcado y comprueba disponibilidad al abrir, sin enviar aún contexto personal.
-    const script=document.createElement('script');script.src='js/chat.js?v=20261202-trato-1';document.body.append(script);
+    const script=document.createElement('script');script.src='js/chat.js?v=20261202-youtube-1';document.body.append(script);
 })();
