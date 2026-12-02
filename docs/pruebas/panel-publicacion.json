@@ -1,0 +1,15 @@
+{
+  "ObservedAtUtc": "2026-12-02T06:32:10.075008+00:00",
+  "Status": "APROBADO",
+  "PanelSections": 5,
+  "ExistingTestsRegistered": 40,
+  "ControllerUnitTests": 6,
+  "GuiSmokeTest": true,
+  "ExistingGuiRegressionTest": true,
+  "RealVpsStatusAndHealth": true,
+  "RealIdempotentStart": true,
+  "TunnelPidPreserved": 1215399,
+  "TunnelUrlPreserved": true,
+  "MutationCoverage": "Desactivación, reinicios y pérdida SSH simulados; no se interrumpió el túnel real.",
+  "NoSecretsInResults": true
+}

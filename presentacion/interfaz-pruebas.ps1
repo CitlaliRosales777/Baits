@@ -2,6 +2,8 @@
     [switch]$SelfTest,
     [switch]$UiSmokeTest,
     [switch]$CheckApiCore,
+    [ValidateSet('Status','StartTunnel','StopTunnel','SyncUrl','RestartApi','RestartWeb','RestartMailer')][string]$PublicationAction,
+    [switch]$PublicationSmokeTest,
     [string[]]$RunTests,
     [string]$ReportPath,
     [switch]$IncludeIsolatedRestores
@@ -40,6 +42,7 @@ $script:OperationHistory = [Collections.Generic.List[string]]::new()
 . (Join-Path $PSScriptRoot 'datos-panel.ps1')
 . (Join-Path $PSScriptRoot 'distribuidos-panel.ps1')
 . (Join-Path $script:Repo 'produccion\panel.ps1')
+. (Join-Path $PSScriptRoot 'publicacion-panel.ps1')
 
 # Cada prueba devuelve el mismo formato para la tabla y el reporte.
 function New-Result {
@@ -734,6 +737,13 @@ foreach($productionAction in $productionActions.Keys){
     }
 }
 
+if ($PublicationAction) {
+    $report = Invoke-PublicationControl $PublicationAction
+    $report | ConvertTo-Json -Depth 8
+    if (-not $report.Succeeded) { throw 'La operación no alcanzó el estado esperado.' }
+    return
+}
+
 if ($SelfTest) {
     $ids = $script:Tests.Id
     if (($ids | Select-Object -Unique).Count -ne $ids.Count) { throw 'Hay identificadores de prueba duplicados.' }
@@ -1075,7 +1085,8 @@ $testPage = [Windows.Forms.TabPage]::new('Pruebas')
 $localPage = [Windows.Forms.TabPage]::new('Inicio local')
 $recoveryPage = [Windows.Forms.TabPage]::new('Recuperación')
 $dataPage = [Windows.Forms.TabPage]::new('Datos de prueba')
-$navigation.TabPages.AddRange(@($testPage, $localPage, $recoveryPage, $dataPage))
+$publicationPage = [Windows.Forms.TabPage]::new('Publicación')
+$navigation.TabPages.AddRange(@($testPage, $localPage, $publicationPage, $recoveryPage, $dataPage))
 
 function Add-Field {
     param($Parent, [string]$Label, [int]$X, [int]$Y, [int]$Width, [string]$Value, [switch]$Password)
@@ -1349,6 +1360,7 @@ $setupButtons = New-OperationButtons $localUi.Card 282
 $installMongoButton = New-PanelButton $setupButtons 'Instalar MongoDB para PHP' 215 $blue
 $requestAccessButton = New-PanelButton $setupButtons 'Solicitar accesos' 145 $slate
 $receiveAccessButton = New-PanelButton $setupButtons 'Recibir accesos' 138 $slate
+. (Join-Path $PSScriptRoot 'publicacion-vista.ps1')
 
 $dataUi = New-OperationPage $dataPage 'Datos de prueba' 'Registra una emoción o un recordatorio con la cuenta de ensayo.' 295 'Evidencia de la operación'
 $manageCatalog = New-PanelButton $dataUi.Card 'Gestionar cartas' 145 $blue
@@ -2291,9 +2303,16 @@ if ($UiSmokeTest) {
         $form.Close()
     })
 }
+if ($PublicationSmokeTest) {
+    . (Join-Path $PSScriptRoot 'probar-publicacion-vista.ps1')
+}
 [void]$form.ShowDialog()
+if ($PublicationSmokeTest) {
+    if ($script:PublicationSmokeFailed) { throw 'La sección Publicación no pasó la autoprueba.' }
+    Write-Output '[OK] Publicación: controles simulados, error SSH y consulta real comprobados.'
+}
 if ($UiSmokeTest) {
     if ($script:UiSmokeFailed) { throw 'La interfaz no pasó la autoprueba.' }
-    Write-Output '[OK] Cuatro secciones abiertas; prueba local, formulario de datos y recuperación comprobados.'
+    Write-Output '[OK] Cinco secciones disponibles; prueba local, formulario de datos y recuperación comprobados.'
 }
 
