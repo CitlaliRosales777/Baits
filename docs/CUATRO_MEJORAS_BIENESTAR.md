@@ -31,6 +31,8 @@ GET/PUT /tablero/bienestar/tratamiento lee o guarda esa elección. La migración
 
 El indicador de carga aparece durante la autenticación real y hasta abrir la vista interior. Un error de acceso retira el indicador y devuelve el mensaje al formulario.
 
+La carga utiliza el logo y nombre originales en tamaño grande, con un ciclo suave de zoom de 2,8 segundos. Ocho frases propias se eligen al azar sin repetir la anterior y cambian cada 4,5 segundos si la espera continúa. La frase se conserva al pasar del acceso al marco privado, sin añadir esperas artificiales. La animación se desactiva con movimiento reducido del sistema o del perfil. Solo se conservan índices de frase en la pestaña, sin información personal.
+
 ## Contratos y persistencia
 
 | Contrato autenticado | Comportamiento |

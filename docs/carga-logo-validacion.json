@@ -1,0 +1,26 @@
+{
+  "observedAtUtc": "2026-12-02T17:31:04.107748+00:00",
+  "status": "APROBADO",
+  "frontendCode": "884d59d",
+  "origins": [
+    "http://localhost:5500",
+    "https://moodsito.lvltechmx.com"
+  ],
+  "browsers": [
+    "Chromium",
+    "WebKit móvil en Windows"
+  ],
+  "widths": [
+    360,
+    1440
+  ],
+  "largeOriginalLogo": true,
+  "zoomInAndOut": true,
+  "eightRandomPhrases": true,
+  "noConsecutiveRepeats": true,
+  "rotationDuringLongLoads": true,
+  "reducedMotionSystemAndProfile": true,
+  "loaderDismissedOnSuccessAndError": true,
+  "syntheticAccountRemoved": true,
+  "requestDelaysOnlyInQA": true
+}
