@@ -9,6 +9,7 @@
     <!-- Estilos de controles de acceso y documentos públicos. -->
     <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
     <link rel="stylesheet" href="css/producto.css?v=20261201-producto-11">
+    <style>/* El selector comparte espacio y controles con los demás datos de registro. */ .registro-tratamiento{grid-column:1/-1}.registro-tratamiento select{width:100%;min-height:46px;padding:.7rem;border:1px solid #9a8d9e;border-radius:.6rem;background:var(--blanco);color:var(--texto);font:inherit}</style>
 </head>
 <body class="pagina-acceso pagina-registro">
     <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -88,6 +89,8 @@
                                 required
                             >
                         </div>
+                        <!-- Preferencia gramatical opcional, igual a la que puede cambiarse después en Mi perfil. -->
+                        <div class="registro-campo registro-tratamiento"><label for="tratamiento-registro">Forma de trato (opcional)</label><select id="tratamiento-registro" name="tratamiento" aria-describedby="tratamiento-registro-ayuda"><option value="sin_preferencia">Sin especificar</option><option value="femenino">En femenino</option><option value="masculino">En masculino</option><option value="neutro">Lenguaje neutro</option></select><p id="tratamiento-registro-ayuda" class="ayuda-campo">Así podrá dirigirse a ti la IA con el contexto personal activo. Puedes cambiarlo en Mi perfil. No deducimos tu sexo por tu nombre.</p></div>
                     </div>
                 </fieldset>
                 <details class="datos-opcionales">
@@ -163,8 +166,8 @@
     <!-- conexion con la api -->
     <!-- Validar los campos antes de que el controlador envíe la solicitud. -->
     <script src="js/acceso-legal.js?v=20261201-producto-11"></script>
-    <script src="js/api.js?v=20261202-sesion-global-1"></script>
-    <script src="js/auth.js?v=20261202-carga-1"></script>
+    <script src="js/api.js?v=20261202-registro-trato-1"></script>
+    <script src="js/auth.js?v=20261202-registro-trato-1"></script>
     <script src="js/producto.js?v=20261201-producto-11"></script>
     <script src="js/decoracion.js?v=20261201-producto-11"></script>
 </body>

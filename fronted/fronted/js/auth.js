@@ -54,7 +54,9 @@ if (formularioLogin) {
         mostrarMensaje(mensaje, 'Tu sesión terminó. Inicia sesión para continuar.');
     }
     if (new URLSearchParams(location.search).get('motivo') === 'cuenta-creada') {
-        mostrarMensaje(mensaje, 'Tu cuenta se creó. Inicia sesión para abrir tu espacio.');
+        mostrarMensaje(mensaje, sessionStorage.getItem('moodsitto_tratamiento_registro')
+            ? 'Tu cuenta se creó. Inicia sesión para terminar de guardar la forma de trato elegida y abrir tu espacio.'
+            : 'Tu cuenta se creó. Inicia sesión para abrir tu espacio.');
     }
 
     formularioLogin.addEventListener("submit", async (evento) => {
@@ -113,7 +115,11 @@ if (formularioRegistro) {
 
         await conBotonOcupado(formularioRegistro, "Creando cuenta…", async () => {
             try {
-                await api("POST", "/users", datos);
+                const creada=await api("POST", "/users", datos);
+                // El enum pendiente se vincula al ID recién creado; nunca se guarda la contraseña.
+                // Si falla el acceso o MongoDB, iniciar sesión permite reintentar sin crear otra cuenta.
+                const tratamiento=f.namedItem('tratamiento')?.value||'sin_preferencia';
+                if(tratamiento!=='sin_preferencia')sessionStorage.setItem('moodsitto_tratamiento_registro',JSON.stringify({userId:Number(creada.ID),tratamiento}));
                 // La cuenta ya existe aunque falle el acceso posterior: evitar otro registro.
                 try {
                     await iniciarSesion(datos.Email, datos.Password);

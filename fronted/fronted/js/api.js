@@ -162,6 +162,14 @@ async function iniciarSesion(identificador, contrasena) {
             throw new Error("No se pudieron obtener tus datos.");
         }
 
+        // Completa la preferencia del registro antes de abrir el primer chat, con el token de su dueño.
+        let pendiente;
+        try{pendiente=JSON.parse(sessionStorage.getItem('moodsitto_tratamiento_registro')||'null');}
+        catch{sessionStorage.removeItem('moodsitto_tratamiento_registro');}
+        if(pendiente&&Number(pendiente.userId)===Number(id)&&['femenino','masculino','neutro'].includes(pendiente.tratamiento)){
+            await api('PUT','/tablero/bienestar/tratamiento',{tratamiento:pendiente.tratamiento});
+            sessionStorage.removeItem('moodsitto_tratamiento_registro');
+        }
         sesion.guardar(token, perfil.data);
         return perfil.data;
     } catch (error) {
