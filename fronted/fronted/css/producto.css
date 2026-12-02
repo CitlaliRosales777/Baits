@@ -313,7 +313,7 @@ dialog::backdrop { background: rgb(40 32 50 / 45%); }
 .chat-flotante { position:fixed; z-index:40; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom)); }
 .app-shell .chat-flotante { bottom:calc(5.5rem + env(safe-area-inset-bottom)); }
 .chat-burbuja { display:flex; align-items:center; gap:.6rem; min-height:3.25rem; padding:.8rem 1.1rem; border:0; border-radius:2rem; background:var(--morado); color:var(--blanco); font-weight:600; box-shadow:0 6px 20px rgb(48 40 61 / 20%); cursor:pointer; }
-.chat-burbuja img { filter:brightness(0) invert(1); }
+.chat-burbuja img { display:block; flex-shrink:0; filter:none; }
 .chat-burbuja:hover { background:var(--morado-fuerte); }
 .chat-ventana { position:absolute; right:0; bottom:4rem; width:min(26rem,calc(100vw - 2rem)); max-height:calc(100dvh - 7rem); overflow:auto; overscroll-behavior:contain; border-radius:var(--radio); background:var(--blanco); box-shadow:0 12px 40px rgb(48 40 61 / 22%); }
 .app-shell .chat-ventana { max-height:calc(100dvh - 11.5rem); }

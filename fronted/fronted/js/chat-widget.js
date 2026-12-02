@@ -6,7 +6,8 @@
     if (document.getElementById('chat-flotante')) return;
     const contenedor=document.createElement('aside');
     contenedor.className='chat-flotante';contenedor.id='chat-flotante';
-    contenedor.innerHTML=`<button type="button" id="chat-abrir" class="chat-burbuja" aria-label="Abrir chat de apoyo" aria-expanded="false" aria-controls="chat-ventana"><img src="img/cuidar.svg" alt="" width="24" height="24"><span>Hablemos</span></button>
+    // Reutiliza el logo oficial del sitio, con su color original, junto a Hablemos.
+    contenedor.innerHTML=`<button type="button" id="chat-abrir" class="chat-burbuja" aria-label="Abrir chat de apoyo" aria-expanded="false" aria-controls="chat-ventana"><img src="img/moodsitto-logo.svg" alt="" width="28" height="28"><span>Hablemos</span></button>
     <section id="chat-ventana" class="chat-ventana chat-simple" role="dialog" aria-modal="false" aria-labelledby="chat-ventana-titulo" hidden>
       <header class="chat-ventana-cabecera"><div><h2 id="chat-ventana-titulo">Moodsitto</h2><p>Asistente de IA</p></div><div class="chat-ventana-botones"><button type="button" id="chat-nuevo" aria-label="Nueva conversación" title="Nueva conversación" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="chat-cerrar" aria-label="Minimizar chat" title="Minimizar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"/></svg></button></div></header>
       <div class="chat-mensajes" id="chat-mensajes" role="log" aria-label="Conversación" aria-relevant="additions"></div>
