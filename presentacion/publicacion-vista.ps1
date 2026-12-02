@@ -58,6 +58,7 @@ function Show-PublicationReport {
     $when = ([DateTimeOffset]::Parse($state.ObservedAtUtc)).ToLocalTime().ToString('dd/MM/yyyy HH:mm:ss')
     $active = $state.Services.tunnel.ActiveState -eq 'active'
     $label = if ($state.Ready) { 'Publicación disponible · API comprobada' }
+        elseif ($state.Services.tunnel.ActiveState -eq 'failed') { 'Túnel en fallo · consulta el servicio' }
         elseif (-not $active) { 'Túnel desactivado · sin acceso público' }
         elseif (-not $state.Url) { 'Túnel activo · esperando enlace sincronizado' }
         else { 'Túnel activo · la API pública no responde correctamente' }

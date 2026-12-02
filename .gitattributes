@@ -1,0 +1,2 @@
+# Los manuales se conservan como binarios, sin conversión de finales de línea.
+*.pdf binary

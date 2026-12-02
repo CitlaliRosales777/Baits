@@ -11,5 +11,27 @@
   "TunnelPidPreserved": 1215399,
   "TunnelUrlPreserved": true,
   "MutationCoverage": "Desactivación, reinicios y pérdida SSH simulados; no se interrumpió el túnel real.",
-  "NoSecretsInResults": true
+  "NoSecretsInResults": true,
+  "DesktopPanelUpdated": true,
+  "DesktopPanelSelfTestAndGuiPassed": true,
+  "ManualPdfPages": 19,
+  "ManualPdfLandscape": true,
+  "FootersPublicPagesVerified": 13,
+  "FooterBrowserWidthsLocal": [
+    360,
+    1440
+  ],
+  "FooterText": "© Moodsito 2026",
+  "HpRunners": {
+    "Active": true,
+    "MainPids": [
+      4694,
+      4695
+    ],
+    "NRestarts": [
+      0,
+      0
+    ]
+  },
+  "OwnDocumentationAccountRemoved": true
 }

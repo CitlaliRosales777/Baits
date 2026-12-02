@@ -1,0 +1,7 @@
+# Manual técnico de Moodsitto
+
+PDF A4 horizontal, 19 páginas. Incluye arquitectura, modelos, interfaz y controles de Publicación del panel. El botón Manual PDF abre este archivo sin conexión.
+
+Fuente reproducible: docs/tecnica/generar_documentacion.py y figuras/ en la rama codex/acceso-legal-fronted del mismo repositorio. El PDF y validacion.json coinciden byte a byte con esa entrega.
+
+Las páginas 17 a 19 documentan operación del túnel y correo. La desactivación y los reinicios se verificaron por simulación; la lectura del estado y la activación idempotente se comprobaron en el VPS real. No se interrumpieron los runners ni el túnel.

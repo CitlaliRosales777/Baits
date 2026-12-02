@@ -1,0 +1,14 @@
+{
+  "paginas": 19,
+  "formato": "A4 horizontal",
+  "dimensionesPt": [
+    841.89,
+    595.28
+  ],
+  "marcadores": 19,
+  "enlaces": 6,
+  "inspeccionVisual": "19 páginas renderizadas; composición completa y páginas nuevas 17 a 19 inspeccionadas en detalle",
+  "textoExtraible": true,
+  "sinClaves": true,
+  "sha256": "85e819db4eb6fa288dde7dc823467ebda619972d43e3f4393cc22a8ac3ede356"
+}
