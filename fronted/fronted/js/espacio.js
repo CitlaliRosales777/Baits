@@ -31,7 +31,7 @@
         const destino = rutaPermitida(ruta);
         if (!destino) return;
         if (guardar) history.pushState({moodsitto:true}, '', destino);
-        loading.hidden = false;
+        if(window.MoodsittoCarga)MoodsittoCarga.mostrar(loading,{continuar:inicial});else loading.hidden=false;
         frame.setAttribute('aria-busy','true');
         if (frame.contentWindow && frame.getAttribute('src')) frame.contentWindow.location.replace(destino);
         else frame.src = destino;
@@ -69,7 +69,7 @@
             if (!ruta) return;
             history.replaceState({moodsitto:true},'',ruta);
             document.title = doc.title;
-            loading.hidden = true;
+            if(window.MoodsittoCarga)MoodsittoCarga.ocultar(loading);else loading.hidden=true;
             frame.removeAttribute('aria-busy');
             loading.classList.remove('carga-inicial');
             // Da aire al footer sin reservar una franja fuera de la página.

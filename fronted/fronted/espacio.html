@@ -10,10 +10,11 @@
     <link rel="stylesheet" href="css/producto.css?v=20261202-chat-global-1">
     <link rel="stylesheet" href="css/reproductor.css?v=20261202-ocultar-1">
     <link rel="stylesheet" href="css/bienestar-plus.css?v=20261202-ocultar-1">
+    <link rel="stylesheet" href="css/carga-moodsitto.css?v=20261202-1">
 </head>
 <body class="espacio-persistente">
     <!-- La vista cambia sin destruir el contexto de audio de este documento. -->
-    <div class="cargando-espacio carga-inicial" id="cargando-espacio" role="status"><span class="carga-giro" aria-hidden="true"></span><span>Preparando tu espacio…</span></div>
+    <div class="cargando-espacio carga-inicial" id="cargando-espacio" role="status"><div class="carga-marca"><img class="carga-logo" src="img/moodsitto-logo.svg" alt="" width="190" height="190"><img class="carga-nombre" src="img/moodsitto-nombre.webp" alt="Moodsitto" width="320" height="74"></div><p class="carga-frase">Un momento para ti.</p><span class="carga-indicacion">Preparando tu espacio…</span></div>
     <iframe id="moodsitto-vista" title="Tu espacio personal en Moodsitto" allow="autoplay" referrerpolicy="same-origin"></iframe>
     <section class="reproductor-global mini-compacto" id="reproductor-global" aria-label="Minirreproductor de sonidos">
       <div class="reproductor-tarjeta">
@@ -38,6 +39,7 @@
     <script src="js/api.js?v=20261202-registro-trato-1"></script>
     <script src="js/audio-global.js?v=20261202-largo-2"></script>
     <script src="js/chat-widget.js?v=20261202-trato-1"></script>
-    <script src="js/espacio.js?v=20261202-ocultar-1"></script>
+    <script src="js/carga-moodsitto.js?v=20261202-1"></script>
+    <script src="js/espacio.js?v=20261202-carga-logo-1"></script>
 </body>
 </html>

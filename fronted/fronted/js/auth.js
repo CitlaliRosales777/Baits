@@ -68,15 +68,16 @@ if (formularioLogin) {
 
         // La carga acompaña la autenticación real; se retira si falla y continúa en el marco.
         let carga=document.getElementById('carga-acceso');
-        if(!carga){carga=document.createElement('div');carga.id='carga-acceso';carga.className='carga-acceso';carga.setAttribute('role','status');carga.innerHTML='<span class="carga-giro" aria-hidden="true"></span><p>Preparando tu espacio…</p>';document.body.append(carga);}
-        carga.hidden=false;
+        if(!carga){carga=document.createElement('div');carga.id='carga-acceso';carga.className='carga-acceso';carga.setAttribute('role','status');document.body.append(carga);}
+        if(window.MoodsittoCarga)MoodsittoCarga.mostrar(carga);
+        else{carga.textContent='Preparando tu espacio…';carga.hidden=false;}
 
         await conBotonOcupado(formularioLogin, "Ingresando…", async () => {
             try {
                 await iniciarSesion(identificador, contrasena);
                 window.location.assign(destinoTrasLogin());
             } catch (error) {
-                carga.hidden=true;
+                if(window.MoodsittoCarga)MoodsittoCarga.ocultar(carga);else carga.hidden=true;
                 mostrarMensaje(mensaje, error.message, true);
             }
         });
