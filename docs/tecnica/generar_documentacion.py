@@ -291,7 +291,7 @@ table(['Contenido', 'Límite o comportamiento', 'Se excluye'],[
     ['Conversación','Hasta 101 mensajes y 60.000 caracteres; se conserva al navegar entre secciones.','Almacenamiento permanente o recuperación tras recargar.'],
     ['Emociones','Hasta 20 registros, notas acotadas y límite de tamaño del contexto.','Datos de otra cuenta y acceso ilimitado al historial.'],
     ['Agenda','Hasta 50 recordatorios vigentes y sus reglas de repetición.','Perfil, contactos, contraseñas e identificadores internos.'],
-    ['Forma de trato','Enum elegido en Mi perfil: femenino, masculino, neutro o sin especificar.','Inferencias sobre sexo, identidad o capacidades.'],
+    ['Forma de trato','Enum opcional del registro o Mi perfil: femenino, masculino, neutro o sin especificar.','Inferencias sobre sexo, identidad o capacidades.'],
     ['Proveedor','12 solicitudes por minuto y cuenta por host; HTTPS y tiempo acotado.','Claves en el navegador y cuerpos privados de error.'],
 ],[125,365,CW-490],top=280,size=9.5,rowpad=7)
 note('Evidencia funcional y límites', 'Con datos ficticios, Groq reconoció una actividad y una nota emocional, y conservó el hilo en el segundo turno. No ofrece diagnóstico, terapia ni atención de emergencia; no se garantiza la interpretación de cada respuesta.', top=481,height=49)

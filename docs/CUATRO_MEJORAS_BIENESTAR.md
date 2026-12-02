@@ -23,7 +23,9 @@ Las ocho pistas tienen ahora diez minutos. Se extienden con cruces entre cola y 
 
 ## Forma de trato de la IA
 
-Mi perfil permite elegir femenino, masculino, neutro o sin especificar. Se guarda exclusivamente ese enum en bienestar_preferencias, por cuenta autenticada. No se deduce ni se registra sexo biológico. La elección se comparte con Groq solo con contexto personal activo y consentimiento moodsitto-groq-contexto-v3. La instrucción de sistema adapta la gramática, permite correcciones de la propia persona y prohíbe deducir capacidades, necesidades o consejos mediante estereotipos. Sin preferencia o sin contexto utiliza formas sin marcas de género.
+El registro y Mi perfil permiten elegir femenino, masculino, neutro o sin especificar. Se guarda exclusivamente ese enum en bienestar_preferencias, por cuenta autenticada. No se deduce ni se registra sexo biológico. La elección se comparte con Groq solo con contexto personal activo y consentimiento moodsitto-groq-contexto-v3. La instrucción de sistema adapta la gramática, permite correcciones de la propia persona y prohíbe deducir capacidades, necesidades o consejos mediante estereotipos. Sin preferencia o sin contexto utiliza formas sin marcas de género.
+
+En el registro, una elección explícita se confirma en el servidor antes de abrir el dashboard. La preferencia pendiente guarda temporalmente en sessionStorage solo ID de la cuenta nueva y enum, nunca contraseña. Si falla el acceso o la escritura, se reintenta desde el login sin repetir POST /users. El ID del token debe coincidir con el pendiente para evitar aplicar la elección de otra cuenta. Tras confirmar se borra ese dato temporal. Sin especificar no exige escritura adicional.
 
 GET/PUT /tablero/bienestar/tratamiento lee o guarda esa elección. La migración 09-preferencia-tratamiento.js crea validador y permisos mínimos, incorporada en 08-aplicar-bienestar.py. El perfil y el aviso de privacidad explican su uso; no se envían los demás datos del perfil.
 
