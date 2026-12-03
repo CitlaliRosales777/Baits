@@ -322,7 +322,7 @@ def render(item):
   story.append(T(heads,rows));story.append(Spacer(1,9));story.append(P('Fuentes: '+escape(' · '.join(item['sources'])),'small'))
  if code=='04':
   story.extend([PageBreak(),P('Referencia visual · video y conversación','title'),P('Captura real de HTTPS con una cuenta sintética y una pista instrumental aprobada. El mismo iframe permanece visible mientras se utiliza el chat.')])
-  image=Image(str(ROOT/'output/web/video-chat-doc.png'));image._restrictSize(220,350)
+  image=Image(str(ROOT/'moodsitto-acceso-fronted/docs/tecnica/figuras/video-chat-doc.png'));image._restrictSize(220,350)
   notes=P('<b>Video encima del chat</b><br/>Conservar al menos 200 × 200 px del reproductor, controles nativos y marca de YouTube.<br/><br/><b>Continuidad</b><br/>Abrir, minimizar, escribir y recibir una respuesta no cambia la canción.<br/><br/><b>Pantallas bajas</b><br/>Aprovechar visualViewport; simplificar cabecera y mantener el cierre de música accesible.<br/><br/><b>Límites</b><br/>Cerrar u ocultar el video pausa. Probar el dispositivo físico y ayudas de accesibilidad antes del lanzamiento.')
   block=Table([[image,notes]],colWidths=[250,CW-250]);block.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(1,0),(1,0),20)]));story.append(block)
  if code=='07':
