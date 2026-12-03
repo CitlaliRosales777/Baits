@@ -1,6 +1,7 @@
 # Exclusiones combinadas de API, interfaz e infraestructura.
 .local/
 *.pdf
+!/docs/entrega/Moodsitto_guia_del_maestro_instalacion_y_pruebas.pdf
 *.md
 !/instalacion/README.md
 !**/AGENTS.md

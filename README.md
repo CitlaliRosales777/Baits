@@ -6,6 +6,14 @@ Esta rama integra los tres componentes del proyecto. La aplicación actual usa A
 
 Seguir [la guía de instalación](instalacion/README.md): Docker automatizado o instalación nativa para Windows/Linux, con MariaDB y MongoDB propias. El configurador genera claves locales y una cuenta demo. No necesita acceso al HP, VPS ni Tailscale. Groq y correo requieren configuración privada adicional.
 
+Entrega lista para descargar:
+
+- [Paquete ZIP con código, instrucciones y guía PDF](docs/entrega/Moodsitto_para_el_maestro.zip).
+- [Guía PDF: ambas instalaciones y 53 casos de prueba](docs/entrega/Moodsitto_guia_del_maestro_instalacion_y_pruebas.pdf).
+- [Sumas SHA-256 para comprobar los archivos descargados](docs/entrega/SHA256SUMS.txt).
+
+El ZIP contiene la versión de código `93f75e1` y la guía en `Moodsitto/GUIA_DEL_MAESTRO.pdf`; se distribuye como una entrega fija, sin credenciales privadas.
+
 ## Inicio local con infraestructura ya configurada
 
 1. Configurar de forma privada `apicore/api/v1/php/.env` desde su `.env.example`, con acceso autorizado a MariaDB y MongoDB. No subir secretos.
@@ -13,7 +21,7 @@ Seguir [la guía de instalación](instalacion/README.md): Docker automatizado o 
 3. Desde la raíz de este repositorio, ejecutar `php -S localhost:5500 -t fronted/fronted fronted/router-local.php`.
 4. Abrir http://localhost:5500. La API local usa el puerto 8000; producción usa `/api` bajo HTTPS.
 
-Los scripts de infraestructura conservan sus instrucciones de configuración en sus carpetas. No ejecutar migraciones o recuperación contra datos existentes sin revisar el alcance. Los PDF y los informes generales son entregables locales; no se versionan. Las licencias de fuentes se conservan como texto.
+Los scripts de infraestructura conservan sus instrucciones de configuración en sus carpetas. No ejecutar migraciones o recuperación contra datos existentes sin revisar el alcance. La guía PDF y el ZIP docente de `docs/entrega/` se versionan como entrega autorizada; los demás PDF e informes generales se conservan locales. Las licencias de fuentes se conservan como texto.
 
 ## Validación
 
