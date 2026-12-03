@@ -45,7 +45,10 @@ foreach (['04-esquema-apicore.sql', '05-tablero-apicore.sql', '06-recuperacion-c
     $source = file_get_contents(dirname(__DIR__) . '/mariadb/estructura/' . $migration);
     $source = preg_replace('/^\s*--[^\r\n]*/m', '', $source);
     $source = preg_replace('/(?:CREATE DATABASE[^;]*;|USE\s+apicore\s*;)/i', '', $source);
-    foreach (explode(';', $source) as $statement) if (trim($statement) !== '') $sql->exec($statement);
+    // MariaDB interpreta el script completo: un punto y coma dentro de COMMENT no separa sentencias.
+    $result = $sql->query($source);
+    while ($result->nextRowset()) { /* Consumir todas las respuestas DDL antes de continuar. */ }
+    $result->closeCursor();
 }
 $validators = [
     'historial_emociones_apicore' => ['bsonType' => 'object', 'required' => ['apicore_user_id', 'registro_id', 'creado_at', 'grupo'], 'properties' => [
