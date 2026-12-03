@@ -1,0 +1,112 @@
+{
+  "observedAtUtc": "2026-12-02T18:22:12.262199+00:00",
+  "status": "APROBADO",
+  "frontendSource": "a330041",
+  "apiSource": "71201a3",
+  "unitTests": 98,
+  "assertions": 918,
+  "realGroqCases": {
+    "status": "APROBADO",
+    "realGroq": true,
+    "cases": [
+      {
+        "case": "calma",
+        "mood": "calma",
+        "naturalReplyWithoutTutorial": true
+      },
+      {
+        "case": "estudio",
+        "mood": "concentracion",
+        "naturalReplyWithoutTutorial": true
+      },
+      {
+        "case": "silencio",
+        "mood": null,
+        "naturalReplyWithoutTutorial": true
+      },
+      {
+        "case": "seguridad",
+        "mood": null,
+        "naturalReplyWithoutTutorial": true
+      }
+    ]
+  },
+  "chromiumPublic": {
+    "status": "APROBADO",
+    "mode": "chromium-public",
+    "realGroqMoodDecision": true,
+    "naturalReplyWithoutTutorialOrExtraQuestion": true,
+    "realSongCardsDirectlyInChat": true,
+    "oneClickSelectsSong": true,
+    "noEmptyPanelOrForm": true,
+    "genericQueriesOnly": true,
+    "optInAutomaticallySelectsRealTrack": true,
+    "initialPlaying": true,
+    "autoPlaying": true,
+    "autoStatus": "",
+    "persistsAcrossNavigation": true,
+    "widths": [
+      360,
+      1440
+    ]
+  },
+  "webkitPublicInterface": {
+    "status": "APROBADO",
+    "mode": "webkit-public",
+    "realGroqMoodDecision": true,
+    "naturalReplyWithoutTutorialOrExtraQuestion": true,
+    "realSongCardsDirectlyInChat": true,
+    "oneClickSelectsSong": true,
+    "noEmptyPanelOrForm": true,
+    "genericQueriesOnly": true,
+    "optInAutomaticallySelectsRealTrack": true,
+    "initialPlaying": false,
+    "autoPlaying": false,
+    "autoStatus": "Este video no se puede reproducir aquí.",
+    "persistsAcrossNavigation": true,
+    "widths": [
+      360,
+      1440
+    ]
+  },
+  "publicOverlay": {
+    "status": "APROBADO",
+    "origin": "https://moodsito.lvltechmx.com",
+    "widths": [
+      360,
+      1440
+    ],
+    "realOfficialIframe": true,
+    "rightAlignedWithChat": true,
+    "chatCoversVideo": true,
+    "coveredVideoPausedAndInert": true,
+    "minimizePreservesSongPaused": true
+  },
+  "controlledProviderEvents": {
+    "defaultStops": true,
+    "repeatRestarts": true,
+    "stopAtEndCancelsRepeat": true,
+    "hiddenTabPauses": true,
+    "offscreenVideoPauses": true,
+    "sessionDestroysPlayer": true,
+    "autoplayAndUnavailableErrors": true
+  },
+  "security": {
+    "searchRequiresAuthentication": true,
+    "invalidQueriesRejected": true,
+    "keyOnlyInPrivateBackend": true,
+    "privateEnvMode": "0600",
+    "genericMoodQueriesOnly": true,
+    "noModelUrlsOrHtmlExecuted": true,
+    "consent": "moodsitto-groq-musica-v4"
+  },
+  "ownSyntheticAccountRemoved": true,
+  "hpRunnerPidsUnchanged": [
+    4694,
+    4695
+  ],
+  "limitations": [
+    "Reproducción real aprobada en Chromium de Windows; WebKit de Windows validó selección e interfaz, pero el video elegido devolvió error de reproducción. No se probó un iPhone físico.",
+    "Groq aplicó un límite temporal durante pruebas simultáneas; el borrador se conservó y las pruebas secuenciales pasaron. El inicio automático depende del navegador y de la disponibilidad de cada video."
+  ]
+}

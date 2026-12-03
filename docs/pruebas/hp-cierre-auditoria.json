@@ -1,0 +1,26 @@
+{
+    "ObservedAtUtc":  "2026-12-01T07:48:11.1885010+00:00",
+    "Status":  "APROBADO",
+    "Target":  "100.112.196.81",
+    "Online":  true,
+    "SshExitCode":  0,
+    "Hostname":  "fredy-HP-All-in-One-24-df0xxx",
+    "MariaDB":  "active",
+    "RunnerMunicipalos":  "active",
+    "RunnerTransportesJulian":  "active",
+    "Resources":  [
+                      "               total       usado       libre  compartido   búf/caché  disponible",
+                      "Mem:            3356        2316         369         275        1187        1040",
+                      "Inter:          7771        2505        5266"
+                  ],
+    "SqlExitCode":  0,
+    "Replication":  {
+                        "Seconds_Behind_Master":  "0",
+                        "Slave_IO_Running":  "Yes",
+                        "Using_Gtid":  "Current_Pos",
+                        "Slave_SQL_Running":  "Yes",
+                        "Slave_SQL_Running_State":  "Slave has read all relay log; waiting for more updates",
+                        "Master_Host":  "100.89.172.17"
+                    },
+    "ReadOnlyVerification":  true
+}

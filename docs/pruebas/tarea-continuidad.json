@@ -1,0 +1,55 @@
+{
+  "ObservedAtUtc": "2026-12-01T07:48:27.2085958+00:00",
+  "TaskName": "Moodsitto-CopiaExternaCifrada",
+  "State": "Ready",
+  "LastTaskResult": 0,
+  "LastRunTime": "2026-11-30T23:47:01.0000000-08:00",
+  "NextRunTime": "2026-12-01T09:00:00.0000000-08:00",
+  "StartWhenAvailable": true,
+  "LogonType": "Interactive",
+  "LatestBackup": {
+    "ObservedAtUtc": "2026-11-30T23:47:31.94412-08:00",
+    "Source": "VPS / 100.94.145.63",
+    "Destination": "DESKTOP-0DDRLDI",
+    "Encryption": "AES-256-GCM",
+    "Mode": "BackupAndRestore",
+    "KeyProtection": "Windows DPAPI / CurrentUser",
+    "PlaintextOnDisk": false,
+    "Scope": "Copias lógicas por motor; sin snapshot atómico entre motores ni recuperación puntual por oplog",
+    "Results": [
+      {
+        "Engine": "MariaDB",
+        "Database": "moodsitto",
+        "Status": "APROBADO",
+        "Objects": 24,
+        "Records": 3,
+        "EncryptedFile": "20261201T074702Z-MariaDB-moodsitto.aesgcm",
+        "CiphertextSha256": "a41514f9d38960189317a7fa78531fb7987d86b9a3aba78123bb385f6200b92f",
+        "EncryptedBytes": 40611,
+        "RestoredCountsMatch": true
+      },
+      {
+        "Engine": "MariaDB",
+        "Database": "apicore",
+        "Status": "APROBADO",
+        "Objects": 5,
+        "Records": 34,
+        "EncryptedFile": "20261201T074702Z-MariaDB-apicore.aesgcm",
+        "CiphertextSha256": "37c0c7ec9d72ec19f0bc185d8c7ddbd5ca192715c5a6b9e1c123e76c908a0f34",
+        "EncryptedBytes": 20180,
+        "RestoredCountsMatch": true
+      },
+      {
+        "Engine": "MongoDB",
+        "Database": "moodsitto",
+        "Status": "APROBADO",
+        "Objects": 5,
+        "Records": 27,
+        "EncryptedFile": "20261201T074702Z-MongoDB-moodsitto.aesgcm",
+        "CiphertextSha256": "158e2c48b36b75f7b1a7fd0e3f55944d4a750fb790b6fe7c8c77fc1fce03ff3f",
+        "EncryptedBytes": 7394,
+        "RestoredCountsMatch": true
+      }
+    ]
+  }
+}

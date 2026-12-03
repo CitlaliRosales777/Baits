@@ -1,0 +1,59 @@
+{
+  "ObservedAtUtc": "2026-12-02T05:22:08.781449+00:00",
+  "Status": "APROBADO",
+  "PublicUrl": "https://output-peaceful-concern-domain.trycloudflare.com",
+  "Purpose": "Exposición académica temporal",
+  "DomainPurchased": false,
+  "Runtime": "Nginx propio + PHP-FPM propio en VPS + Cloudflare Quick Tunnel",
+  "CloudflaredVersion": "2026.11.2",
+  "Php": "8.3.6",
+  "GoogleSmtpAuthenticated": true,
+  "FirstTestInboxConfirmedByUser": true,
+  "PublicResetLinkAcceptedByGoogle": true,
+  "PublicResetLinkConsumedInBrowser": true,
+  "OldPasswordAndSessionRejected": true,
+  "TokenReuseRejected": true,
+  "RecoveryEnabled": true,
+  "ProviderActivationUnitTests": 8,
+  "PublicApiChecks": [
+    "registro/login/perfil",
+    "aislamiento por propietario",
+    "agenda CRUD MariaDB",
+    "catálogo Mongo",
+    "emoción Mongo escribir/leer",
+    "Groq con contexto sintético"
+  ],
+  "BrowserRoutes": [
+    "dashboard.html",
+    "agenda.html",
+    "trackingmazz0o.html",
+    "perfil.html",
+    "bienestar.html"
+  ],
+  "BrowserJsErrors": [],
+  "ViewportWidths": [
+    360,
+    1440
+  ],
+  "HorizontalOverflow": false,
+  "AnonymousCuidarmeRedirectsToLogin": true,
+  "AnonymousChatWidgetCount": 0,
+  "AuthenticatedChatWidgetCount": 1,
+  "LoginReturnsToRequestedCuidarmeSection": true,
+  "Utf8FilesChecked": 106,
+  "MojibakeFilesFixed": [
+    "recuperar.html",
+    "restablecer.html"
+  ],
+  "LiveRecoveryHtmlMatchesSource": true,
+  "InternalFilePathsReturn404": true,
+  "OwnSyntheticSqlAccountRemoved": true,
+  "OwnSyntheticMongoDocumentRemoved": true,
+  "HpRunnerPidsBeforeAndAfter": [
+    4694,
+    4695
+  ],
+  "HpRunnerStartTimeBeforeAndAfter": "2026-12-01T16:21:46-08:00",
+  "SharedNginxReconfigured": false,
+  "PrivateCredentialsInReport": false
+}

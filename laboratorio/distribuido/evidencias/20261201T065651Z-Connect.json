@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-01T06:56:19.753207+00:00",
+  "endedAt": "2026-12-01T06:56:51.850800+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Connect",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Connect",
+      "test": "Connect",
+      "status": "BLOQUEADO",
+      "milliseconds": 10406,
+      "details": "bash: line 1: set: -\n: invalid option\nset: usage: set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [arg ...]\nE: Version '1:11.8.6+maria~ubu2404\n   ' for 'mariadb-plugin-connect' was not found\n"
+    }
+  ]
+}

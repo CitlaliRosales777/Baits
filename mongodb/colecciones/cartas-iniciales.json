@@ -1,0 +1,302 @@
+[
+  {
+    "codigo": "miedo",
+    "nombre": "Miedo",
+    "descripcion": "Sensación de amenaza, peligro o inseguridad",
+    "nivel": "central",
+    "parent_codigo": null,
+    "color": "#a78bdb",
+    "icono": "miedo",
+    "activo": true,
+    "orden": 0,
+    "clave_registro": "Miedo",
+    "matices": [
+      {
+        "nombre": "Débil",
+        "detalles": [
+          "Invisible"
+        ]
+      },
+      {
+        "nombre": "Inseguro",
+        "detalles": [
+          "Inferior"
+        ]
+      },
+      {
+        "nombre": "Confundido",
+        "detalles": [
+          "Perplejo"
+        ]
+      },
+      {
+        "nombre": "Amenazado",
+        "detalles": [
+          "Nervioso"
+        ]
+      },
+      {
+        "nombre": "Ansioso",
+        "detalles": [
+          "Rechazado"
+        ]
+      },
+      {
+        "nombre": "Preocupado",
+        "detalles": [
+          "Excluido"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "enojo",
+    "nombre": "Enfadado",
+    "descripcion": "Reacción de molestia, indignación o frustración",
+    "nivel": "central",
+    "parent_codigo": null,
+    "color": "#f07872",
+    "icono": "enojo",
+    "activo": true,
+    "orden": 1,
+    "clave_registro": "Enojao",
+    "matices": [
+      {
+        "nombre": "Hostil",
+        "detalles": [
+          "Egoísta"
+        ]
+      },
+      {
+        "nombre": "Irritado",
+        "detalles": [
+          "Celoso"
+        ]
+      },
+      {
+        "nombre": "Herido",
+        "detalles": [
+          "Furioso"
+        ]
+      },
+      {
+        "nombre": "Estresado",
+        "detalles": [
+          "Resentido"
+        ]
+      },
+      {
+        "nombre": "Crítico",
+        "detalles": [
+          "Escéptico"
+        ]
+      },
+      {
+        "nombre": "Molesto",
+        "detalles": [
+          "Frustrado"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "tristeza",
+    "nombre": "Tristeza",
+    "descripcion": "Sentimiento de pérdida, desánimo o dolor emocional",
+    "nivel": "central",
+    "parent_codigo": null,
+    "color": "#75adeb",
+    "icono": "tristeza",
+    "activo": true,
+    "orden": 2,
+    "clave_registro": "Troste",
+    "matices": [
+      {
+        "nombre": "Arrepentido",
+        "detalles": [
+          "Culpable"
+        ]
+      },
+      {
+        "nombre": "Vulnerable",
+        "detalles": [
+          "Frágil"
+        ]
+      },
+      {
+        "nombre": "Solitario",
+        "detalles": [
+          "Aislado"
+        ]
+      },
+      {
+        "nombre": "Deprimido",
+        "detalles": [
+          "Miserable"
+        ]
+      },
+      {
+        "nombre": "Indiferente",
+        "detalles": [
+          "Aburrido"
+        ]
+      },
+      {
+        "nombre": "Decaído",
+        "detalles": [
+          "Avergonzado"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "alegria",
+    "nombre": "Felicidad",
+    "descripcion": "Sensación de felicidad, bienestar y energía positiva",
+    "nivel": "central",
+    "parent_codigo": null,
+    "color": "#f6c650",
+    "icono": "alegria",
+    "activo": true,
+    "orden": 3,
+    "clave_registro": "Alegría",
+    "matices": [
+      {
+        "nombre": "Optimista",
+        "detalles": [
+          "Esperanzado"
+        ]
+      },
+      {
+        "nombre": "Entusiasmado",
+        "detalles": [
+          "Energético"
+        ]
+      },
+      {
+        "nombre": "Juguetón",
+        "detalles": [
+          "Excitado"
+        ]
+      },
+      {
+        "nombre": "Alegre",
+        "detalles": [
+          "Sorprendido"
+        ]
+      },
+      {
+        "nombre": "Aceptado",
+        "detalles": [
+          "Valorado"
+        ]
+      },
+      {
+        "nombre": "Interesado",
+        "detalles": [
+          "Curioso"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "poder",
+    "nombre": "Fuerza",
+    "descripcion": "Sentimiento de fuerza, control y capacidad",
+    "nivel": "central",
+    "parent_codigo": null,
+    "color": "#f2a066",
+    "icono": "poder",
+    "activo": true,
+    "orden": 4,
+    "clave_registro": "Poder",
+    "matices": [
+      {
+        "nombre": "Empoderado",
+        "detalles": [
+          "Enfocado"
+        ]
+      },
+      {
+        "nombre": "Fiel",
+        "detalles": [
+          "Leal"
+        ]
+      },
+      {
+        "nombre": "Reconocido",
+        "detalles": [
+          "Respetado"
+        ]
+      },
+      {
+        "nombre": "Valiente",
+        "detalles": [
+          "Creativo"
+        ]
+      },
+      {
+        "nombre": "Fuerte",
+        "detalles": [
+          "Exitoso"
+        ]
+      },
+      {
+        "nombre": "Orgulloso",
+        "detalles": [
+          "Seguro"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "paz",
+    "nombre": "Calma",
+    "descripcion": "Estado de calma, serenidad y equilibrio interior",
+    "nivel": "central",
+    "parent_codigo": null,
+    "color": "#6ccea8",
+    "icono": "paz",
+    "activo": true,
+    "orden": 5,
+    "clave_registro": "Paz",
+    "matices": [
+      {
+        "nombre": "Conectado",
+        "detalles": [
+          "Arropado"
+        ]
+      },
+      {
+        "nombre": "Confiado",
+        "detalles": [
+          "Sensible"
+        ]
+      },
+      {
+        "nombre": "Agradecido",
+        "detalles": [
+          "Cariñoso"
+        ]
+      },
+      {
+        "nombre": "Tranquilo",
+        "detalles": [
+          "Sereno"
+        ]
+      },
+      {
+        "nombre": "Considerado",
+        "detalles": [
+          "Relajado"
+        ]
+      },
+      {
+        "nombre": "Amado",
+        "detalles": [
+          "Recogido"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-01T06:39:03.990034+00:00",
+  "endedAt": "2026-12-01T06:40:19.437440+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Spider",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Spider",
+      "test": "Spider",
+      "status": "APROBADO",
+      "milliseconds": 28031,
+      "details": "CRUD mediante Spider. id101 físico laptop; id1101 físico VPS. No es réplica.\n1\tsintetica_1\n2\tsintetica_2\n101\tactualizado\n1001\tsintetica_1001\n1002\tsintetica_1002\n1101\tactualizado"
+    },
+    {
+      "category": "Caida",
+      "test": "Pérdida y recuperación del fragmento VPS",
+      "status": "APROBADO",
+      "milliseconds": 23375,
+      "details": "horizontal_vps: error observado en 2297 ms: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nSELECT * FROM horizontal_vps\n--------------\n\nERROR 2027 (HY000) at line 1: Received malformed packet\n\nhorizontal_spider: error observado en 5515 ms: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\nERROR 1429 (HY000) at line 1: Unable to connect to foreign data source: lab_vps\n\nRecuperación verificada: Spider vuelve a leer las cuatro filas. No se detuvo ningún servicio operativo."
+    }
+  ]
+}

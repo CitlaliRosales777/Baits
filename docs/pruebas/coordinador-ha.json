@@ -1,0 +1,16 @@
+{
+  "ObservedAtUtc": "2026-12-01T08:47:05.455637+00:00",
+  "Status": "APROBADO",
+  "PhysicalCoordinatorHosts": [
+    "VPS",
+    "Laptop"
+  ],
+  "SelectedDuringFailure": "coord_ha",
+  "RowsRecovered": 4,
+  "ExactRowsMatch": true,
+  "AlternateCrudPhysicallyVerified": true,
+  "Seconds": 5.672,
+  "OperationalServicesChanged": false,
+  "HpUsedForLab": false,
+  "Scope": "Coordinadores alternos del laboratorio; fragmentos compartidos sin r\u00e9plica. T\u00faneles activos durante el recorrido."
+}

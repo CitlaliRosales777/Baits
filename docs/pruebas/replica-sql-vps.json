@@ -1,0 +1,13 @@
+{
+    "ObservedAtUtc":  "2026-12-01T07:45:48.3878793+00:00",
+    "Computer":  "DESKTOP-0DDRLDI",
+    "Results":  [
+                    {
+                        "Id":  "maria-vps",
+                        "Status":  "APROBADO",
+                        "Summary":  "Estado actual de la réplica SQL del VPS.",
+                        "Details":  "{\r\n    \"ObservedAtUtc\":  \"2026-12-01T07:45:48.272490+00:00\",\r\n    \"Status\":  \"APROBADO\",\r\n    \"Target\":  \"VPS / 100.94.145.63\",\r\n    \"ServerId\":  \"3\",\r\n    \"ReadOnly\":  \"1\",\r\n    \"Version\":  \"11.8.6-MariaDB-ubu2404-log\",\r\n    \"Replication\":  {\r\n                        \"Master_Host\":  \"100.89.172.17\",\r\n                        \"Slave_IO_Running\":  \"Yes\",\r\n                        \"Slave_SQL_Running\":  \"Yes\",\r\n                        \"Seconds_Behind_Master\":  \"0\",\r\n                        \"Last_IO_Errno\":  \"0\",\r\n                        \"Last_SQL_Errno\":  \"0\",\r\n                        \"Using_Gtid\":  \"Slave_Pos\"\r\n                    }\r\n}",
+                        "Milliseconds":  2831
+                    }
+                ]
+}

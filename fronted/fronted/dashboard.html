@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mi espacio | Moodsitto</title>
+    <!-- El marco mantiene el reproductor al navegar por el espacio personal. -->
+    <script src="js/espacio-entrada.js?v=20261202-1"></script>
+    <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
+    <!-- Estilos de controles de acceso y documentos públicos. -->
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-chatlogo-19">
+    <link rel="stylesheet" href="css/bienestar-plus.css?v=20261202-ocultar-1">
+</head>
+<body class="inicio-app">
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+    <!-- encabezado -->
+    <header class="encabezado" id="arriba" tabindex="-1">
+        <a href="dashboard.html" class="marca" aria-label="Moodsitto, mi inicio">
+            <img src="img/moodsitto-logo.svg" alt="" width="44" height="44" class="marca-simbolo">
+            <span class="marca-nombre">
+                <img src="img/moodsitto-nombre.webp" alt="" width="320" height="74" class="logo">
+            </span>
+        </a>
+        <nav class="menu-principal" aria-label="Menú principal">
+            <a href="dashboard.html" class="menu-enlace activo" data-icono="inicio" aria-current="page">Mi inicio</a>
+            <a href="trackingmazz0o.html" class="menu-enlace" data-icono="emociones">Mis emociones</a>
+            <a href="perfil.html" class="menu-enlace destacado" data-icono="perfil">Mi perfil</a>
+        </nav>
+    </header>
+
+    <main id="contenido" class="tablero" tabindex="-1">
+        <section class="cabecera-tablero" aria-labelledby="saludo-tablero">
+            <div>
+                <h1 id="saludo-tablero">Mi espacio</h1>
+                <time id="fecha-tablero" class="fecha-tablero"></time>
+                <div id="pendiente-hoy" class="pendiente-hoy" hidden>
+                    <span data-icono="calendario" aria-hidden="true"></span>
+                    <p><strong id="titulo-pendiente-hoy"></strong><span id="detalle-pendiente-hoy"></span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acciones principales del espacio personal, disponibles incluso sin registros. -->
+        <section class="checkin-inicio" aria-labelledby="titulo-checkin">
+          <div><h2 id="titulo-checkin">¿Cómo llegas hoy?</h2><p>No necesitas tenerlo todo claro para empezar. Puedes escribirlo o tomarte una pausa.</p></div>
+          <div class="inicio-acciones">
+            <a href="trackingmazz0o.html" class="boton" data-icono="agregar">Registrar emoción</a>
+            <a href="bienestar.html" class="boton boton-secundario" data-icono="cuidar">Un momento para cuidarme</a>
+            <a class="boton boton-secundario" href="agenda.html" data-icono="calendario">Abrir mi agenda</a>
+          </div>
+        </section>
+        <div class="contenido-tablero">
+            <div class="agenda-tablero">
+                <!-- El inicio resume hoy; la planificación y el CRUD viven en Mi agenda. -->
+                <section class="resumen-agenda-inicio" aria-labelledby="titulo-agenda-inicio">
+                    <!-- Texto real sobre el espacio libre de la ilustración, legible también en móvil. -->
+                    <div class="dia-escena">
+                        <img class="ilustracion-dia" src="img/tu-dia-a-tu-ritmo.webp" alt="" width="960" height="640" decoding="async">
+                        <div class="dia-texto">
+                            <h2 id="titulo-agenda-inicio">Tu día, a tu ritmo</h2>
+                            <p>Consulta tus pendientes de hoy y reserva espacio para lo que necesitas.</p>
+                        </div>
+                    </div>
+                    <p id="estado-recordatorios" role="status"></p>
+                    <button id="reintentar-recordatorios" class="boton boton-secundario" hidden>Actualizar resumen</button>
+                </section>
+            </div>
+            <section class="emociones-tablero" aria-labelledby="titulo-emociones-tablero">
+                <div class="contenido-emociones-tablero">
+                    <h2 id="titulo-emociones-tablero">Emociones recientes</h2>
+                    <p id="estado-emociones-tablero" role="status"></p>
+                    <ul id="lista-emociones-tablero" class="lista-emociones-tablero" hidden></ul>
+                    <a href="trackingmazz0o.html#historial" id="enlace-historial-tablero" class="enlace-historial-tablero" data-icono="siguiente" hidden>Ver historial</a>
+                    <div class="emociones-invitacion">
+                        <h3>¿Cómo te sientes ahora?</h3>
+                        <p>Elige una carta, reconoce sus matices y dedica un momento a escribirlo.</p>
+                        <a href="trackingmazz0o.html" class="boton boton-secundario" data-icono="emociones">Abrir mis cartas</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- El resumen cuenta registros del usuario; los días vacíos no representan estados emocionales. -->
+        <section id="resumen-semanal" class="resumen-semanal" aria-labelledby="semana-titulo"><header class="semana-cabecera"><div><h2 id="semana-titulo">Tu semana emocional</h2><p id="semana-rango"></p></div><div class="inicio-acciones"><button type="button" id="semana-anterior" class="boton boton-secundario" disabled>Anterior</button><button type="button" id="semana-siguiente" class="boton boton-secundario" disabled>Siguiente</button></div></header><p id="semana-estado" role="status">Consultando tu semana…</p><button type="button" id="semana-reintentar" class="boton boton-secundario" hidden>Reintentar resumen</button><div id="semana-contenido" hidden><p id="semana-texto"></p><ol id="semana-dias" class="semana-dias" aria-label="Cantidad de registros por día"></ol><ul id="semana-emociones" class="semana-emociones" aria-label="Emociones anotadas"></ul><p class="mensaje-producto">Cada grupo puede incluir varias emociones. Este resumen describe tus anotaciones, sin calificar tu bienestar. Fechas de Tijuana.</p><a href="trackingmazz0o.html#historial">Explorar mi historial</a></div></section>
+    </main>
+
+
+    <footer class="pie-sitio">
+        <div class="pie-contenido">
+            <span class="pie-marca">
+                <img src="img/moodsitto-logo.svg" alt="" width="26" height="26">
+                <span>Moodsitto</span>
+            </span>
+            <small>© Moodsito 2026</small>
+            <a href="#arriba" class="pie-arriba">Volver arriba</a>
+        </div>
+        <!-- Información legal accesible desde cualquier pantalla. -->
+    <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
+</footer>
+    <script src="js/api.js?v=20261202-registro-trato-1"></script>
+    <script src="js/auth.js?v=20261202-carga-logo-1"></script>
+    <script src="js/producto.js?v=20261201-producto-11"></script>
+    <script src="js/main.js?v=20261201-producto-11"></script>
+    <script src="js/resumen-semanal.js?v=20261202-cuatro-2"></script>
+    <script src="js/chat-widget.js?v=20261202-catalogo-1"></script>
+    <script src="js/decoracion.js?v=20261201-producto-11"></script>
+</body>
+</html>

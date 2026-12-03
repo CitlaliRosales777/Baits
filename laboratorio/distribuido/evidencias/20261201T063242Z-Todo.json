@@ -1,0 +1,63 @@
+{
+  "startedAt": "2026-12-01T06:30:15.249948+00:00",
+  "endedAt": "2026-12-01T06:32:42.336605+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Todo",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / 100.86.5.50",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Spider",
+      "test": "Spider",
+      "status": "APROBADO",
+      "milliseconds": 29015,
+      "details": "CRUD mediante Spider. id101 físico laptop; id1101 físico VPS. No es réplica.\n1\tsintetica_1\n2\tsintetica_2\n101\tactualizado\n1001\tsintetica_1001\n1002\tsintetica_1002\n1101\tactualizado"
+    },
+    {
+      "category": "FederatedX",
+      "test": "FederatedX",
+      "status": "APROBADO",
+      "milliseconds": 11703,
+      "details": "CRUD remoto real: tabla FEDERATED del coordinador, almacenamiento InnoDB en VPS.\n1001\tsintetica_1001\n1002\tsintetica_1002\n1201\tfederated_actualizada"
+    },
+    {
+      "category": "Fragmentacion",
+      "test": "Fragmentacion",
+      "status": "APROBADO",
+      "milliseconds": 15250,
+      "details": "horizontal local: filas e identificadores únicos = 2\t2\nvertical local: filas e identificadores únicos = 2\t2\nhorizontal distribuida: filas e identificadores únicos = 4\t4\nvertical distribuida: filas e identificadores únicos = 2\t2\nlaptop física\n1\tsintetica_1\n2\tsintetica_2\n1\tsintetica_1\n2\tsintetica_2\nVPS físico\n1001\tsintetica_1001\n1002\tsintetica_1002\n1\tp1@example.invalid\n2\tp2@example.invalid"
+    },
+    {
+      "category": "Particionamiento",
+      "test": "Particionamiento",
+      "status": "APROBADO",
+      "milliseconds": 11813,
+      "details": "Particionamiento LOCAL InnoDB, no distribución física. RANGE 2/2; HASH 4 filas únicas.\nparticion_hash\tp0\tHASH\nparticion_hash\tp1\tHASH\nparticion_rango\tp_bajo\tRANGE\nparticion_rango\tp_alto\tRANGE"
+    },
+    {
+      "category": "Transacciones",
+      "test": "Transacciones",
+      "status": "APROBADO",
+      "milliseconds": 23640,
+      "details": "laptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nCOMMIT coordinado: valor laptop/VPS 1/1\nlaptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nROLLBACK coordinado: valor laptop/VPS 1/1"
+    },
+    {
+      "category": "Recuperacion",
+      "test": "Recuperacion",
+      "status": "APROBADO",
+      "milliseconds": 7860,
+      "details": "Respaldo de tabla sintética en laptop y restauración/migración a VPS. Filas verificadas: 2. SHA256 del dump: 3b0f10e29b3b760ae9e858727b81140b16677cea05d63c8b7eaf34ef0dc4a606"
+    },
+    {
+      "category": "Caida",
+      "test": "Pérdida y recuperación del fragmento VPS",
+      "status": "APROBADO",
+      "milliseconds": 22015,
+      "details": "horizontal_vps: error observado en 2421 ms: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nSELECT * FROM horizontal_vps\n--------------\n\nERROR 2027 (HY000) at line 1: Received malformed packet\n\nhorizontal_spider: error observado en 5454 ms: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\nERROR 1429 (HY000) at line 1: Unable to connect to foreign data source: lab_vps\n\nRecuperación verificada: Spider vuelve a leer las cuatro filas. No se detuvo ningún servicio operativo."
+    }
+  ]
+}

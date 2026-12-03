@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-01T06:35:20.291452+00:00",
+  "endedAt": "2026-12-01T06:36:09.662656+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Transacciones",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Transacciones",
+      "test": "Transacciones",
+      "status": "APROBADO",
+      "milliseconds": 27500,
+      "details": "laptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nCOMMIT coordinado: valor laptop/VPS 2/2\nlaptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nROLLBACK coordinado: valor laptop/VPS 2/2"
+    }
+  ]
+}

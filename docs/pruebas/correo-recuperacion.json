@@ -1,0 +1,93 @@
+{
+  "ObservedAtUtc": "2026-12-02T05:22:08.781449+00:00",
+  "Implementation": "IMPLEMENTADO_Y_PROBADO_EN_INFRAESTRUCTURA_REAL",
+  "ProductionDelivery": "ACTIVADA_PARA_EXPOSICION_TEMPORAL",
+  "Provider": "Google SMTP autenticado",
+  "ProviderAccountVerified": true,
+  "ProductionSchemaApplied": true,
+  "PublicHttpsResetUrlConfigured": true,
+  "RealInboxDeliveryTested": true,
+  "NoInventedRecipients": true,
+  "ApiUnitTests": {
+    "Tests": 91,
+    "Assertions": 856,
+    "Status": "APROBADO"
+  },
+  "IntegrationCases": [
+    "cuenta inexistente",
+    "hash de token",
+    "contraseña actualizada",
+    "sesiones revocadas",
+    "payload eliminado",
+    "reuso rechazado",
+    "vencimiento",
+    "rollback por validación",
+    "límite por correo",
+    "fallo SQL inyectado",
+    "contraseña conservada tras fallo",
+    "sesión conservada tras fallo",
+    "correo cambiado invalida enlace",
+    "contraseña cambiada invalida enlace"
+  ],
+  "WorkerTests": [
+    "AES-GCM PHP/Python",
+    "cuenta SQL restringida",
+    "reintento tras SMTP simulado",
+    "payload descartado",
+    "logs sin token ni destinatario",
+    "STARTTLS obligatorio antes de login",
+    "consumo concurrente único"
+  ],
+  "Browser": {
+    "Widths": [
+      360,
+      1440
+    ],
+    "HorizontalOverflow": false,
+    "Flow": "solicitud y restablecimiento con API real y DB desechable",
+    "TokenRemovedFromAddressBar": true,
+    "OldPasswordRejected": true,
+    "OldSessionRejected": true,
+    "InvalidAndDisabledStatesTested": true
+  },
+  "VpsWorker": {
+    "Service": "moodsitto-mailer",
+    "Active": true,
+    "EnabledDelivery": false,
+    "MemoryLimitMiB": 96,
+    "CpuQuotaPercent": 10,
+    "IncomingPortsAdded": []
+  },
+  "SqlObserved": {
+    "Writer": "HP",
+    "WriterServerId": 2,
+    "ReadOnly": false,
+    "Gtid": "0-2-307",
+    "VpsReplicaLagSeconds": 0,
+    "WindowsSshAvailable": false,
+    "StartupReadOnlyFixPersisted": true
+  },
+  "HpRunners": {
+    "MainPidsBeforeAndAfter": [
+      4694,
+      4695
+    ],
+    "ActiveEnterLocalBeforeAndAfter": "2026-12-01T16:21:46-08:00",
+    "RestartsBeforeAndAfter": [
+      0,
+      0
+    ],
+    "Active": true,
+    "StoppedByThisWork": false,
+    "HostRestartedDuringThisClosure": false
+  },
+  "Pending": [
+    "Sustituir la contraseña de aplicación expuesta por una introducida de forma privada",
+    "Mantener VPS y nodos necesarios encendidos durante la exposición",
+    "Retirar publicación y revocar la clave al terminar"
+  ],
+  "SecretsPrintedInReport": false,
+  "ProductionDatabaseEvidence": "mariadb-recuperacion-final.json",
+  "InboxTestScope": "Primer correo SMTP confirmado por el operador; enlace público de cuenta sintética probado en navegador",
+  "PublicDeliveryEvidence": "publicacion-academica.json"
+}

@@ -1,0 +1,57 @@
+{
+  "ObservedAtUtc": "2026-12-02T09:32:59.347694+00:00",
+  "Status": "APROBADO",
+  "Url": "https://moodsito.lvltechmx.com",
+  "Dns": {
+    "Type": "A",
+    "Name": "moodsito",
+    "Address": "82.39.109.204",
+    "TTL": 3600,
+    "CreatedInMicrosoft365": true,
+    "PublicResolverVerified": true
+  },
+  "Https": {
+    "ValidCertificate": true,
+    "Issuer": "Lets Encrypt",
+    "ExpiryUtc": "2027-03-02T08:24:19Z",
+    "AutoRenewTimerActive": true,
+    "HttpRedirect": 301,
+    "RootAndApiHealth": 200
+  },
+  "CanonicalResetUrlUpdated": true,
+  "TunnelDisabledAndUnneeded": true,
+  "NewDomainLoginAndOwnMariaMongoCrud": true,
+  "Browser": {
+    "Widths": [
+      360,
+      1440
+    ],
+    "History": true,
+    "ChatOpen": true,
+    "RecoveryPage": true,
+    "NoOverflow": true
+  },
+  "Panel": {
+    "ControllerTests": 9,
+    "SyncTests": 1,
+    "DeploymentTests": 1,
+    "GuiPassed": true,
+    "PauseTests": "Simulados, sin pausar la publicación real"
+  },
+  "OwnFixturesRemoved": true,
+  "ExistingSites": {
+    "ApiStatus": 200,
+    "CloudStatus": 302,
+    "NginxMasterPidPreserved": 2598171
+  },
+  "HpRunners": {
+    "Pids": [
+      4694,
+      4695
+    ],
+    "Restarts": [
+      0,
+      0
+    ]
+  }
+}

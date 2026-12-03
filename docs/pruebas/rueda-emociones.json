@@ -1,0 +1,114 @@
+{
+  "ObservedAtUtc": "2026-12-02T06:06:54.272359+00:00",
+  "Status": "APROBADO",
+  "Scope": "Rueda 6 → 6 → 6 y matices múltiples",
+  "MongoCatalogMigration": {
+    "ObservedAtUtc": "2026-12-02T05:48:25.698301+00:00",
+    "Status": "APROBADO",
+    "CentralCards": 6,
+    "SecondaryPerCard": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "ExteriorPerCard": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "ActiveFlagsPreserved": true,
+    "HistoricalEmotionDocumentsModified": 0,
+    "ExistingCodesPreserved": true
+  },
+  "Browser": {
+    "Engine": "Chromium mediante Playwright CLI",
+    "Origin": "Publicación HTTPS temporal del VPS",
+    "Widths": [
+      360,
+      1440
+    ],
+    "AllSixCoreBranches": true,
+    "MultipleSecondarySelectionAndDeselect": true,
+    "ExplicitContinueAfterSecondary": true,
+    "ExactSixReferenceExteriorPerCore": true,
+    "KeyboardSelection": true,
+    "NoHorizontalOverflow": true,
+    "BackPreservesNoteAndSelections": true,
+    "FailedSaveRetainsDraft": true,
+    "RetryReusesSameUUID": true,
+    "NewRecordPersistedAfterReload": true,
+    "LegacyRecordUnchanged": true,
+    "CatalogOmissionTest": "Respuesta de catálogo simulada sin una carta; desaparece de selección y conserva historial; restaurada sin modificar DB",
+    "Limitation": "El recorrido automatizado bloqueó solo la imagen decorativa de fondo ante lentitud del túnel; las cartas, controles y API usaron la publicación real."
+  },
+  "HPRunners": {
+    "MainPIDs": [
+      4694,
+      4695
+    ],
+    "NRestarts": [
+      0,
+      0
+    ],
+    "Unchanged": true
+  },
+  "PublishedAssets": {
+    "dashboard.html": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 6126
+    },
+    "trackingmazz0o.html": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 36415
+    },
+    "agenda.html": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 10380
+    },
+    "perfil.html": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 7398
+    },
+    "bienestar.html": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 9106
+    },
+    "css/producto.css": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 46320
+    },
+    "js/chat-widget.js": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 4648
+    },
+    "img/tu-dia-a-tu-ritmo.webp": {
+      "IdenticalPublicSourceLocal": true,
+      "Bytes": 34464
+    }
+  },
+  "OwnSyntheticAccountRemoved": true,
+  "OwnSyntheticEmotionRecordsRemoved": 2,
+  "Dashboard": {
+    "Widths": [
+      360,
+      1440
+    ],
+    "ThreeMainActionsTogether": true,
+    "AgendaLinkWorks": true,
+    "IllustrationLoaded": true,
+    "HtmlTextOverClearUpperImageArea": true,
+    "NoHorizontalOverflow": true
+  },
+  "ChatLogo": {
+    "OfficialAsset": "img/moodsitto-logo.svg",
+    "OriginalColors": true,
+    "HablemosLabelPreserved": true,
+    "OpenAndMinimizePassed": true
+  }
+}

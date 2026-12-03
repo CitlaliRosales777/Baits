@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f5f2">
+    <title>Mi espacio | Moodsitto</title>
+    <link rel="icon" href="img/moodsitto-logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261202-chat-global-1">
+    <link rel="stylesheet" href="css/reproductor.css?v=20261202-ocultar-1">
+    <link rel="stylesheet" href="css/bienestar-plus.css?v=20261202-ocultar-1">
+    <link rel="stylesheet" href="css/carga-moodsitto.css?v=20261202-1">
+    <link rel="stylesheet" href="css/youtube.css?v=20261202-sobre-chat-1">
+</head>
+<body class="espacio-persistente">
+    <!-- La vista cambia sin destruir el contexto de audio de este documento. -->
+    <div class="cargando-espacio carga-inicial" id="cargando-espacio" role="status"><div class="carga-marca"><img class="carga-logo" src="img/moodsitto-logo.svg" alt="" width="190" height="190"><img class="carga-nombre" src="img/moodsitto-nombre.webp" alt="Moodsitto" width="320" height="74"></div><p class="carga-frase">Un momento para ti.</p><span class="carga-indicacion">Preparando tu espacio…</span></div>
+    <iframe id="moodsitto-vista" title="Tu espacio personal en Moodsitto" allow="autoplay" referrerpolicy="same-origin"></iframe>
+    <section class="reproductor-global mini-compacto" id="reproductor-global" aria-label="Minirreproductor de sonidos">
+      <div class="reproductor-tarjeta">
+        <div class="reproductor-identidad"><img src="img/moodsitto-logo.svg" alt="" width="32" height="32"><div><label for="reproductor-pista">Un momento para ti</label><select id="reproductor-pista" aria-label="Sonido del minirreproductor"></select><span id="reproductor-tiempo">Pulsa para escuchar</span></div></div>
+        <div class="reproductor-acciones">
+            <button id="reproductor-pausa" type="button" aria-label="Reproducir sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button>
+            <button id="reproductor-detener" type="button" aria-label="Detener sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+            <button id="reproductor-opciones" type="button" aria-label="Ajustes del sonido" aria-expanded="false" aria-controls="reproductor-ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg></button>
+            <button id="reproductor-ampliar" type="button" aria-label="Ampliar reproductor" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg></button>
+        </div>
+        <div class="reproductor-ajustes" id="reproductor-ajustes" hidden>
+          <label for="reproductor-volumen">Volumen <output id="reproductor-volumen-valor">35 %</output><input id="reproductor-volumen" type="range" min="0" max="100" value="35"></label>
+          <label for="reproductor-duracion">Detener después de<select id="reproductor-duracion"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label>
+          <p>En iPhone, ajusta también el volumen con los botones del teléfono.</p>
+          <a href="bienestar.html#sonidos" id="reproductor-mezclar">Mezclar sonidos y abrir favoritos</a>
+          <button type="button" class="boton boton-secundario solo-movil-reproductor" id="reproductor-ocultar">Ocultar en móvil</button>
+          <p class="solo-movil-reproductor">El sonido seguirá. Puedes mostrarlo de nuevo desde Cuidarme → Sonidos.</p>
+          <p id="reproductor-estado" role="status">Elige un sonido y pulsa Reproducir.</p>
+        </div>
+      </div>
+    </section>
+    <script src="js/api.js?v=20261202-registro-trato-1"></script>
+    <script src="js/audio-global.js?v=20261202-largo-2"></script>
+    <script src="js/youtube.js?v=20261202-catalogo-1"></script>
+    <script src="js/chat-widget.js?v=20261202-catalogo-1"></script>
+    <script src="js/carga-moodsitto.js?v=20261202-1"></script>
+    <script src="js/espacio.js?v=20261202-youtube-1"></script>
+</body>
+</html>
