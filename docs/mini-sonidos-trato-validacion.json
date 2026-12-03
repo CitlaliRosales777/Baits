@@ -1,0 +1,88 @@
+{
+  "observedAtUtc": "2026-12-02T16:43:09.611626+00:00",
+  "status": "APROBADO",
+  "frontend": "8ba189e",
+  "api": "9f38f8a",
+  "infra": "408381d",
+  "unitTests": 95,
+  "assertions": 890,
+  "origins": [
+    "http://localhost:5500",
+    "https://moodsito.lvltechmx.com"
+  ],
+  "browsers": [
+    "Chromium",
+    "WebKit móvil en Windows"
+  ],
+  "widths": [
+    360,
+    1440
+  ],
+  "mobileHideDoesNotStopSound": true,
+  "hiddenAcrossNavigation": true,
+  "restoreFromCuidarmeKeepsPlayback": true,
+  "desktopControlsRemainVisible": true,
+  "preferenceSurvivesTabReload": true,
+  "eightTenMinuteTracks": true,
+  "decodedSoftEndingsVerified": true,
+  "audioClockFadeOrNativeVolumeFadeVerified": true,
+  "timerEndsAfterFade": true,
+  "nginxStaticByteRangesVerified": true,
+  "profileTreatmentSavedAndReadBack": true,
+  "ownAccountOnlyAndInvalidFieldsRejected": true,
+  "consentV3Required": true,
+  "realGroqFeminineAndMasculineVerified": true,
+  "contextCanBeDisabled": true,
+  "syntheticAccountAndPreferenceRemoved": true,
+  "physicalIphoneSpeakerTested": false,
+  "tracks": [
+    {
+      "file": "bosque.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.050874,
+      "tailRms": 0.004143
+    },
+    {
+      "file": "fogata.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.136126,
+      "tailRms": 0.00903
+    },
+    {
+      "file": "lluvia.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.081124,
+      "tailRms": 0.004174
+    },
+    {
+      "file": "mar.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.110655,
+      "tailRms": 0.001917
+    },
+    {
+      "file": "musica.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.137648,
+      "tailRms": 0.007518
+    },
+    {
+      "file": "noche.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.00331,
+      "tailRms": 0.00017
+    },
+    {
+      "file": "rio.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.087371,
+      "tailRms": 0.004575
+    },
+    {
+      "file": "viento.mp3",
+      "seconds": 600.0,
+      "bodyRms": 0.157419,
+      "tailRms": 0.00629
+    }
+  ]
+}

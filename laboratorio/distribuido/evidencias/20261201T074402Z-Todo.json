@@ -1,0 +1,77 @@
+{
+  "startedAt": "2026-12-01T07:40:39.672153+00:00",
+  "endedAt": "2026-12-01T07:44:02.395174+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Todo",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Spider",
+      "test": "Spider",
+      "status": "APROBADO",
+      "milliseconds": 27813,
+      "details": "CRUD mediante Spider. id101 físico laptop; id1101 físico VPS. No es réplica.\n1\tsintetica_1\n2\tsintetica_2\n101\tactualizado\n1001\tsintetica_1001\n1002\tsintetica_1002\n1101\tactualizado"
+    },
+    {
+      "category": "FederatedX",
+      "test": "FederatedX",
+      "status": "APROBADO",
+      "milliseconds": 11390,
+      "details": "CRUD remoto real: tabla FEDERATED del coordinador, almacenamiento InnoDB en VPS.\n1001\tsintetica_1001\n1002\tsintetica_1002\n1201\tfederated_actualizada"
+    },
+    {
+      "category": "Connect",
+      "test": "Connect",
+      "status": "APROBADO",
+      "milliseconds": 24594,
+      "details": "CONNECT ACTIVE. CRUD remoto MYSQL verificado directamente en VPS. CSV físico en el coordinador, 2 filas.\n1001\tsintetica_1001\n1002\tsintetica_1002\n1301\tconnect_actualizada\nArchivo CSV:\n1,archivo_uno\n2,archivo_dos\n"
+    },
+    {
+      "category": "Heterogeneo",
+      "test": "Heterogeneo",
+      "status": "APROBADO",
+      "milliseconds": 9625,
+      "details": "MariaDB + MongoDB reales. JOIN de aplicación por código de catálogo; MongoDB solo lectura. No es JOIN SQL entre motores ni transacción distribuida.\n{\"mongoOrigen\": \"moodsitto.catalogo_emociones\", \"mongoPrimary\": \"100.94.145.63:27017\", \"mongoObservedAt\": \"2026-12-01T07:40:39.437Z\", \"sqlOrigen\": \"moodsitto_dist_lab.referencias_mongo\", \"reconstruccion\": [{\"codigo\": \"alegria\", \"referenciaSQL\": \"referencia_sintetica_1\", \"nombreMongo\": \"Alegría\"}, {\"codigo\": \"enojo\", \"referenciaSQL\": \"referencia_sintetica_2\", \"nombreMongo\": \"Enojo\"}]}"
+    },
+    {
+      "category": "Fragmentacion",
+      "test": "Fragmentacion",
+      "status": "APROBADO",
+      "milliseconds": 15360,
+      "details": "horizontal local: filas e identificadores únicos = 2\t2\nvertical local: filas e identificadores únicos = 2\t2\nhorizontal distribuida: filas e identificadores únicos = 4\t4\nvertical distribuida: filas e identificadores únicos = 2\t2\nlaptop física\n1\tsintetica_1\n2\tsintetica_2\n1\tsintetica_1\n2\tsintetica_2\nVPS físico\n1001\tsintetica_1001\n1002\tsintetica_1002\n1\tp1@example.invalid\n2\tp2@example.invalid"
+    },
+    {
+      "category": "Particionamiento",
+      "test": "Particionamiento",
+      "status": "APROBADO",
+      "milliseconds": 11453,
+      "details": "Particionamiento LOCAL InnoDB, no distribución física. RANGE 2/2; HASH 4 filas únicas.\nparticion_hash\tp0\tHASH\nparticion_hash\tp1\tHASH\nparticion_rango\tp_bajo\tRANGE\nparticion_rango\tp_alto\tRANGE"
+    },
+    {
+      "category": "Transacciones",
+      "test": "Transacciones",
+      "status": "APROBADO",
+      "milliseconds": 49718,
+      "details": "laptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nCOMMIT coordinado: valor laptop/VPS 5/5\nlaptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nROLLBACK coordinado: valor laptop/VPS 5/5\nlaptop: XA PREPARE y XA RECOVER confirmados\nvps: XA PREPARE y XA RECOVER confirmados\nParticipante VPS reiniciado; XA RECOVER volvió a localizar la transacción preparada antes de decidir ROLLBACK.\nROLLBACK coordinado: valor laptop/VPS 5/5"
+    },
+    {
+      "category": "Recuperacion",
+      "test": "Recuperacion",
+      "status": "APROBADO",
+      "milliseconds": 7704,
+      "details": "Respaldo de tabla sintética en laptop y restauración/migración a VPS. Filas verificadas: 2. SHA256 del dump: 4e571d1ef012b7d9d85498eebae2b247997368eec9da85853f8175e9d53ffb95"
+    },
+    {
+      "category": "Caida",
+      "test": "Pérdida y recuperación del fragmento VPS",
+      "status": "APROBADO",
+      "milliseconds": 20094,
+      "details": "horizontal_vps: error observado en 2390 ms: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nSELECT * FROM horizontal_vps\n--------------\n\nERROR 2027 (HY000) at line 1: Received malformed packet\n\nhorizontal_spider: error observado en 5469 ms: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\nERROR 1429 (HY000) at line 1: Unable to connect to foreign data source: lab_vps\n\nRecuperación verificada: Spider vuelve a leer las cuatro filas. No se detuvo ningún servicio operativo."
+    }
+  ]
+}

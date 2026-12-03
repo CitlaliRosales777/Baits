@@ -1,0 +1,55 @@
+{
+  "ObservedAtUtc": "2026-12-01T10:47:57.136922+00:00",
+  "Status": "APROBADO",
+  "Images": {
+    "sql": "mariadb@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a5821d6da7577",
+    "mongo": "mongo@sha256:479e85ced54ffb8a40dade1dcde2da2a9ae858515b9415e9cc54bfb8f0575d01",
+    "proxy": "mariadb/maxscale@sha256:8db6aefe5dc4fa6eb90578efc76be868d133a59cae28e95f09aae00244221b2a"
+  },
+  "OriginalSourcesUsedDuringRecovery": false,
+  "FreshSqlNodes": 3,
+  "FreshMongoNodes": 3,
+  "InternalDockerNetwork": true,
+  "Seconds": 245.046,
+  "Results": [
+    {
+      "Test": "Recovery network cannot reach operational database endpoints",
+      "Status": "APROBADO",
+      "BlockedEndpoints": [
+        "100.89.172.17:3306",
+        "100.112.196.81:3306",
+        "100.94.145.63:3306",
+        "100.94.145.63:27017",
+        "100.89.172.17:27017",
+        "100.86.5.50:27017"
+      ]
+    },
+    {
+      "Test": "SQL fresh nodes / content and grants",
+      "Status": "APROBADO",
+      "Nodes": 3,
+      "ExactDataHashes": true
+    },
+    {
+      "Test": "MongoDB full archive / oplog / BSON / indexes / validators / auth",
+      "Status": "APROBADO",
+      "CanonicalBsonHashesMatch": true
+    },
+    {
+      "Test": "MongoDB authentication enforced / keyfile / three members",
+      "Status": "APROBADO",
+      "UnauthenticatedReadRejected": true
+    },
+    {
+      "Test": "Recovered host failure / SQL promotion / MongoDB election / authenticated synthetic writes",
+      "Status": "APROBADO",
+      "SqlWriter": 112,
+      "MongoWriter": "mongo-b",
+      "Seconds": 16.547
+    },
+    {
+      "Test": "Recovered nodes rejoined SQL GTID and MongoDB replica set",
+      "Status": "APROBADO"
+    }
+  ]
+}

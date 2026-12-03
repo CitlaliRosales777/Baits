@@ -1,0 +1,254 @@
+[
+  {
+    "codigo": "miedo",
+    "nombre": "Miedo",
+    "matices": [
+      {
+        "nombre": "Débil",
+        "detalles": [
+          "Invisible"
+        ]
+      },
+      {
+        "nombre": "Inseguro",
+        "detalles": [
+          "Inferior"
+        ]
+      },
+      {
+        "nombre": "Confundido",
+        "detalles": [
+          "Perplejo"
+        ]
+      },
+      {
+        "nombre": "Amenazado",
+        "detalles": [
+          "Nervioso"
+        ]
+      },
+      {
+        "nombre": "Ansioso",
+        "detalles": [
+          "Rechazado"
+        ]
+      },
+      {
+        "nombre": "Preocupado",
+        "detalles": [
+          "Excluido"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "enojo",
+    "nombre": "Enfadado",
+    "matices": [
+      {
+        "nombre": "Hostil",
+        "detalles": [
+          "Egoísta"
+        ]
+      },
+      {
+        "nombre": "Irritado",
+        "detalles": [
+          "Celoso"
+        ]
+      },
+      {
+        "nombre": "Herido",
+        "detalles": [
+          "Furioso"
+        ]
+      },
+      {
+        "nombre": "Estresado",
+        "detalles": [
+          "Resentido"
+        ]
+      },
+      {
+        "nombre": "Crítico",
+        "detalles": [
+          "Escéptico"
+        ]
+      },
+      {
+        "nombre": "Molesto",
+        "detalles": [
+          "Frustrado"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "tristeza",
+    "nombre": "Tristeza",
+    "matices": [
+      {
+        "nombre": "Arrepentido",
+        "detalles": [
+          "Culpable"
+        ]
+      },
+      {
+        "nombre": "Vulnerable",
+        "detalles": [
+          "Frágil"
+        ]
+      },
+      {
+        "nombre": "Solitario",
+        "detalles": [
+          "Aislado"
+        ]
+      },
+      {
+        "nombre": "Deprimido",
+        "detalles": [
+          "Miserable"
+        ]
+      },
+      {
+        "nombre": "Indiferente",
+        "detalles": [
+          "Aburrido"
+        ]
+      },
+      {
+        "nombre": "Decaído",
+        "detalles": [
+          "Avergonzado"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "alegria",
+    "nombre": "Felicidad",
+    "matices": [
+      {
+        "nombre": "Optimista",
+        "detalles": [
+          "Esperanzado"
+        ]
+      },
+      {
+        "nombre": "Entusiasmado",
+        "detalles": [
+          "Energético"
+        ]
+      },
+      {
+        "nombre": "Juguetón",
+        "detalles": [
+          "Excitado"
+        ]
+      },
+      {
+        "nombre": "Alegre",
+        "detalles": [
+          "Sorprendido"
+        ]
+      },
+      {
+        "nombre": "Aceptado",
+        "detalles": [
+          "Valorado"
+        ]
+      },
+      {
+        "nombre": "Interesado",
+        "detalles": [
+          "Curioso"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "poder",
+    "nombre": "Fuerza",
+    "matices": [
+      {
+        "nombre": "Empoderado",
+        "detalles": [
+          "Enfocado"
+        ]
+      },
+      {
+        "nombre": "Fiel",
+        "detalles": [
+          "Leal"
+        ]
+      },
+      {
+        "nombre": "Reconocido",
+        "detalles": [
+          "Respetado"
+        ]
+      },
+      {
+        "nombre": "Valiente",
+        "detalles": [
+          "Creativo"
+        ]
+      },
+      {
+        "nombre": "Fuerte",
+        "detalles": [
+          "Exitoso"
+        ]
+      },
+      {
+        "nombre": "Orgulloso",
+        "detalles": [
+          "Seguro"
+        ]
+      }
+    ]
+  },
+  {
+    "codigo": "paz",
+    "nombre": "Calma",
+    "matices": [
+      {
+        "nombre": "Conectado",
+        "detalles": [
+          "Arropado"
+        ]
+      },
+      {
+        "nombre": "Confiado",
+        "detalles": [
+          "Sensible"
+        ]
+      },
+      {
+        "nombre": "Agradecido",
+        "detalles": [
+          "Cariñoso"
+        ]
+      },
+      {
+        "nombre": "Tranquilo",
+        "detalles": [
+          "Sereno"
+        ]
+      },
+      {
+        "nombre": "Considerado",
+        "detalles": [
+          "Relajado"
+        ]
+      },
+      {
+        "nombre": "Amado",
+        "detalles": [
+          "Recogido"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "observedAtUtc": "2026-12-02T16:09:33.087788+00:00",
+  "status": "APROBADO",
+  "frontend": "53d9b7d",
+  "api": "8c55637",
+  "infra": "e4354ae",
+  "unitTests": 94,
+  "assertions": 873,
+  "origins": [
+    "http://localhost:5500",
+    "https://moodsito.lvltechmx.com"
+  ],
+  "browsers": [
+    "Chromium",
+    "WebKit móvil en Windows"
+  ],
+  "widths": [
+    360,
+    1440
+  ],
+  "authenticatedFavoritesCrudAndAccountIsolation": true,
+  "full105RecordWeek": true,
+  "localMidnightBoundaries": true,
+  "dst169HourWeekUnitTest": true,
+  "emptyAccountHasSevenEmptyDays": true,
+  "loginSpinnerDuringRealAuthentication": true,
+  "floatingMiniPlayerNoReservedStrip": true,
+  "threeNativeTracksDecoded": true,
+  "postMasterGainSignalAndZeroVolumeVerifiedInChromium": true,
+  "webkitUsesNativeFallbackWithoutAudioContext": true,
+  "mixPersistsAcrossSections": true,
+  "favoritesSurviveReload": true,
+  "adjustableBreathingPhasesAndPause": true,
+  "focusAndRestJourneysCompleted": true,
+  "timerAdvanceUsesControlledBrowserClock": true,
+  "directNativePlaybackVerified": true,
+  "chatDraftAndOpenStatePersist": true,
+  "syntheticAccountsAnd107MongoEmotionDocumentsRemoved": true,
+  "physicalIphoneSpeakerTested": false
+}

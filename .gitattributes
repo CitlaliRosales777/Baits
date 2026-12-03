@@ -1,0 +1,2 @@
+# Los archivos PDF históricos se tratan como binarios.
+*.pdf binary

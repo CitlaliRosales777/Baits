@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-01T06:58:08.821165+00:00",
+  "endedAt": "2026-12-01T06:58:13.816266+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Connect",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Connect",
+      "test": "Acceso al laboratorio",
+      "status": "BLOQUEADO",
+      "milliseconds": 0,
+      "details": "WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\nERROR 1045 (28000): Access denied for user 'root'@'127.0.0.1' (using password: YES)\n"
+    }
+  ]
+}

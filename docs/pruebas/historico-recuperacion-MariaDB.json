@@ -1,0 +1,34 @@
+{
+  "Historical": true,
+  "StartedAt": "2026-11-27 05:11:35",
+  "Engine": "MariaDB",
+  "Status": "APROBADO",
+  "Topology": "Réplica en solo lectura, ambos hilos activos y retraso observado de 0 s.",
+  "Events": [
+    {
+      "Name": "Primario inicial",
+      "Node": "100.89.172.17 · Windows fijo",
+      "Seconds": null
+    },
+    {
+      "Name": "Motor detenido",
+      "Node": "HP · réplica MariaDB",
+      "Seconds": 0.26386329999999997
+    },
+    {
+      "Name": "Escritura de prueba revertida",
+      "Node": "100.89.172.17 · mismo primario",
+      "Seconds": 0.6562728999999999
+    },
+    {
+      "Name": "Motor activo de nuevo",
+      "Node": "HP · réplica MariaDB",
+      "Seconds": 46.9947746
+    },
+    {
+      "Name": "Reintegración verificada",
+      "Node": "HP · réplica MariaDB",
+      "Seconds": 47.2151287
+    }
+  ]
+}

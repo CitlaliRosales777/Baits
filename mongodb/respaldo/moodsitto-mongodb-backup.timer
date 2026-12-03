@@ -1,0 +1,12 @@
+# Programa la ejecución diaria del respaldo de MongoDB.
+[Unit]
+Description=Respaldo diario MongoDB Moodsitto
+
+[Timer]
+OnCalendar=*-*-* 03:20:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
+

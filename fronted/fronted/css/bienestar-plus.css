@@ -1,0 +1,55 @@
+/* Herramientas con espacio propio; los detalles mantienen la pantalla de Sonidos ligera. */
+[hidden]{display:none!important}
+@media(min-width:1024px){.solo-movil-reproductor{display:none!important}}
+.bienestar-espacio button:disabled{background:#ede8ee;color:#6b626d;opacity:1;cursor:default;box-shadow:none}
+.resumen-semanal button:disabled{background:#ede8ee;color:#6b626d;opacity:1;cursor:default;box-shadow:none}
+.recorrido-eleccion [aria-pressed=true]:disabled{background:var(--morado);color:var(--blanco)}
+.bienestar-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bienestar-panel.bienestar-ancho{display:block}
+.sonidos-herramientas{grid-column:1/-1;display:grid;gap:.5rem;padding-top:1rem;border-top:1px solid var(--borde)}
+.sonidos-herramientas summary{font-weight:650;cursor:pointer;padding:.6rem 0}
+.sonidos-herramientas p{max-width:65ch;font-size:.9rem;color:var(--texto-secundario)}
+.mezcla-pistas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 2rem;margin:1rem 0}
+.mezcla-pista{display:grid;grid-template-columns:minmax(0,1fr) 3rem;align-items:center;gap:.3rem .75rem}
+.mezcla-pista label{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600}
+.mezcla-pista input[type=checkbox],.opcion-linea input{width:1.15rem;height:1.15rem;accent-color:var(--morado);flex:none}
+.mezcla-pista input[type=range]{width:100%;min-height:44px;accent-color:var(--morado)}
+.mezcla-pista output{font-size:.8rem}
+.favorito-form{display:flex;align-items:end;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.favorito-form label{width:100%;font-weight:600}
+.favorito-form input{flex:1;min-width:12rem;min-height:44px;border:1px solid #9a8d9e;border-radius:8px;padding:.6rem;background:var(--blanco);color:var(--texto)}
+.favoritos-lista{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.favoritos-lista li{padding:1rem 0;border-top:1px solid var(--borde);overflow-wrap:anywhere}
+#audio-directo{width:100%;max-width:26rem;margin-top:1rem}
+.temporizador-pausa input[type=number]{width:100%;min-height:44px;border:1px solid #9a8d9e;border-radius:8px;padding:.5rem;background:var(--blanco);color:var(--texto)}
+#respiracion-ajustes{display:grid;gap:.5rem}
+.opcion-linea{display:flex!important;align-items:center;gap:.65rem;min-height:44px;font-size:.85rem}
+.respiracion-guia{display:grid;justify-items:center;padding:1rem 0}
+.respiracion-orbita{width:88px;height:88px;border:2px solid var(--morado);border-radius:50%;background:#e9e0ed;transform:scale(var(--escala,1));transition:transform .2s linear;margin:1rem}
+.respiracion-guia p{margin:.5rem 0 0;font-weight:650}
+.recorrido-cabecera h2{margin-top:0}.recorrido-cabecera p{max-width:65ch;color:var(--texto-secundario)}
+.recorrido-eleccion{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0}
+.recorrido-eleccion [aria-pressed=true]{background:var(--morado);color:var(--blanco)}
+.recorrido-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:2rem}
+.recorrido-pasos{padding-left:1.2rem;margin:0;display:grid;gap:.7rem;align-content:start}
+.recorrido-pasos li{padding:.75rem;border-radius:8px;color:var(--texto-secundario)}
+.recorrido-pasos [aria-current=step]{background:#ece4ef;color:var(--texto);font-weight:650}
+.recorrido-actual h3{font-size:1.4rem;margin-top:0}.recorrido-actual p{max-width:55ch}
+#recorrido-tiempo{display:block;font-size:2rem;font-variant-numeric:tabular-nums;margin:.75rem 0}
+#recorrido-progreso{width:100%;accent-color:var(--morado)}
+.resumen-semanal{margin-top:2rem;padding:1.5rem;border-top:1px solid var(--borde);background:var(--blanco);border-radius:16px}
+.semana-cabecera{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.semana-cabecera h2{margin:0}.semana-cabecera p{margin:.4rem 0;color:var(--texto-secundario)}
+.semana-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem;list-style:none;padding:0;margin:1.5rem 0}
+.semana-dias li{display:grid;justify-items:center;gap:.5rem;font-size:.8rem;min-width:0}.semana-dias strong{font-variant-numeric:tabular-nums}
+.semana-barra{width:min(100%,2rem);height:88px;display:flex;align-items:end;border-radius:6px;background:#f3eef4;overflow:hidden}
+.semana-barra::after{content:'';width:100%;height:var(--porcentaje);background:var(--morado);border-radius:6px}
+.semana-emociones{display:flex;gap:.5rem;flex-wrap:wrap;padding:0;list-style:none}.semana-emociones li{padding:.4rem .75rem;border-radius:2rem;background:#ece4ef;font-size:.85rem}
+.semana-emociones li{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:639px){.bienestar-tabs{display:flex;flex-wrap:wrap}.bienestar-tabs button{flex:1 1 30%;font-size:.8rem;min-width:0}.mezcla-pistas,.favoritos-lista,.recorrido-layout{grid-template-columns:1fr}.recorrido-layout{gap:1rem}.resumen-semanal{padding:1rem}.semana-dias{gap:.3rem}.favorito-form .boton{width:100%}}
+@media(prefers-reduced-motion:reduce){.respiracion-orbita{transition:none;transform:none}}
+.movimiento-reducido .respiracion-orbita{transition:none;transform:none}
+/* El indicador acompaña solicitudes reales y respeta movimiento reducido. */
+.carga-acceso{position:fixed;inset:0;z-index:100;display:grid;align-content:center;justify-items:center;gap:1rem;background:var(--fondo);color:var(--texto)}
+.carga-giro{display:block;width:38px;height:38px;border:3px solid #ded5e3;border-top-color:var(--morado);border-radius:50%;animation:girar-carga .8s linear infinite}
+@keyframes girar-carga{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.carga-giro{animation-duration:2s}}

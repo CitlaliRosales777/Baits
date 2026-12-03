@@ -1,0 +1,73 @@
+{
+  "fecha": "2026-12-02",
+  "pdfs": 12,
+  "documentosProyecto": 10,
+  "paginasProyecto": 32,
+  "paginasManual": 23,
+  "formato": "A4 horizontal",
+  "renderizado": "Poppler; 55 páginas de contenido e índice separados",
+  "revisionVisual": "Láminas de todas las páginas; nuevas páginas de UX, API y manual revisadas individualmente.",
+  "sinClavesDetectadas": true,
+  "archivos": [
+    {
+      "archivo": "00_Indice_documental.pdf",
+      "paginas": 1,
+      "sha256": "fecd5f9c0b217e0c1ff7ccac5d36401e928559597628855eb9fc4181d772e255"
+    },
+    {
+      "archivo": "01_Descripcion_y_alcance.pdf",
+      "paginas": 3,
+      "sha256": "cf41d33f0aaaf14d39ab48b8103f09e4bdaacdea161505e1d29140576f3ea3d3"
+    },
+    {
+      "archivo": "02_Requisitos_funcionales_y_no_funcionales.pdf",
+      "paginas": 3,
+      "sha256": "5a7fa43bfd58d820434594b314724f00fff0e90e0b3ed7a7f5204aa2f2f8a516"
+    },
+    {
+      "archivo": "03_Historias_de_usuario_y_flujos.pdf",
+      "paginas": 3,
+      "sha256": "98ccfc0240f6e6fe2d5bc8de7a3ce2578f8058c226aef7a6afea9209e405f90a"
+    },
+    {
+      "archivo": "04_Diseno_UX_UI_y_accesibilidad.pdf",
+      "paginas": 4,
+      "sha256": "0421aaa19827d3a32c07aeb556c70a7ab684a1145893e699bb1c9d07df3b39d8"
+    },
+    {
+      "archivo": "05_Arquitectura_tecnica.pdf",
+      "paginas": 3,
+      "sha256": "60104168e325c49bc504cd453c605a3ea116714d5a652b4f0a5f1e822364afc1"
+    },
+    {
+      "archivo": "06_Modelo_y_diccionario_de_datos.pdf",
+      "paginas": 3,
+      "sha256": "26be9d86b7ec3ad4bb916972e2deb143bd6d8dbdc63b3b1b05d4f9e424602205"
+    },
+    {
+      "archivo": "07_Contrato_de_API.pdf",
+      "paginas": 4,
+      "sha256": "da8ad97ce2756add69646b0f311ed4715f355593f77a76ecc2ff24cb7c056539"
+    },
+    {
+      "archivo": "08_Seguridad_y_privacidad.pdf",
+      "paginas": 3,
+      "sha256": "6b762a8e9d931ab0bdd514cfe121bdd96818762dbfbcbe579fb606e631762ef2"
+    },
+    {
+      "archivo": "09_Plan_de_pruebas_y_aceptacion.pdf",
+      "paginas": 3,
+      "sha256": "f171b3402626284dbe14eecd5e95707e94d95a343b28546c373ff8b513f68c51"
+    },
+    {
+      "archivo": "10_Plan_de_trabajo_despliegue_y_operacion.pdf",
+      "paginas": 3,
+      "sha256": "fc153a647b5a09610321cae519999d65cdf3c3ad6ad727b550abdd68b8252c97"
+    },
+    {
+      "archivo": "Moodsitto_documentacion_tecnica_2026-12-02_v2.pdf",
+      "paginas": 23,
+      "sha256": "55fac81b3d68c3f151c4167d614dc9f52263d3aa5433f74acfecff3180fa29d7"
+    }
+  ]
+}

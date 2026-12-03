@@ -1,0 +1,41 @@
+{
+  "ObservedAtUtc": "2026-12-01T07:41:27.131037+00:00",
+  "Source": "VPS / 100.94.145.63",
+  "Destination": "DESKTOP-0DDRLDI",
+  "Encryption": "AES-256-GCM",
+  "KeyProtection": "Windows DPAPI / CurrentUser",
+  "PlaintextOnDisk": false,
+  "Scope": "Copias l\u00f3gicas por motor; sin snapshot at\u00f3mico entre motores ni recuperaci\u00f3n puntual por oplog",
+  "Results": [
+    {
+      "Engine": "MariaDB",
+      "Database": "moodsitto",
+      "Status": "APROBADO",
+      "Objects": 24,
+      "Records": 3,
+      "CiphertextSha256": "2e10ae9bed9cb47bfde5f30cc9154042892f5c511b8574d62f32d3ddc46a1072",
+      "EncryptedBytes": 30079,
+      "RestoredCountsMatch": true
+    },
+    {
+      "Engine": "MariaDB",
+      "Database": "apicore",
+      "Status": "APROBADO",
+      "Objects": 5,
+      "Records": 34,
+      "CiphertextSha256": "80fe63fd74b26847eb49b2d5d3ecfeabfc88c2fc7697b67a8af4da4c272ba2ae",
+      "EncryptedBytes": 15030,
+      "RestoredCountsMatch": true
+    },
+    {
+      "Engine": "MongoDB",
+      "Database": "moodsitto",
+      "Status": "APROBADO",
+      "Objects": 5,
+      "Records": 27,
+      "CiphertextSha256": "dfe19ce2170a15ddb3395eb7bb6b425cf46d7e1f913666ed21bfe8cd2bce279c",
+      "EncryptedBytes": 5389,
+      "RestoredCountsMatch": true
+    }
+  ]
+}

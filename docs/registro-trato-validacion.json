@@ -1,0 +1,32 @@
+{
+  "observedAtUtc": "2026-12-02T16:59:13.589856+00:00",
+  "status": "APROBADO",
+  "frontend": "1d68e20",
+  "origins": [
+    "http://localhost:5500",
+    "https://moodsito.lvltechmx.com"
+  ],
+  "browsers": [
+    "Chromium",
+    "WebKit móvil en Windows"
+  ],
+  "widths": [
+    360,
+    1440
+  ],
+  "choices": [
+    "femenino",
+    "masculino",
+    "neutro",
+    "sin_preferencia"
+  ],
+  "optionalField": true,
+  "preferenceStoredBeforeFirstChat": true,
+  "profileReadsRegisteredChoice": true,
+  "partialFailureRetriesFromLoginWithoutDuplicate": true,
+  "pendingPreferenceBoundToAuthenticatedUserId": true,
+  "pendingChoiceClearedAfterSave": true,
+  "noPasswordInPendingPreference": true,
+  "defaultDoesNotRequirePreferenceWrite": true,
+  "fourSyntheticAccountsAndPreferencesRemoved": true
+}

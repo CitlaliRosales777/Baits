@@ -1,0 +1,13 @@
+{
+  "Image": "mariadb/maxscale@sha256:166f6e0b95f318cdc82eeddf516557a96b2ed06768f2ff2d49a0874503503020",
+  "CandidateDeployed": false,
+  "PublicTag23.08.15Available": false,
+  "PublicExactRepository23.08.15Available": false,
+  "Scope": "Candidato aislado; no autoriza sustituir automáticamente la versión activa.",
+  "Version": "MaxScale 23.08.13",
+  "ServiceUid": 997,
+  "ServiceGid": 995,
+  "LicenseChangeDate": "2026-09-21",
+  "ChangeLicense": "GPL v2 o posterior",
+  "LicenseSource": "https://github.com/mariadb-corporation/MaxScale/blob/23.08/licenses/LICENSE2308.TXT"
+}

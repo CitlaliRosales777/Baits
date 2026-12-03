@@ -1,0 +1,9 @@
+{
+  "ObservedAtUtc": "2026-12-01T10:51:07.523369+00:00",
+  "Status": "APROBADO",
+  "Destination": "Windows fijo / directorio privado de administradores",
+  "CiphertextSha256": "5415418d4b6682531df6eee8f72919259d64d86b84940608a82cc96275564a66",
+  "EncryptedBytes": 73020,
+  "DecryptionKeyTransferred": false,
+  "PreviousVersionRetained": true
+}

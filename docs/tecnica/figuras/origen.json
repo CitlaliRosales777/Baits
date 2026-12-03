@@ -1,0 +1,20 @@
+{
+  "origen": "Capturas propias: panel Windows y dominio HTTPS moodsito.lvltechmx.com; perfil y selector conservan la captura sintética anterior.",
+  "fecha": "2026-12-02",
+  "datos": "Cuenta sintética ya retirada en capturas web; panel muestra únicamente estado técnico y URL pública.",
+  "revisionInterfaz": "a81956a",
+  "archivos": [
+    "emociones-doc.png",
+    "perfil-doc.png",
+    "inicio-doc.png",
+    "panel-publicacion.png",
+    "cuidarme-reproductor.png",
+    "semana-emocional.png",
+    "recorrido-bienestar.png",
+    "video-chat-doc.png"
+  ],
+  "revisionCuidarme": "53d9b7d",
+  "cuidarme": "Captura HTTPS propia, chat con conversación sintética y minirreproductor nativo; cuenta retirada después de validar.",
+  "cuatroMejoras": "Capturas propias en HTTPS con datos sintéticos; cuentas, favoritos y 107 registros de prueba retirados después de validar.",
+  "videoChat": "Captura HTTPS propia con cuenta sintética, video instrumental aprobado y conversación simultánea; cuenta retirada al cerrar QA."
+}

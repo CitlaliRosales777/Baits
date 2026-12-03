@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Crear cuenta | Moodsitto</title>
+    <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
+    <!-- Estilos de controles de acceso y documentos públicos. -->
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-producto-11">
+    <style>/* El selector comparte espacio y controles con los demás datos de registro. */ .registro-tratamiento{grid-column:1/-1}.registro-tratamiento select{width:100%;min-height:46px;padding:.7rem;border:1px solid #9a8d9e;border-radius:.6rem;background:var(--blanco);color:var(--texto);font:inherit}</style>
+</head>
+<body class="pagina-acceso pagina-registro">
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <!-- encabezado -->
+    <header class="encabezado" id="arriba" tabindex="-1">
+        <a href="index.html" class="marca" aria-label="Moodsitto, inicio">
+            <img src="img/moodsitto-logo.svg" alt="" width="44" height="44" class="marca-simbolo">
+            <span class="marca-nombre">
+                <img src="img/moodsitto-nombre.webp" alt="" width="320" height="74" class="logo">
+            </span>
+        </a>
+
+    </header>
+
+    <!-- formulario de registro -->
+    <main id="contenido" class="pagina-formulario" tabindex="-1">
+        <section class="formulario">
+
+            <div class="registro-encabezado">
+                <h1>Crea tu cuenta</h1>
+                <p class="texto-suave">Comienza tu espacio personal en Moodsitto.</p>
+            </div>
+            <form id="registro-form">
+                <fieldset class="grupo-cuenta">
+                    <legend>Datos de acceso</legend>
+                    <div class="registro-grid">
+                        <div class="registro-campo">
+                            <label for="correo-registro">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="correo-registro"
+                                name="mail"
+                                placeholder="tu@correo.com"
+                                maxlength="100"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <div class="registro-campo">
+                            <label for="contrasena-registro">Contraseña</label>
+                            <input
+                                type="password"
+                                id="contrasena-registro"
+                                name="passw"
+                                placeholder="Crea una contraseña"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="grupo-cuenta">
+                    <legend>Datos personales</legend>
+                    <div class="registro-grid">
+                        <div class="registro-campo">
+                            <label for="nombre">Nombre</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="name"
+                                placeholder="Tu nombre"
+                                maxlength="45"
+                                autocomplete="given-name"
+                                required
+                            >
+                        </div>
+                        <div class="registro-campo">
+                            <label for="apellido-paterno">Apellido paterno</label>
+                            <input
+                                type="text"
+                                id="apellido-paterno"
+                                name="lastname1"
+                                placeholder="Apellido paterno"
+                                maxlength="25"
+                                autocomplete="family-name"
+                                required
+                            >
+                        </div>
+                        <!-- Preferencia gramatical opcional, igual a la que puede cambiarse después en Mi perfil. -->
+                        <div class="registro-campo registro-tratamiento"><label for="tratamiento-registro">Forma de trato (opcional)</label><select id="tratamiento-registro" name="tratamiento" aria-describedby="tratamiento-registro-ayuda"><option value="sin_preferencia">Sin especificar</option><option value="femenino">En femenino</option><option value="masculino">En masculino</option><option value="neutro">Lenguaje neutro</option></select><p id="tratamiento-registro-ayuda" class="ayuda-campo">Así podrá dirigirse a ti la IA con el contexto personal activo. Puedes cambiarlo en Mi perfil. No deducimos tu sexo por tu nombre.</p></div>
+                    </div>
+                </fieldset>
+                <details class="datos-opcionales">
+                    <summary>Otros datos personales (opcional)</summary>
+                    <div class="registro-grid">
+                        <div class="registro-campo">
+                            <label for="apellido-materno">Apellido materno</label>
+                            <input
+                                type="text"
+                                id="apellido-materno"
+                                name="lastname2"
+                                placeholder="Apellido materno (opcional)"
+                                maxlength="25"
+                            >
+                        </div>
+                        <div class="registro-campo">
+                            <label for="fecha-nacimiento">Fecha de nacimiento</label>
+                            <input
+                                type="date"
+                                id="fecha-nacimiento"
+                                name="date_b"
+                                autocomplete="bday"
+                            >
+                        </div>
+                        <div class="registro-campo">
+                            <label for="telefono">Teléfono</label>
+                            <input
+                                type="tel"
+                                id="telefono"
+                                name="phone"
+                                placeholder="Tu número de teléfono"
+                                autocomplete="tel"
+                            >
+                        </div>
+                        <div class="registro-campo">
+                            <label for="telefono-emergencia">Teléfono de emergencia</label>
+                            <input
+                                type="tel"
+                                id="telefono-emergencia"
+                                name="emer_phone"
+                                placeholder="Opcional"
+                            >
+                        </div>
+                    </div>
+                </details>
+                <button type="submit" class="boton ancho" data-icono="registro">Crear cuenta</button>
+
+                <p id="registro-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+            </form>
+
+            <!-- acceso existente -->
+            <p class="pie-formulario">
+                ¿Ya tienes una cuenta?
+                <a href="login.html">Iniciar sesión</a>
+            </p>
+        </section>
+    </main>
+
+    <!-- pie de pagina -->
+    <footer class="pie-sitio">
+        <div class="pie-contenido">
+            <span class="pie-marca">
+                <img src="img/moodsitto-logo.svg" alt="" width="26" height="26">
+                <span>Moodsitto</span>
+            </span>
+            <small>© Moodsito 2026</small>
+            <a href="#arriba" class="pie-arriba">Volver arriba</a>
+        </div>
+        <!-- Información legal accesible desde cualquier pantalla. -->
+    <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
+</footer>
+
+    <!-- conexion con la api -->
+    <!-- Validar los campos antes de que el controlador envíe la solicitud. -->
+    <script src="js/acceso-legal.js?v=20261201-producto-11"></script>
+    <script src="js/api.js?v=20261202-registro-trato-1"></script>
+    <script src="js/auth.js?v=20261202-carga-logo-1"></script>
+    <script src="js/producto.js?v=20261201-producto-11"></script>
+    <script src="js/decoracion.js?v=20261201-producto-11"></script>
+</body>
+</html>

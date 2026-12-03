@@ -1,0 +1,16 @@
+/* El logo original respira con escala suave; el texto conserva un espacio estable. */
+.carga-acceso,.cargando-espacio.carga-inicial{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;margin:0;padding:2rem;background:var(--fondo,#f7f5f2);color:var(--texto,#302d35);text-align:center;transform:none;border-radius:0;box-shadow:none}
+.carga-marca{display:flex;flex-direction:column;align-items:center;gap:1.1rem;animation:moodsitto-respira 2.8s ease-in-out infinite;transform-origin:center}
+.carga-logo{display:block;width:clamp(132px,24vw,190px);height:auto}
+.carga-nombre{display:block;width:clamp(180px,30vw,240px);height:auto}
+.carga-frase{max-width:30ch;min-height:3.3em;margin:1.3rem 0 0;font-size:clamp(1.15rem,2.3vw,1.4rem);font-weight:500;line-height:1.5;text-wrap:balance;color:var(--texto,#302d35)}
+.carga-indicacion{font-size:.85rem;color:var(--texto-secundario,#6b626d)}
+@keyframes moodsitto-respira{0%,100%{transform:scale(.94)}50%{transform:scale(1.05)}}
+.cargando-espacio:not(.carga-inicial){max-width:calc(100vw - 2rem)}
+.cargando-espacio:not(.carga-inicial) .carga-marca{animation:none}
+.cargando-espacio:not(.carga-inicial) .carga-logo{width:28px}
+.cargando-espacio:not(.carga-inicial) .carga-nombre,.cargando-espacio:not(.carga-inicial) .carga-indicacion{display:none}
+.cargando-espacio:not(.carga-inicial) .carga-frase{font-size:.85rem;min-height:0;margin:0;text-align:left}
+.carga-sin-movimiento .carga-marca,.movimiento-reducido .carga-marca{animation:none;transform:none}
+@media(prefers-reduced-motion:reduce){.carga-marca{animation:none;transform:none}}
+[hidden]{display:none!important}

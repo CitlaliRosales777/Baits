@@ -1,0 +1,105 @@
+{
+  "status": "APROBADO",
+  "mode": "chromium-public",
+  "sizes": [
+    [
+      360,
+      900
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      700
+    ],
+    [
+      390,
+      520
+    ]
+  ],
+  "restrictedCatalog": true,
+  "offBrandAndUnapprovedLinksBlocked": true,
+  "realYoutubePlayback": true,
+  "videoAlwaysAboveChat": true,
+  "openingAndMinimizingChatKeepsPlayback": true,
+  "inputAndVideoVisibleTogether": true,
+  "realGroqReplyWhilePlaying": true,
+  "sameVideoAcrossLayouts": true,
+  "closePauses": true,
+  "observedAtUtc": "2026-12-03T00:19:07.716741+00:00",
+  "frontendSource": "20a1702",
+  "apiSource": "5d702bf",
+  "unitTests": 99,
+  "assertions": 957,
+  "catalogVideos": 6,
+  "catalogMetadata": [
+    {
+      "id": "-RQe1kGs-V0",
+      "title": "Purrple Cat - Distant Worlds",
+      "channel": "Purrple Cat",
+      "channelId": "UCrOw0E3-URvN_y54hX9Jg6Q",
+      "embeddable": true,
+      "category": "10",
+      "duration": "PT34M47S",
+      "live": "none"
+    },
+    {
+      "id": "ZF7-JqMM21A",
+      "title": "Purrple Cat - Distant Worlds III",
+      "channel": "Purrple Cat",
+      "channelId": "UCrOw0E3-URvN_y54hX9Jg6Q",
+      "embeddable": true,
+      "category": "10",
+      "duration": "PT27M23S",
+      "live": "none"
+    },
+    {
+      "id": "7maJOI3QMu0",
+      "title": "Yiruma, (이루마) - River Flows in You",
+      "channel": "YirumaVEVO",
+      "channelId": "UCo_JrFWufLEcTvYJZEt1R0w",
+      "embeddable": true,
+      "category": "10",
+      "duration": "PT3M30S",
+      "live": "none"
+    },
+    {
+      "id": "sR2W2scFS4Y",
+      "title": "Ludovico Einaudi - Nuvole Bianche (Official Visualiser)",
+      "channel": "LudovicoEinaudiVEVO",
+      "channelId": "UC8pY8FYkA4BXhhtqfw71MfA",
+      "embeddable": true,
+      "category": "10",
+      "duration": "PT6M3S",
+      "live": "none"
+    },
+    {
+      "id": "VUCI-1vIbUo",
+      "title": "Ludovico Einaudi - Nuvole Bianche (Live From The Steve Jobs Theatre / 2019)",
+      "channel": "LudovicoEinaudiVEVO",
+      "channelId": "UC8pY8FYkA4BXhhtqfw71MfA",
+      "embeddable": true,
+      "category": "10",
+      "duration": "PT6M26S",
+      "live": "none"
+    },
+    {
+      "id": "3G3vzexbf64",
+      "title": "peaceful piano 🎹 3 hours of relaxing music to read to",
+      "channel": "Lofi Girl",
+      "channelId": "UCSJ4gkVC6NrvII8umztf0Ow",
+      "embeddable": true,
+      "category": "10",
+      "duration": "PT3H",
+      "live": "none"
+    }
+  ],
+  "syntheticAccountRemoved": true,
+  "limitations": [
+    "No se probó iPhone físico.",
+    "La disponibilidad de los videos y las reglas de inicio dependen de YouTube y del navegador.",
+    "El catálogo limita las selecciones de Moodsitto; no elimina anuncios o enlaces del reproductor oficial."
+  ]
+}

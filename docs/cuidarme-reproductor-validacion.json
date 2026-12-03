@@ -1,0 +1,29 @@
+{
+  "ObservedAtUtc": "2026-12-02T10:03:43.137841+00:00",
+  "Status": "APROBADO",
+  "Origins": [
+    "http://localhost:5500",
+    "https://moodsito.lvltechmx.com"
+  ],
+  "Widths": [
+    360,
+    1440
+  ],
+  "PublicHomeWithoutCuidarme": true,
+  "AnonymousRedirectAndLoginReturn": true,
+  "OneVisibleToolPanel": true,
+  "KeyboardTabs": true,
+  "GuidedReflection": true,
+  "SameAudioContextAcrossFivePages": true,
+  "BrowserBackPreservesPlayback": true,
+  "PausePreservedAcrossNavigation": true,
+  "VolumeAndTrackSynchronized": true,
+  "StopHidesPlayer": true,
+  "LogoutStopsPlayback": true,
+  "PrivateResourcesAndChat": true,
+  "NoHorizontalOverflow": true,
+  "ReloadContinuesAudio": false,
+  "EightPublicPagesWithoutPrivateLinks": true,
+  "InvalidRouteDefaultsSafely": true,
+  "OwnQaAccountRemoved": true
+}

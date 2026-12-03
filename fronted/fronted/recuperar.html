@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Recupera tu acceso | Moodsitto</title>
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="img/moodsitto-logo.svg">
+    <link rel="stylesheet" href="css/styles.css?v=20261201-producto-11">
+    <!-- Estilos de controles de acceso y documentos públicos. -->
+    <link rel="stylesheet" href="css/acceso-legal.css?v=20261201-producto-11">
+    <link rel="stylesheet" href="css/producto.css?v=20261201-producto-11">
+</head>
+<body class="pagina-acceso">
+    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+    <!-- encabezado -->
+    <header class="encabezado" id="arriba" tabindex="-1">
+        <a href="index.html" class="marca" aria-label="Moodsitto, inicio">
+            <img src="img/moodsitto-logo.svg" alt="" width="44" height="44" class="marca-simbolo">
+            <span class="marca-nombre">
+                <img src="img/moodsitto-nombre.webp" alt="" width="320" height="74" class="logo">
+            </span>
+        </a>
+    </header>
+
+    <!-- acceso del usuario -->
+    <main id="contenido" class="pagina-formulario" tabindex="-1">
+        <section class="formulario">
+            <h1>Recupera tu acceso</h1>
+            <p class="texto-suave">Te enviaremos un enlace para cambiar tu contraseña.</p>
+            <form id="recuperar-form">
+                <label for="correo">Correo de tu cuenta</label>
+                <input type="email" id="correo" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="100" required>
+                <button type="submit" class="boton ancho">Enviar enlace</button>
+            </form>
+            <p id="recuperacion-mensaje" class="mensaje" role="status" aria-live="polite" aria-atomic="true"></p>
+            <p class="pie-formulario"><a href="login.html">Volver a iniciar sesión</a></p>
+
+        </section>
+    </main>
+
+    <!-- pie de pagina -->
+    <footer class="pie-sitio">
+        <div class="pie-contenido">
+            <span class="pie-marca">
+                <img src="img/moodsitto-logo.svg" alt="" width="26" height="26">
+                <span>Moodsitto</span>
+            </span>
+            <small>© Moodsito 2026</small>
+            <a href="#arriba" class="pie-arriba">Volver arriba</a>
+        </div>
+        <!-- Información legal accesible desde cualquier pantalla. -->
+    <nav class="legal-enlaces" aria-label="Información legal"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="contacto.html">Contacto y soporte</a></nav>
+</footer>
+
+    <!-- conexion con la api -->
+    <!-- Validar los campos antes de que el controlador envíe la solicitud. -->
+    <script src="js/acceso-legal.js?v=20261201-producto-11"></script>
+    <script src="js/api.js?v=20261202-registro-trato-1"></script>
+
+    <!-- inicio de sesion -->
+    <script src="js/recuperacion.js?v=20261201-recuperacion-2"></script>
+    <script src="js/producto.js?v=20261201-producto-11"></script>
+    <script src="js/decoracion.js?v=20261201-producto-11"></script>
+</body>
+</html>

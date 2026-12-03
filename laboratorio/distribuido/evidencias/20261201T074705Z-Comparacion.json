@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-01T07:45:50.207603+00:00",
+  "endedAt": "2026-12-01T07:47:05.852701+00:00",
+  "source": "DESKTOP-0DDRLDI",
+  "action": "Comparacion",
+  "physicalHosts": [
+    "DESKTOP-0DDRLDI / Docker local",
+    "Lvltechmx / 100.94.145.63"
+  ],
+  "transport": "Túnel SSH reverse en loopback sobre Tailscale; sin publicar puertos DB externos",
+  "operationalDatabasesModified": false,
+  "results": [
+    {
+      "category": "Spider",
+      "test": "Spider",
+      "status": "APROBADO",
+      "milliseconds": 27125,
+      "details": "CRUD mediante Spider. id101 físico laptop; id1101 físico VPS. No es réplica.\n1\tsintetica_1\n2\tsintetica_2\n101\tactualizado\n1001\tsintetica_1001\n1002\tsintetica_1002\n1101\tactualizado"
+    },
+    {
+      "category": "FederatedX",
+      "test": "FederatedX",
+      "status": "APROBADO",
+      "milliseconds": 11469,
+      "details": "CRUD remoto real: tabla FEDERATED del coordinador, almacenamiento InnoDB en VPS.\n1001\tsintetica_1001\n1002\tsintetica_1002\n1201\tfederated_actualizada"
+    },
+    {
+      "category": "Fragmentacion",
+      "test": "Fragmentacion",
+      "status": "APROBADO",
+      "milliseconds": 16047,
+      "details": "horizontal local: filas e identificadores únicos = 2\t2\nvertical local: filas e identificadores únicos = 2\t2\nhorizontal distribuida: filas e identificadores únicos = 4\t4\nvertical distribuida: filas e identificadores únicos = 2\t2\nlaptop física\n1\tsintetica_1\n2\tsintetica_2\n1\tsintetica_1\n2\tsintetica_2\nVPS físico\n1001\tsintetica_1001\n1002\tsintetica_1002\n1\tp1@example.invalid\n2\tp2@example.invalid"
+    },
+    {
+      "category": "Comparacion",
+      "test": "Comparación funcional de acceso remoto y fragmentación",
+      "status": "APROBADO",
+      "milliseconds": 0,
+      "details": "CRUD Spider y FederatedX y reconstrucción se comparan en los mismos hosts. Duraciones del recorrido, no un benchmark de rendimiento: Spider: 27125 ms; FederatedX: 11469 ms; Fragmentacion: 16047 ms. Spider enruta fragmentos; FederatedX referencia tablas remotas sin duplicarlas. GTID mantiene copias de transacciones: se verifica por separado en la categoría de replicación SQL del panel; esta acción no prueba GTID ni failover."
+    }
+  ]
+}

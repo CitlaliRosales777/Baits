@@ -1,0 +1,39 @@
+{
+  "Historical": true,
+  "StartedAt": "2026-11-27 00:47:34",
+  "Engine": "MongoDB",
+  "Status": "APROBADO",
+  "Topology": "VPS 100.94.145.63 Secundario  |  Windows fijo 100.89.172.17 Primario  |  Laptop 100.86.5.50 Secundario",
+  "Events": [
+    {
+      "Name": "Primario inicial",
+      "Node": "100.94.145.63:27017",
+      "Seconds": null
+    },
+    {
+      "Name": "Motor detenido",
+      "Node": "100.94.145.63:27017",
+      "Seconds": 1.1
+    },
+    {
+      "Name": "Nuevo primario detectado",
+      "Node": "100.89.172.17:27017",
+      "Seconds": 1.7
+    },
+    {
+      "Name": "Primera escritura confirmada por mayoría",
+      "Node": "100.89.172.17:27017",
+      "Seconds": 2.4
+    },
+    {
+      "Name": "Motor activo de nuevo",
+      "Node": "100.94.145.63:27017",
+      "Seconds": 32.7
+    },
+    {
+      "Name": "Reintegración verificada como secundario",
+      "Node": "100.94.145.63:27017",
+      "Seconds": 34.9
+    }
+  ]
+}
