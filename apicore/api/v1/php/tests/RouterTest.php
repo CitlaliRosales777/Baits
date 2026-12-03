@@ -69,6 +69,10 @@ final class RouterTest extends TestCase
 /** Controller stand-in: the router only needs the class name and close(). */
 final class RouterTestController
 {
+    // La fixture declara el contexto inyectado para ser compatible con PHP 8.2+.
+    public ?string $authToken = null;
+    public ?array $authUser = null;
+    public array $query = [];
     public function close(): void
     {
     }

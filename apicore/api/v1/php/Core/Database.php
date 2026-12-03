@@ -22,9 +22,11 @@ final class Database
         $settings = Settings::instance();
         try {
             $path = __DIR__ . '/database-endpoints.json';
-            $endpoints = is_file($path)
+            $endpoints = $settings->DB_ENDPOINTS !== ''
+                ? explode(',', $settings->DB_ENDPOINTS)
+                : (is_file($path)
                 ? json_decode((string) file_get_contents($path), true, 8, JSON_THROW_ON_ERROR)
-                : [($settings->DB_HOST === 'localhost' ? '127.0.0.1' : $settings->DB_HOST) . ':' . $settings->DB_PORT];
+                : [($settings->DB_HOST === 'localhost' ? '127.0.0.1' : $settings->DB_HOST) . ':' . $settings->DB_PORT]);
             if (!is_array($endpoints) || count($endpoints) < 1 || count($endpoints) > 4) {
                 throw new RuntimeException('Invalid database endpoints');
             }

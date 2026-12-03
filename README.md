@@ -2,7 +2,11 @@
 
 Esta rama integra los tres componentes del proyecto. La aplicación actual usa APIcore; `backend/` y las páginas antiguas de `fronted/` se conservan para compatibilidad. La raíz pública actual es **fronted/fronted**.
 
-## Inicio local de la aplicación
+## Instalación para el maestro: dos opciones
+
+Seguir [la guía de instalación](instalacion/README.md): Docker automatizado o instalación nativa para Windows/Linux, con MariaDB y MongoDB propias. El configurador genera claves locales y una cuenta demo. No necesita acceso al HP, VPS ni Tailscale. Groq y correo requieren configuración privada adicional.
+
+## Inicio local con infraestructura ya configurada
 
 1. Configurar de forma privada `apicore/api/v1/php/.env` desde su `.env.example`, con acceso autorizado a MariaDB y MongoDB. No subir secretos.
 2. Desde `apicore/api/v1/php`, ejecutar `php -S localhost:8000 index.php`.
