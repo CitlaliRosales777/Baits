@@ -12,18 +12,17 @@ use MongoDB\Driver\Query;
 use MongoDB\Driver\WriteConcern;
 use MongoDB\Driver\Exception\Exception as MongoError;
 use Apicore\Core\ServiceUnavailableError;
+use Apicore\Core\Settings;
 use ValueError;
 
 /** Favoritos duraderos y resumen descriptivo; nunca usa notas ni cuentas del cliente. */
 final class Bienestar
 {
-    private const FAVORITOS = 'moodsitto.bienestar_favoritos';
-    private const PREFERENCIAS = 'moodsitto.bienestar_preferencias';
     private const PISTAS = ['musica','lluvia','mar','bosque','rio','fogata','noche','viento'];
 
     private static function mongo(): Manager
     {
-        $uri = getenv('MOODSITTO_MONGO_URI');
+        $uri = Settings::instance()->MOODSITTO_MONGO_URI;
         if (!extension_loaded('mongodb') || !$uri) throw new ServiceUnavailableError('MongoDB no está disponible');
         return new Manager($uri, ['serverSelectionTimeoutMS'=>4000, 'connectTimeoutMS'=>3000]);
     }
@@ -38,7 +37,7 @@ final class Bienestar
     public static function tratamiento(int $usuario): string
     {
         try {
-            $cursor=self::mongo()->executeQuery(self::PREFERENCIAS,new Query(['_id'=>$usuario],['projection'=>['_id'=>0,'tratamiento'=>1],'limit'=>1]));
+            $cursor=self::mongo()->executeQuery(Settings::instance()->MOODSITTO_MONGO_DATABASE . '.bienestar_preferencias',new Query(['_id'=>$usuario],['projection'=>['_id'=>0,'tratamiento'=>1],'limit'=>1]));
             $cursor->setTypeMap(['root'=>'array','document'=>'array','array'=>'array']);$filas=$cursor->toArray();
             return self::validarTratamiento($filas[0]['tratamiento'] ?? 'sin_preferencia');
         } catch (MongoError) { throw new ServiceUnavailableError('No se pudo consultar tu forma de trato'); }
@@ -49,7 +48,7 @@ final class Bienestar
         $tratamiento=self::validarTratamiento($tratamiento);
         try {
             $bulk=new BulkWrite();$bulk->update(['_id'=>$usuario],['$set'=>['tratamiento'=>$tratamiento]],['upsert'=>true]);
-            self::mongo()->executeBulkWrite(self::PREFERENCIAS,$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
+            self::mongo()->executeBulkWrite(Settings::instance()->MOODSITTO_MONGO_DATABASE . '.bienestar_preferencias',$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
         } catch (MongoError) { throw new ServiceUnavailableError('No se confirmó la forma de trato'); }
     }
 
@@ -75,7 +74,7 @@ final class Bienestar
     public static function favoritos(int $usuario): array
     {
         try {
-            $cursor=self::mongo()->executeQuery(self::FAVORITOS,new Query(['usuario'=>$usuario],['projection'=>['_id'=>0,'usuario'=>0], 'sort'=>['nombre'=>1], 'limit'=>50]));
+            $cursor=self::mongo()->executeQuery(Settings::instance()->MOODSITTO_MONGO_DATABASE . '.bienestar_favoritos',new Query(['usuario'=>$usuario],['projection'=>['_id'=>0,'usuario'=>0], 'sort'=>['nombre'=>1], 'limit'=>50]));
             $cursor->setTypeMap(['root'=>'array','document'=>'array','array'=>'array']);
             return $cursor->toArray();
         } catch (MongoError) { throw new ServiceUnavailableError('No se pudieron leer tus favoritos'); }
@@ -90,7 +89,7 @@ final class Bienestar
             // El _id incluye la cuenta; el mismo UUID de otra persona nunca reemplaza su favorito.
             $bulk=new BulkWrite();
             $bulk->update(['_id'=>$usuario.':'.$id],['$set'=>$dato+['usuario'=>$usuario,'id'=>$id]],['upsert'=>true]);
-            self::mongo()->executeBulkWrite(self::FAVORITOS,$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
+            self::mongo()->executeBulkWrite(Settings::instance()->MOODSITTO_MONGO_DATABASE . '.bienestar_favoritos',$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
         } catch (MongoError) { throw new ServiceUnavailableError('No se confirmó el guardado del favorito'); }
     }
 
@@ -98,7 +97,7 @@ final class Bienestar
     {
         try {
             $bulk=new BulkWrite();$bulk->delete(['_id'=>$usuario.':'.$id],['limit'=>1]);
-            self::mongo()->executeBulkWrite(self::FAVORITOS,$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
+            self::mongo()->executeBulkWrite(Settings::instance()->MOODSITTO_MONGO_DATABASE . '.bienestar_favoritos',$bulk,['writeConcern'=>new WriteConcern('majority',5000)]);
         } catch (MongoError) { throw new ServiceUnavailableError('No se confirmó la eliminación del favorito'); }
     }
 
@@ -121,7 +120,7 @@ final class Bienestar
         $emociones=[];$total=0;$anterior=0;
         try {
             // Lee las dos semanas completas, sin el límite de 100 del listado del diario.
-            $cursor=self::mongo()->executeQuery('moodsitto.historial_emociones_apicore',new Query(
+            $cursor=self::mongo()->executeQuery(Settings::instance()->MOODSITTO_MONGO_DATABASE . '.historial_emociones_apicore',new Query(
                 ['apicore_user_id'=>$usuario,'creado_at'=>['$gte'=>new UTCDateTime($previa),'$lt'=>new UTCDateTime($fin)]],
                 ['projection'=>['_id'=>0,'creado_at'=>1,'grupo.core'=>1], 'batchSize'=>200]
             ));
