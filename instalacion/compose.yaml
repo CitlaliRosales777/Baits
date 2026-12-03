@@ -11,15 +11,15 @@ services:
       DB_ENDPOINTS: maria:3306
       DB_NAME: moodsitto_docente
       DB_USER: moodsitto
-      DB_PASSWORD: ${DB_PASSWORD:?Ejecuta primero configurar.py docker}
-      JWT_SECRET: ${JWT_SECRET:?Falta configuración privada}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
       MOODSITTO_MONGO_URI: mongodb://moodsitto:${MONGO_PASSWORD}@mongo:27017/moodsitto_docente?authSource=admin
       MOODSITTO_MONGO_DATABASE: moodsitto_docente
       GROQ_ENABLED: ${GROQ_ENABLED:-false}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
-      MOODSITTO_INSTALL_ID: ${INSTALL_ID:?Falta configuración privada}
-      DOCENTE_PASSWORD: ${DOCENTE_PASSWORD:?Falta configuración privada}
+      MOODSITTO_INSTALL_ID: ${INSTALL_ID}
+      DOCENTE_PASSWORD: ${DOCENTE_PASSWORD}
       DOCENTE_BIND: 0.0.0.0
       DOCENTE_PORT: 8088
       PASSWORD_RESET_ENABLED: "false"

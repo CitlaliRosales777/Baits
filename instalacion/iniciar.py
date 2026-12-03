@@ -20,6 +20,12 @@ def main():
         config = PRIVATE / 'docker.env'
         if not config.exists():
             raise SystemExit('Primero ejecuta: python instalacion/configurar.py docker')
+        # Validar aquí evita poner mensajes de error dentro de los campos de contraseña de Compose.
+        values = dict(line.split('=', 1) for line in config.read_text(encoding='utf-8').splitlines()
+                      if line and not line.startswith('#') and '=' in line)
+        required = ['DB_PASSWORD', 'JWT_SECRET', 'INSTALL_ID', 'DOCENTE_PASSWORD', 'MONGO_PASSWORD', 'MARIA_ROOT_PASSWORD']
+        if any(not values.get(key) for key in required):
+            raise SystemExit('La configuración Docker está incompleta. Revisa el archivo privado generado.')
         docker = shutil.which('docker')
         if not docker:
             raise SystemExit('Instala Docker Desktop o Docker Engine con Compose y abre otra terminal.')
