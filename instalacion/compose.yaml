@@ -1,0 +1,61 @@
+# Solo publica la web en loopback. Las bases permanecen en la red de este proyecto.
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: instalacion/Dockerfile
+    ports: ["127.0.0.1:${WEB_PORT:-8088}:8088"]
+    environment:
+      DB_HOST: maria
+      DB_PORT: 3306
+      DB_ENDPOINTS: maria:3306
+      DB_NAME: moodsitto_docente
+      DB_USER: moodsitto
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      MOODSITTO_MONGO_URI: mongodb://moodsitto:${MONGO_PASSWORD}@mongo:27017/moodsitto_docente?authSource=admin
+      MOODSITTO_MONGO_DATABASE: moodsitto_docente
+      GROQ_ENABLED: ${GROQ_ENABLED:-false}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      MOODSITTO_INSTALL_ID: ${INSTALL_ID}
+      DOCENTE_PASSWORD: ${DOCENTE_PASSWORD}
+      DOCENTE_BIND: 0.0.0.0
+      DOCENTE_PORT: 8088
+      PASSWORD_RESET_ENABLED: "false"
+    depends_on:
+      maria: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8088/api/health') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  maria:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: moodsitto_docente
+      MARIADB_USER: moodsitto
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MARIA_ROOT_PASSWORD}
+    volumes: ["maria:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  mongo:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: moodsitto
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes: ["mongo:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.runCommand({ping:1}).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  maria:
+  mongo:

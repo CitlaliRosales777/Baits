@@ -1,0 +1,12 @@
+.git
+.local
+**/.env
+**/*.env
+**/secrets
+**/__pycache__
+**/*.pdf
+**/*.log
+output
+backups
+evidencias-privadas
+.privado

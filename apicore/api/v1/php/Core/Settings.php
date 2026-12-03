@@ -25,6 +25,9 @@ final class Settings
     public string $DB_NAME;
     public string $DB_USER;
     public string $DB_PASSWORD;
+    public string $DB_ENDPOINTS;
+    public string $MOODSITTO_MONGO_URI;
+    public string $MOODSITTO_MONGO_DATABASE;
     public string $JWT_SECRET;
     public string $JWT_ALGORITHM;
     public int $TOKEN_LIFETIME_MINUTES;
@@ -66,6 +69,13 @@ final class Settings
         $this->DB_NAME = (string) $get('DB_NAME', '');
         $this->DB_USER = (string) $get('DB_USER', '');
         $this->DB_PASSWORD = (string) $get('DB_PASSWORD', '');
+        // El despliegue portátil sobrescribe los destinos HA sin editar archivos de producción.
+        $this->DB_ENDPOINTS = (string) $get('DB_ENDPOINTS', '');
+        $this->MOODSITTO_MONGO_URI = (string) $get('MOODSITTO_MONGO_URI', '');
+        $this->MOODSITTO_MONGO_DATABASE = (string) $get('MOODSITTO_MONGO_DATABASE', 'moodsitto');
+        if (!preg_match('/^[a-zA-Z0-9_]{1,63}$/D', $this->MOODSITTO_MONGO_DATABASE)) {
+            throw new ValueError('Invalid MongoDB database name');
+        }
         $this->JWT_SECRET = (string) $get('JWT_SECRET', '');
         $this->JWT_ALGORITHM = $get('JWT_ALGORITHM', 'HS256');
         $this->TOKEN_LIFETIME_MINUTES = (int) $get('TOKEN_LIFETIME_MINUTES', '60');
