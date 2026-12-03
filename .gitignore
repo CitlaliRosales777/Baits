@@ -1,8 +1,8 @@
 # Exclusiones combinadas de API, interfaz e infraestructura.
 .local/
-!/instalacion/README.md
 *.pdf
 *.md
+!/instalacion/README.md
 !**/AGENTS.md
 !**/SKILL.md
 !/README.md
