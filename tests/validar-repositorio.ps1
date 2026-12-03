@@ -22,7 +22,8 @@ $required=@(
  'laboratorio\distribuido\diagnostico-red-hp.py',
  'laboratorio\distribuido\verificar-hp.ps1',
  'continuidad\respaldo-externo.py','continuidad\respaldo-externo.ps1','continuidad\programar.ps1',
- 'docs\pruebas\MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md',
+ # La evidencia estructurada se versiona; los informes Markdown se conservan locales.
+ 'docs\pruebas\recuperacion-so-gpl.json',
  'produccion\ha-proxy.py','produccion\panel.ps1','produccion\PdoFailover.php',
  'produccion\database.py','produccion\recuperacion-completa.py',
  'produccion\vm-dr.py','produccion\vm-host.ps1','produccion\requirements.txt'

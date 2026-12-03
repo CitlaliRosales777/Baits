@@ -26,3 +26,19 @@ __pycache__/
 *.aesgcm
 *.vhdx
 *.iso
+
+# Documentos locales: solo Markdown de configuración e instrucciones se versiona.
+*.pdf
+*.md
+!**/AGENTS.md
+!**/SKILL.md
+!/README.md
+!/continuidad/README.md
+!/correo/README.md
+!/demo-vps/DOMINIO.md
+!/demo-vps/README.md
+!/docs/recuperacion/PLAN_RECUPERACION.md
+!/laboratorio/distribuido/README.md
+!/mongodb/colecciones/RUEDA_EMOCIONES.md
+!/presentacion/PUBLICACION.md
+!/produccion/README.md

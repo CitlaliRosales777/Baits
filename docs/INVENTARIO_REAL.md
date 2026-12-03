@@ -1,13 +1,5 @@
 # Inventario real
 
-## Ampliación observada el 30 de noviembre de 2026
-
-La consulta de solo lectura a Windows fijo, HP y VPS observó MariaDB 11.8.6 y server_id 1/2/3 respectivamente. Ver [salida completa](pruebas/inventario-motores-2026-11-30.json). En una segunda lectura, Windows confirmó bibliotecas Spider/FederatedX/CONNECT disponibles pero NOT INSTALLED; VPS confirmó Federated/FederatedX disponibles. [Compatibilidad observada](pruebas/compatibilidad-motores-2026-11-30.json).
-
-Se creó un laboratorio aislado entre laptop y VPS: coordinador Spider/FederatedX y dos nodos InnoDB, todos MariaDB 11.8.6, con puertos loopback y túnel SSH. No se cargaron plugins nuevos en motores operativos. Tras una desconexión temporal, el HP volvió a responder por Tailscale y SSH: MariaDB y ambos runners activos, réplica IO/SQL Yes y retraso de 0 segundos en la lectura final. [Evidencia del cierre](pruebas/hp-reconectado.json), [inventario renovado](pruebas/inventario-motores-hp-recuperado.json) y [matriz actual](pruebas/MATRIZ_TECNOLOGIAS_DISTRIBUIDAS.md).
-
-## Inventario histórico de noviembre 19
-
 Fecha: 2026-11-19 (America/Tijuana). Fuente: comandos ejecutados desde `desktop-smecf2n`. Los valores no observados se marcan como bloqueados; no se infieren.
 
 ## Red privada observada

@@ -1,10 +1,6 @@
 # Presentación de Moodsitto desde la laptop
 
-La laptop `DESKTOP-0DDRLDI` ejecuta el entorno local y la consola de pruebas. La demo HTTPS ejecuta web y APIcore en el VPS con servicios exclusivos. APIcore llega a MariaDB mediante MaxScale en VPS o HP; el escritor se descubre al consultar y puede cambiar. MongoDB usa `rsMoodsitto` en el VPS, el Windows fijo y la laptop. APIcore guarda los recordatorios en MariaDB y las emociones en MongoDB. Cada cuenta consulta sus propios datos. [Cómo se armó la infraestructura](COMO_SE_HIZO.md)
-
-## Control de la publicación
-
-Abre `INICIAR-PRUEBAS.cmd` y entra en **Publicación**. Allí puedes consultar estado, activar o desactivar el túnel, abrir/copiar el enlace actual, sincronizarlo, reiniciar los servicios propios de web/API/correo y abrir el manual PDF. La hora indica cuándo se leyó el VPS; el enlace se limpia si no se puede confirmar. [Controles y pruebas](PUBLICACION.md).
+La laptop `DESKTOP-0DDRLDI` ejecuta el frontend, APIcore y la consola de pruebas. APIcore PHP llega a MariaDB por Tailscale a través de MaxScale en el VPS. El Windows fijo es el primario habitual y la HP recibe la réplica asíncrona. MongoDB usa `rsMoodsitto` en el VPS, el Windows fijo y la laptop. El frontend de `Fronted` usa APIcore para iniciar sesión y leer el perfil. APIcore guarda los recordatorios en MariaDB y las emociones en MongoDB. Cada cuenta consulta sus propios datos. [Cómo se armó la infraestructura](COMO_SE_HIZO.md)
 
 ## 1. Preparar la laptop
 
