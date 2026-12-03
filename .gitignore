@@ -1,0 +1,9 @@
+
+# Documentos locales: solo Markdown de configuración e instrucciones se versiona.
+*.pdf
+*.md
+!**/AGENTS.md
+!**/SKILL.md
+!/DESIGN.md
+!/PRODUCT.md
+!/README.md
