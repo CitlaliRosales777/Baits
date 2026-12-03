@@ -1,0 +1,145 @@
+{
+  "fecha": "2026-12-02",
+  "formato": "A4 horizontal",
+  "documentos": [
+    {
+      "id": "01",
+      "documento": "Descripción y alcance",
+      "archivo": "01_Descripcion_y_alcance.pdf",
+      "paginas": 3,
+      "sha256": "cf41d33f0aaaf14d39ab48b8103f09e4bdaacdea161505e1d29140576f3ea3d3",
+      "fuentes": [
+        "README de interfaz",
+        "docs/CUATRO_MEJORAS_BIENESTAR.md",
+        "docs/YOUTUBE.md",
+        "privacidad.html"
+      ]
+    },
+    {
+      "id": "02",
+      "documento": "Requisitos funcionales y no funcionales",
+      "archivo": "02_Requisitos_funcionales_y_no_funcionales.pdf",
+      "paginas": 3,
+      "sha256": "5a7fa43bfd58d820434594b314724f00fff0e90e0b3ed7a7f5204aa2f2f8a516",
+      "fuentes": [
+        "Schemas/TableroSchema.php",
+        "Core/Router.php",
+        "js/espacio.js",
+        "js/youtube.js",
+        "evidencias JSON"
+      ]
+    },
+    {
+      "id": "03",
+      "documento": "Historias de usuario y flujos",
+      "archivo": "03_Historias_de_usuario_y_flujos.pdf",
+      "paginas": 3,
+      "sha256": "98ccfc0240f6e6fe2d5bc8de7a3ce2578f8058c226aef7a6afea9209e405f90a",
+      "fuentes": [
+        "trackingmazz0o.html",
+        "agenda.html",
+        "js/chat.js",
+        "js/youtube.js"
+      ]
+    },
+    {
+      "id": "04",
+      "documento": "Diseño UX/UI y accesibilidad",
+      "archivo": "04_Diseno_UX_UI_y_accesibilidad.pdf",
+      "paginas": 4,
+      "sha256": "0421aaa19827d3a32c07aeb556c70a7ab684a1145893e699bb1c9d07df3b39d8",
+      "fuentes": [
+        "css/producto.css",
+        "css/reproductor.css",
+        "css/youtube.css",
+        "js/carga-moodsitto.js"
+      ]
+    },
+    {
+      "id": "05",
+      "documento": "Arquitectura técnica",
+      "archivo": "05_Arquitectura_tecnica.pdf",
+      "paginas": 3,
+      "sha256": "60104168e325c49bc504cd453c605a3ea116714d5a652b4f0a5f1e822364afc1",
+      "fuentes": [
+        "Core/Application.php",
+        "js/espacio.js",
+        "produccion/README.md",
+        "demo-vps/nginx-isolado.conf"
+      ]
+    },
+    {
+      "id": "06",
+      "documento": "Modelo y diccionario de datos",
+      "archivo": "06_Modelo_y_diccionario_de_datos.pdf",
+      "paginas": 3,
+      "sha256": "26be9d86b7ec3ad4bb916972e2deb143bd6d8dbdc63b3b1b05d4f9e424602205",
+      "fuentes": [
+        "04-esquema-apicore.sql",
+        "05-tablero-apicore.sql",
+        "Schemas/TableroSchema.php",
+        "Services/Bienestar.php"
+      ]
+    },
+    {
+      "id": "07",
+      "documento": "Contrato de API",
+      "archivo": "07_Contrato_de_API.pdf",
+      "paginas": 4,
+      "sha256": "da8ad97ce2756add69646b0f311ed4715f355593f77a76ecc2ff24cb7c056539",
+      "fuentes": [
+        "Routers/AuthRouter.php",
+        "Routers/TableroRouter.php",
+        "ChatRouter.php",
+        "YoutubeRouter.php",
+        "Core/Response.php"
+      ]
+    },
+    {
+      "id": "08",
+      "documento": "Seguridad y privacidad",
+      "archivo": "08_Seguridad_y_privacidad.pdf",
+      "paginas": 3,
+      "sha256": "6b762a8e9d931ab0bdd514cfe121bdd96818762dbfbcbe579fb606e631762ef2",
+      "fuentes": [
+        "privacidad.html",
+        "Core/Security.php",
+        "Services/ContextoChat.php",
+        "Services/YoutubeCatalog.php",
+        "correo/README.md"
+      ]
+    },
+    {
+      "id": "09",
+      "documento": "Plan de pruebas y aceptación",
+      "archivo": "09_Plan_de_pruebas_y_aceptacion.pdf",
+      "paginas": 3,
+      "sha256": "f171b3402626284dbe14eecd5e95707e94d95a343b28546c373ff8b513f68c51",
+      "fuentes": [
+        "tests/run.php",
+        "docs/youtube-validacion.json",
+        "docs/cuatro-mejoras-validacion.json",
+        "recuperacion-so-gpl.json"
+      ]
+    },
+    {
+      "id": "10",
+      "documento": "Plan de trabajo, despliegue y operación",
+      "archivo": "10_Plan_de_trabajo_despliegue_y_operacion.pdf",
+      "paginas": 3,
+      "sha256": "fc153a647b5a09610321cae519999d65cdf3c3ad6ad727b550abdd68b8252c97",
+      "fuentes": [
+        "demo-vps/desplegar.py",
+        "demo-vps/control-publicacion.py",
+        "produccion/README.md",
+        "CIERRE_RESILIENCIA_2026-12-01.md"
+      ]
+    }
+  ],
+  "referencias": {
+    "interfaz": "20a1702",
+    "api": "5d702bf",
+    "infra": "ccc2e12"
+  },
+  "alcance": "Base documental específica de Moodsitto, con decisiones pendientes y límites explícitos."
+}

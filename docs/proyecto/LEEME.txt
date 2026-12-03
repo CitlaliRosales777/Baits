@@ -1,0 +1,12 @@
+Moodsitto - Documentación del proyecto
+2 de diciembre de 2026, America/Tijuana
+
+Incluye diez documentos de base y manual técnico actualizado de 23 páginas, con índice.
+Los documentos de proyecto suman 32 páginas.
+
+El catálogo musical está limitado a seis videos de piano/instrumental aprobados.
+El video permanece visible encima del chat mientras la música continúa.
+Los ejemplos y capturas usan datos sintéticos; no se incluyen claves ni configuraciones privadas.
+
+Los responsables, plazos de conservación y criterios de lanzamiento pendientes se indican expresamente.
+Las pruebas de infraestructura históricas no equivalen a una nueva prueba de caída.

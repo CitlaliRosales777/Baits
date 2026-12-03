@@ -10,9 +10,11 @@
     "panel-publicacion.png",
     "cuidarme-reproductor.png",
     "semana-emocional.png",
-    "recorrido-bienestar.png"
+    "recorrido-bienestar.png",
+    "video-chat-doc.png"
   ],
   "revisionCuidarme": "53d9b7d",
   "cuidarme": "Captura HTTPS propia, chat con conversación sintética y minirreproductor nativo; cuenta retirada después de validar.",
-  "cuatroMejoras": "Capturas propias en HTTPS con datos sintéticos; cuentas, favoritos y 107 registros de prueba retirados después de validar."
+  "cuatroMejoras": "Capturas propias en HTTPS con datos sintéticos; cuentas, favoritos y 107 registros de prueba retirados después de validar.",
+  "videoChat": "Captura HTTPS propia con cuenta sintética, video instrumental aprobado y conversación simultánea; cuenta retirada al cerrar QA."
 }

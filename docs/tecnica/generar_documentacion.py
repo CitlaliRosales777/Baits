@@ -117,7 +117,7 @@ def page(title, intro, source=''):
     p(intro, M, 88, CW, 10.5, MUTED, limit=34)
     C.setStrokeColor(BORDER); C.setLineWidth(.5); C.line(M, 37, W-M, 37)
     p('Moodsitto  |  Arquitectura e implementación', M, H-28, 470, 8, MUTED)
-    p(f'{PAGE:02d} / 21', W-90, H-28, 55, 8.5, MUTED)
+    p(f'{PAGE:02d} / 23', W-90, H-28, 55, 8.5, MUTED)
     if source:
         p(source, M, H-52, CW, 7.6, MUTED, limit=20)
     C.bookmarkPage(f'pagina-{PAGE}')
@@ -282,7 +282,7 @@ note('Detalles implementados', 'Contraseña: PBKDF2 SHA256 con sal y 100.000 ite
 end()
 
 # 09 Flujo de IA y su mínimo de información.
-page('Chat con contexto personal consentido', 'Conserva mensajes y borrador al navegar. Puede utilizar emociones, agenda y forma de trato elegida en el perfil. El contexto personal es desactivable; no deduce el sexo por el nombre.', 'Fuentes: espacio.html, chat-widget.js, chat.js, ChatController, ContextoChat y GroqChat. Consentimiento moodsitto-groq-contexto-v3.')
+page('Chat con contexto personal consentido', 'Conserva mensajes y borrador al navegar. Puede utilizar emociones, agenda y forma de trato elegida en el perfil. El contexto personal es desactivable; no deduce el sexo por el nombre.', 'Fuentes: espacio.html, chat-widget.js, chat.js, ChatController, ContextoChat y GroqChat. Consentimiento moodsitto-groq-musica-v4.')
 node(M,143,181,111,'Aceptar y escribir','El chat explica qué se comparte antes del primer mensaje.',PAPER)
 node(M+231,143,233,111,'Validar y consultar','Token → cuenta propia.<br/>Lee las fuentes disponibles, sin aceptar otro UserId del cliente.',LILAC)
 node(M+514,143,256,111,'Consultar Groq','Clave en backend.<br/>Prompt fijo + contexto citado + conversación alternada.',ROSE)
@@ -309,7 +309,7 @@ table(['Método y ruta','Acceso','Uso y persistencia'],[
     ['PUT /tablero/emociones/{uuid}','Sesión','Valida el grupo y confirma escritura con mayoría MongoDB.'],
     ['GET /tablero/recordatorios','Sesión','Lista recordatorios de la cuenta en MariaDB.'],
     ['PUT y DELETE /tablero/recordatorios/{uuid}','Sesión','Guarda o elimina por clave compuesta de cuenta y UUID.'],
-    ['GET /chat/status y POST /chat','Sesión','Disponibilidad y respuesta opcional Groq, con consentimiento v2.'],
+    ['GET /chat/status y POST /chat','Sesión','Disponibilidad y respuesta opcional Groq, con consentimiento v4 y ambiente musical validado.'],
 ],[265,95,CW-360],top=137,size=9.2,rowpad=6)
 rect(M,437,CW,62,PAPER)
 p('Ejemplo sintético para guardar una emoción',M+13,447,CW-26,9.7,bold=True)
@@ -381,7 +381,7 @@ end()
 page('Operación local y validación', 'Los comandos se ejecutan desde la raíz del componente indicado y requieren la configuración privada correspondiente. Las pruebas no usan registros personales.', 'Fuentes: VERIFICACION_INTERFAZ.md, tests/run.php, produccion/README.md y workflow infra-ha.yml.')
 table(['Componente','Comando o acción','Comprobación'],[
     ['Frontend','php -S localhost:5500 -t fronted/fronted fronted/router-local.php','Servidor de desarrollo; conserva rutas y recursos locales.'],
-    ['API PHP','php apicore/api/v1/php/tests/run.php','Suite registrada: 91 pruebas y 856 aserciones; no se repite en esta edición.'],
+    ['API PHP','php apicore/api/v1/php/tests/run.php','Última suite verificada: 99 pruebas y 957 aserciones.'],
     ['Infraestructura','python -m unittest discover -s tests -p test_*.py','Suite documentada: 22 regresiones; no es una nueva prueba de caída.'],
     ['Panel','presentacion/interfaz-pruebas.ps1 -SelfTest','40 pruebas registradas y despacho validado.'],
     ['Estado operativo','produccion/estado-ha.ps1 -ReportPath informe.json','Consulta roles, rutas y estado; no reinicia servidores.'],
@@ -470,6 +470,32 @@ table(['Herramienta','Comportamiento y datos'],[
 ],[135,CW-135],top=375,size=9,rowpad=7)
 end()
 
-assert PAGE == 21
+# 22 Selección editorial y contratos musicales sin búsqueda libre.
+page('Música alineada con Moodsitto', 'Las canciones se muestran en el chat. Un clic abre un video aprobado; la IA sugiere un ambiente pertinente sin tutoriales ni confirmaciones repetidas.', 'Fuentes: YoutubeCatalog.php, YoutubeController.php, GroqChat.php y docs/YOUTUBE.md. Metadatos de inserción comprobados.')
+node(M,142,230,104,'Conversación consentida','Groq devuelve reply y ambiente validado. No se ejecutan URLs ni búsquedas libres del modelo.',LILAC)
+node(M+269,142,230,104,'Catálogo editorial','Piano e instrumental: Yiruma, Einaudi, Purrple Cat y Lofi Girl; seis IDs concretos.',PAPER)
+node(M+538,142,232,104,'Elegir y escuchar','Tarjetas reales o modo automático opcional. Reproductor oficial siempre visible.',ROSE)
+arrow(M+230,194,M+269,194);arrow(M+499,194,M+538,194)
+table(['Contrato / control','Comportamiento'],[
+ ['GET /youtube/status','Sesión; restrictedCatalog e items aprobados. Consulta interna, sin búsquedas externas.'],
+ ['POST /youtube/search','Coincidencias del catálogo; 240 bytes y seis consultas/minuto/cuenta. Artistas ajenos se rechazan.'],
+ ['IDs y enlaces','El cliente comprueba IDs; un enlace ajeno no sustituye la canción actual.'],
+ ['Salida de IA','Ambiente cerrado y texto breve; no repetir preguntas o tutoriales para una petición ya realizada.'],
+],[170,CW-170],top=271,size=9.2,rowpad=7)
+note('Privacidad y disponibilidad', 'YouTube recibe datos técnicos al reproducir; no se consulta el diario como búsqueda. Cada alta exige revisión editorial y prueba. La selección no garantiza disponibilidad futura ni efectos clínicos; la clave de mantenimiento permanece privada.',top=474,height=60)
+end()
+
+# 23 Evidencia visual de reproducción simultánea, sin cubrir el video.
+page('Video visible sobre la conversación', 'Abrir, minimizar o escribir en el chat no pausa la música. El mismo iframe se conserva y el campo de escritura queda debajo del video, sin ocultarlo.', 'Fuentes: js/youtube.js, css/youtube.css y video-sobre-chat-validacion.json. Captura con cuenta sintética.')
+dh=image('video-chat-doc.png',M,139,250,346)
+p('Video aprobado y respuesta de IA reales en HTTPS.',M,139+dh+8,250,8,MUTED)
+x=M+279
+node(x,142,491,96,'Un solo reproductor','El iframe no se vuelve a crear al abrir o minimizar. Se mantienen el ID seleccionado y la reproducción.',LILAC)
+node(x,251,491,99,'Escritura y ventanas bajas','La distribución consulta visualViewport. En poco espacio simplifica la cabecera y permite Cerrar música desde el chat.',PAPER)
+node(x,364,491,112,'Qué sí pausa','Cerrar el video, iniciar audio ambiental o dejar de ver el video. El navegador puede exigir un gesto; un error no se presenta como escucha exitosa.',PAPER)
+note('Validación y límites', 'Chromium: video y respuesta Groq simultáneos a 360/1440 y alturas 700/520; artista e ID ajenos rechazados. iPhone físico y revisión completa con lector de pantalla pendientes.',top=493,height=43)
+end()
+
+assert PAGE == 23
 C.save()
 print(json.dumps({'pdf': str(OUT), 'paginas': PAGE, 'formato': 'A4 horizontal', 'referencias': REFS}, ensure_ascii=False))
