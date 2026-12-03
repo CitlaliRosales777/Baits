@@ -41,9 +41,9 @@ def main():
     # No se pasan claves como argumentos ni se imprimen trazas con los valores privados.
     env = {**os.environ, **json.loads(config.read_text(encoding='utf-8'))}
     check = subprocess.run([php, '-r',
-        'exit(PHP_VERSION_ID >= 80300 && extension_loaded("pdo_mysql") && extension_loaded("mongodb") && extension_loaded("mbstring") && extension_loaded("openssl") ? 0 : 1);'], env=env)
+        'exit(PHP_VERSION_ID >= 80300 && extension_loaded("pdo_mysql") && extension_loaded("mongodb") && extension_loaded("mbstring") && extension_loaded("openssl") && extension_loaded("curl") ? 0 : 1);'], env=env)
     if check.returncode:
-        raise SystemExit('Se necesita PHP 8.3+ con pdo_mysql, mongodb, mbstring y openssl. Revisa php --ini y php -m.')
+        raise SystemExit('Se necesita PHP 8.3+ con pdo_mysql, mongodb, mbstring, openssl y curl. Revisa php --ini y php -m.')
     with socket.socket() as probe:
         try:
             probe.bind(('127.0.0.1', int(env['DOCENTE_PORT'])))
