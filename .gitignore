@@ -1,0 +1,10 @@
+
+# Documentos locales: solo Markdown de configuración e instrucciones se versiona.
+*.pdf
+*.md
+!**/AGENTS.md
+!**/SKILL.md
+!/README.md
+!/apicore/ai/README.md
+!/apicore/api/v1/php/tests/integration/README.md
+!/docs/CONEXION_HA.md
